@@ -362,6 +362,10 @@ header::after{
   word-break:break-all;
 }
 .bkta:focus{outline:2px solid var(--accent);outline-offset:1px}
+/* กล่องลิงก์ที่ขึ้นหลังกดส่ง: ทางสำรองที่ใช้ได้เสมอเมื่อการคัดลอกอัตโนมัติล้ม */
+.lnk{display:flex;flex-direction:column;gap:6px}
+.lnk .bkta{margin-top:0;font-size:11.5px}
+.lnkmsg{margin:0;font-size:13px;line-height:1.6;color:var(--ink)}
 #bkpanel .row{margin-top:9px}
 
 .qbody{display:flex;flex-direction:column;gap:16px}

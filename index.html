@@ -400,7 +400,7 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
 <!-- เลขรุ่นต่อท้ายชื่อไฟล์: ต้องเปลี่ยนทุกครั้งที่ theme.css หรือ graph.js เปลี่ยน
      กับดักเดียวกับ DATA_V คือถ้าลืม คนที่เปิดแอปค้างไว้จะได้ HTML ใหม่กับ CSS เก่า
      หน้าใหม่จะไม่มีสไตล์เลย และไม่มี error ให้เห็นว่าเกิดอะไรขึ้น -->
-<link rel="stylesheet" href="theme.css?v=20261106a">
+<link rel="stylesheet" href="theme.css?v=20261106b">
 
 <style>
 /* ──────────────────────────────────────────────────────────────────────────
@@ -1784,6 +1784,27 @@ async function decodeProgress(code){
 async function transferLink(){
   return HOME_URL + '?openExternalBrowser=1#p=' + (await encodeProgress());
 }
+/* ลิงก์ที่เตรียมไว้ก่อนกดปุ่ม
+   Safari ยอมให้เปิดเมนูแชร์หรือคัดลอกเฉพาะตอนที่ยังอยู่ในจังหวะกดปุ่ม
+   ถ้ารอบีบอัดข้อมูล (await) ก่อน จังหวะกดหมดไปแล้ว Safari ปฏิเสธเงียบ ๆ ปุ่มจึงดูเหมือนไม่ทำอะไร
+   จึงบีบอัดไว้ล่วงหน้าตั้งแต่วาดหน้า แล้วตอนกดหยิบใช้ได้ทันทีโดยไม่ต้องรอ
+   READY.raw คือความคืบหน้าดิบตอนเตรียม ถ้าตอนกดไม่ตรงแล้ว (เพิ่งเรียนเพิ่ม)
+   ใช้ลิงก์แบบไม่บีบอัดซึ่งสร้างได้ทันที ยาวกว่าราว 1.7 เท่า แต่ถูกต้องเสมอ */
+let READY = {raw: '', link: ''};
+async function prepLink(){
+  const bytes = packProgress(), raw = b64url(bytes);
+  if(READY.raw === raw && READY.link) return;
+  let code = 'r' + raw;
+  if(typeof CompressionStream === 'function'){
+    try{ code = 'z' + b64url(await zipBytes(bytes, 'out')); }catch(e){}
+  }
+  READY = {raw, link: HOME_URL + '?openExternalBrowser=1#p=' + code};
+}
+function linkNow(){
+  const raw = b64url(packProgress());
+  if(READY.raw === raw && READY.link) return READY.link;
+  return HOME_URL + '?openExternalBrowser=1#p=r' + raw;
+}
 
 async function applyProgressCode(code){
   /* ข้อความผิดพลาดของเบราว์เซอร์เป็นภาษาอังกฤษเชิงเทคนิค (atob … Latin1 range)
@@ -1888,6 +1909,7 @@ function renderPath(main){
         '<span class="muted" id="bkstat">' + esc(storageNote()) + '</span></div>' +
       '<div class="row"><button class="btn sm" id="bkshare">ส่งไปเครื่องอื่น</button>' +
         '<button class="btn sm" id="bkinstall" hidden>ติดตั้งเป็นแอป</button></div>' +
+      '<div class="lnk" id="bklink" hidden></div>' +
       '<p class="muted bkhint" id="bkhint" hidden></p>' +
     '</div>' +
     '</div>';
@@ -1901,9 +1923,10 @@ function renderPath(main){
   const pd = document.getElementById('pdue');
   if(pd) pd.onclick = ()=>{ setMode('study'); };
 
-  document.getElementById('bkshare').onclick = shareProgress;
+  document.getElementById('bkshare').onclick = ()=>shareProgress('bklink');
   const mv = document.getElementById('hmove');
-  if(mv) mv.onclick = shareProgress;
+  if(mv) mv.onclick = ()=>shareProgress('hlink');
+  prepLink();
   wireInstall();
 }
 
@@ -1920,7 +1943,8 @@ function homeBanner(){
     return '<div class="hbanner"><b>แอปมีบ้านใหม่แล้ว ความคืบหน้าจะไม่หายอีก</b>' +
       '<span>บ้านใหม่ติดตั้งลงหน้าจอได้เหมือนแอป ใช้ได้แม้ไม่มีเน็ต ' +
       'กดปุ่มนี้เพื่อคัดลอกลิงก์ที่มีความคืบหน้าของคุณติดไปด้วย แล้ววางในเบราว์เซอร์</span>' +
-      '<button class="btn sm primary" id="hmove">ย้ายพร้อมความคืบหน้า</button></div>';
+      '<button class="btn sm primary" id="hmove">ย้ายพร้อมความคืบหน้า</button>' +
+      '<div class="lnk" id="hlink" hidden></div></div>';
   }
   return '';
 }
@@ -1932,25 +1956,61 @@ function storageNote(){
 
 /* ส่งความคืบหน้าไปเครื่องอื่น
    มือถือ: เปิดเมนูแชร์ของเครื่อง (LINE Messenger AirDrop) ส่งให้ตัวเองแล้วแตะบนอีกเครื่อง
-   ในกรอบของ claude.ai เมนูแชร์ถูกปิด แต่คัดลอกลงคลิปบอร์ดได้ จึงถอยไปคัดลอกแทน */
-async function shareProgress(){
-  let url;
-  try{ url = await transferLink(); }catch(e){ toast('สร้างลิงก์ไม่สำเร็จ'); return; }
+   ในกรอบของ claude.ai เมนูแชร์ถูกปิด แต่คัดลอกลงคลิปบอร์ดได้ จึงถอยไปคัดลอกแทน
+   ห้ามมี await ก่อนเรียกแชร์หรือคัดลอก (เหตุผลอยู่ที่ READY) และแสดงลิงก์ในกล่องทุกครั้ง
+   เพราะการคัดลอกอัตโนมัติล้มได้เงียบ ๆ ในบางกรอบ กล่องนี้คือทางที่ใช้ได้เสมอ */
+function shareProgress(boxId){
+  const url = linkNow();
   const nd = Object.keys((lpath.data || {}).done || {}).length;
   const text = 'ความคืบหน้าเรียนจีน HSK ของฉัน (' + nd + ' บท) แตะเพื่อเรียนต่อ';
   if(!IN_ARTIFACT && navigator.share){
-    try{ await navigator.share({title: 'คลังคำจีน HSK', text, url}); return; }
-    catch(e){ if(e && e.name === 'AbortError') return; }
+    navigator.share({title: 'คลังคำจีน HSK', text, url})
+      .catch(e=>{ if(!(e && e.name === 'AbortError')) copyAndShow(url, boxId); });
+    return;
   }
-  const ok = await copyText(url);
-  toast(ok ? (IN_ARTIFACT ? 'คัดลอกลิงก์แล้ว วางในช่องที่อยู่ของ Safari หรือ Chrome'
-                          : 'คัดลอกลิงก์แล้ว ส่งให้ตัวเองแล้วเปิดในเครื่องอื่น')
-           : 'คัดลอกไม่ได้ ลองกดค้างที่ลิงก์แทน');
-  if(url.length > 4800) toast('ลิงก์ยาวมาก ถ้าส่งทาง LINE ไม่ได้ ให้ส่งทางอีเมลแทน');
+  copyAndShow(url, boxId);
 }
+function copyAndShow(url, boxId){
+  const copying = copyText(url);          /* เรียกก่อนแตะหน้าจอ ให้อยู่ในจังหวะกดแน่นอน */
+  showLink(boxId, url, null);
+  copying.then(ok=>{
+    showLink(boxId, url, ok);
+    toast(ok ? 'คัดลอกลิงก์แล้ว' : 'คัดลอกเองไม่ได้ กดค้างที่ลิงก์ในกล่องแล้วเลือกคัดลอก');
+  });
+}
+function showLink(boxId, url, ok){
+  const box = document.getElementById(boxId);
+  if(!box) return;
+  const msg = ok === null ? 'กำลังคัดลอก…'
+    : ok ? (IN_ARTIFACT ? 'คัดลอกลิงก์ให้แล้ว เปิด Safari หรือ Chrome แล้ววางในช่องที่อยู่'
+                        : 'คัดลอกลิงก์ให้แล้ว ส่งให้ตัวเองทาง LINE หรืออีเมล แล้วแตะลิงก์บนอีกเครื่อง')
+    : 'คัดลอกเองไม่ได้ แตะในกล่องด้านล่างค้างไว้ แล้วเลือก "คัดลอก"';
+  const long = url.length > 4800 ? ' ลิงก์นี้ยาวเกินที่ LINE รับได้ ให้ส่งทางอีเมลแทน' : '';
+  let ta = box.querySelector('textarea');
+  if(!ta || ta.value !== url){
+    box.innerHTML = '<p class="lnkmsg"></p><textarea class="bkta" readonly rows="3" ' +
+      'aria-label="ลิงก์ความคืบหน้าของคุณ"></textarea>';
+    ta = box.querySelector('textarea');
+    ta.value = url;
+    ta.onfocus = ta.onclick = ()=>{ try{ ta.setSelectionRange(0, ta.value.length); }catch(e){ ta.select(); } };
+  }
+  box.querySelector('.lnkmsg').textContent = msg + long;
+  box.hidden = false;
+}
+/* คัดลอกโดยไม่ค้าง: clipboard API ก่อน ถ้าไม่ตอบภายใน 1.5 วินาทีถือว่าไม่ได้
+   (ในกรอบของ claude.ai บางเบราว์เซอร์ไม่ตอบเลย ไม่สำเร็จและไม่ล้มเหลว)
+   แล้วถอยไปใช้ execCommand ซึ่งก็อาจไม่ได้ถ้าจังหวะกดหมดแล้ว กล่องลิงก์จึงต้องมีเสมอ */
 async function copyText(s){
-  try{ if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(s); return true; } }
-  catch(e){}
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    let ok = false;
+    try{
+      ok = await Promise.race([
+        navigator.clipboard.writeText(s).then(()=>true, ()=>false),
+        new Promise(r=>setTimeout(()=>r(false), 1500))
+      ]);
+    }catch(e){}
+    if(ok) return true;
+  }
   /* clipboard API ถูกบล็อกได้ในบางกรอบ จึงถอยไปใช้ execCommand */
   try{
     const ta = document.createElement('textarea');
