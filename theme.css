@@ -1,0 +1,1208 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   theme.css — ธีมใหม่ทั้งชุดของ "คลังคำจีน HSK"  (ทับ <style> เดิมได้ทั้งหมด)
+
+   แนวคิด: "ฟองคำบนหยก" — แอปเรียนภาษาที่จับต้องได้ ไม่ใช่ตารางข้อมูล
+   • ฟอง (bubble)  การ์ดคำทุกใบเป็นฟองคำพูด มุมล่างซ้ายแหลมเหมือนหางฟอง
+     แต่ละกล่องมีมุมโค้งไม่เท่ากันตามหน้าที่ (แถบหัว/แผง/ฟอง/ชิป/ปุ่ม)
+   • ปุ่มนูน (tactile)  ทุกสิ่งที่กดได้มี "ขอบล่างหนา" กดแล้วจมลงจริง
+     ปุ่มใหญ่ สูง 40-60px ปุ่มให้คะแนนสูง 72px
+   • แถบหยก  หัวหน้าเป็นแผ่นสีหยกเต็มกว้าง มีตัวอักษรจีนจางเป็นลายน้ำ
+     ตัวควบคุมเป็นแคปซูลสีขาวบนแผ่นนั้น มือถือย้ายแท็บลงเป็นแถบล่างแบบแอป
+   • 米字格  ช่องคัดอักษรยังอยู่ แต่ย้ายไปเป็นพื้นหลังของบัตรท่องจำกับกรอบตัวอักษร
+     ไม่ใช่ตารางเต็มหน้า
+
+   สีแยกหน้าที่เป็น 3 ระบบ ห้ามข้ามกัน
+   1) แบรนด์ = เขียวหยก (--accent)   ใช้กับสิ่งที่กดได้ โฟกัส ความคืบหน้า เท่านั้น
+   2) ระดับ HSK = --l1..--l7  เหลืองเนยไปน้ำตาลคั่วเข้ม "ยิ่งเข้มยิ่งยาก"
+      (โหมดมืดกลับด้านความสว่าง: ยิ่งสว่างยิ่งยาก เพราะพื้นมืด) ใช้ในชิประดับกับขอบล่างของฟองเท่านั้น
+   3) วรรณยุกต์ = --n1..--n5  ฟ้า/เขียวใบไม้/ม่วง/แดง/เทา ใช้กับตัวพินอินและเส้นเสียงเท่านั้น
+   ปุ่มให้คะแนน (ลืม/ยาก/ได้/ง่าย) ไม่ยืมสีของสองระบบหลัง ใช้สีแบรนด์ + แท่งสัญญาณ 1-4 ขีดแทน
+
+   ฟอนต์: Anuphan (UI ไทย) / Noto Sans (พินอิน) / Noto Serif SC (อักษรจีน) — โหลดไว้แล้วในหน้าเว็บ
+   ถ้าจะเพิ่มฟอนต์อื่น ต้องเพิ่ม <link> นี้ในหน้าเว็บ (ไฟล์นี้ไม่โหลดฟอนต์เอง):
+   https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@400;600;700&display=swap
+   (ธีมนี้ใช้ Noto Sans น้ำหนัก 800 กับตัวเลขหนา ๆ ถ้าไม่ได้โหลด 800 เบราว์เซอร์จะใช้ 700 แทน ไม่เสียหาย)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── โทเคนสี: สว่างเป็นค่าตั้งต้นบน :root เปล่า ๆ ──────────────────────── */
+:root{
+  --bg:#edf7f4;
+  --bg-2:#e2f1ec;
+  --surface:#ffffff;
+  --surface-2:#f4faf8;
+  --line:#dae6e3;
+  --line-2:#c2d4d1;
+  --grid:#d3e4df;
+  --ink:#082c2e;
+  --ink-2:#385657;
+  --ink-3:#556e70;
+
+  /* 1) แบรนด์ */
+  --accent:#03856a;
+  --accent-2:#035e4d;
+  --accent-hi:#04987a;
+  --accent-wash:#03856a1a;
+  --accent-ring:#03856a59;
+  --on-accent:#ffffff;
+
+  /* หัวหน้า (แผ่นหยก) */
+  --head:#04745e;
+  --head-2:#015545;
+  --head-ink:#ffffff;
+  --head-ink-2:#ffffffd1;
+  --head-glass:#ffffff26;
+  --head-glass-line:#ffffff33;
+  --head-mark:#ffffff14;
+  --head-pill:#ffffff;
+  --head-pill-ink:#045445;
+
+  /* 2) ระดับ HSK 1 → 7-9 */
+  --l1:#f3dd99; --l2:#efc469; --l3:#eb9f2c; --l4:#d87a1f; --l5:#b7591e; --l6:#8a3f24; --l7:#5b2a1e;
+  /* 3) วรรณยุกต์ 1 → 5 */
+  --n1:#0079b3; --n2:#437f0e; --n3:#7c44c3; --n4:#cc272e; --n5:#69737d;
+
+  --shadow-1:0 2px 10px #0a2f3112;
+  --shadow-2:0 8px 26px #0a2f3118;
+  --shadow-pop:0 18px 48px #0a2f3133;
+  --shade:#0a2f3126;
+
+  --cn:"Noto Serif SC",serif;
+  --ui:"Anuphan","IBM Plex Sans Thai","Noto Sans",system-ui,sans-serif;
+  --num:"Noto Sans","Anuphan",system-ui,sans-serif;
+
+  /* มุมโค้งไม่เท่ากันตามหน้าที่ */
+  --r-s:12px; --r-m:20px; --r-l:30px;
+  --r-ctl:16px;                 /* ช่องกรอก ปุ่ม */
+  --r-card:28px;                /* แผงใหญ่ */
+  --r-bubble:24px 24px 24px 8px;/* ฟองคำ หางอยู่มุมล่างซ้าย */
+  --ease:cubic-bezier(.16,.84,.34,1);
+  --ease-back:cubic-bezier(.34,1.5,.5,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1323;
+    --bg-2:#070d1b;
+    --surface:#182135;
+    --surface-2:#202a3e;
+    --line:#2b354a;
+    --line-2:#3e4a63;
+    --grid:#1d2740;
+    --ink:#edf2f8;
+    --ink-2:#b5bfcc;
+    --ink-3:#8e99ab;
+
+    --accent:#34dbb9;
+    --accent-2:#26b094;
+    --accent-hi:#6febcc;
+    --accent-wash:#34dbb91f;
+    --accent-ring:#34dbb966;
+    --on-accent:#011f21;
+
+    --head:#014743;
+    --head-2:#023331;
+    --head-ink:#ffffff;
+    --head-ink-2:#ffffffc7;
+    --head-glass:#ffffff14;
+    --head-glass-line:#ffffff24;
+    --head-mark:#ffffff0f;
+    --head-pill:#182135;
+    --head-pill-ink:#34dbb9;
+
+    --l1:#594c1a; --l2:#79601b; --l3:#a17003; --l4:#d57c11; --l5:#f58b4b; --l6:#ffa887; --l7:#ffc9bb;
+    --n1:#69c1fc; --n2:#92d36c; --n3:#bf9bfe; --n4:#ff8a83; --n5:#9dadbe;
+
+    --shadow-1:0 2px 10px #00000040;
+    --shadow-2:0 8px 26px #00000055;
+    --shadow-pop:0 18px 48px #00000080;
+    --shade:#00000066;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1323;
+  --bg-2:#070d1b;
+  --surface:#182135;
+  --surface-2:#202a3e;
+  --line:#2b354a;
+  --line-2:#3e4a63;
+  --grid:#1d2740;
+  --ink:#edf2f8;
+  --ink-2:#b5bfcc;
+  --ink-3:#8e99ab;
+
+  --accent:#34dbb9;
+  --accent-2:#26b094;
+  --accent-hi:#6febcc;
+  --accent-wash:#34dbb91f;
+  --accent-ring:#34dbb966;
+  --on-accent:#011f21;
+
+  --head:#014743;
+  --head-2:#023331;
+  --head-ink:#ffffff;
+  --head-ink-2:#ffffffc7;
+  --head-glass:#ffffff14;
+  --head-glass-line:#ffffff24;
+  --head-mark:#ffffff0f;
+  --head-pill:#182135;
+  --head-pill-ink:#34dbb9;
+
+  --l1:#594c1a; --l2:#79601b; --l3:#a17003; --l4:#d57c11; --l5:#f58b4b; --l6:#ffa887; --l7:#ffc9bb;
+  --n1:#69c1fc; --n2:#92d36c; --n3:#bf9bfe; --n4:#ff8a83; --n5:#9dadbe;
+
+  --shadow-1:0 2px 10px #00000040;
+  --shadow-2:0 8px 26px #00000055;
+  --shadow-pop:0 18px 48px #00000080;
+  --shade:#00000066;
+  color-scheme:dark;
+}
+
+/* ── ฐาน ──────────────────────────────────────────────────────────────── */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{height:100%}
+/* body สูงตามเนื้อหา ไม่ใช่ 100% ของจอ: หัวหน้าแบบ sticky บนมือถือถูกจำกัดอยู่ในกล่องของ body
+   ถ้า body สูงแค่จอเดียว (สไตล์เดิม height:100%) หัวหน้าจะหลุดจากการติดจอหลังเลื่อนไปราวหนึ่งจอ */
+body{height:auto;min-height:100%}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--ui);font-size:16px;line-height:1.6;letter-spacing:0;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;text-wrap:balance;font-weight:700;letter-spacing:0;line-height:1.35}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+::selection{background:var(--accent-ring)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+header :focus-visible{outline-color:var(--head-ink)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:700px){
+  .gut{padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+a{color:var(--accent-2);text-decoration-color:var(--accent-ring);text-underline-offset:4px;text-decoration-thickness:2px;font-weight:600}
+a:hover{text-decoration-color:currentColor}
+
+/* ── หัวหน้า: แผ่นหยก ─────────────────────────────────────────────────── */
+header{
+  position:relative;top:auto;z-index:auto;overflow:hidden;
+  backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;
+  background:var(--head);color:var(--head-ink);
+  border-radius:0 0 36px 36px;
+  box-shadow:0 6px 0 var(--head-2);
+  margin-bottom:6px;
+}
+header::before{
+  content:"语";position:absolute;right:max(8px,3vw);top:-46px;
+  font-family:var(--cn);font-weight:700;font-size:230px;line-height:1;
+  color:var(--head-mark);pointer-events:none;user-select:none;
+}
+header::after{
+  content:"学";position:absolute;right:calc(max(8px,3vw) + 250px);bottom:-92px;
+  font-family:var(--cn);font-weight:700;font-size:170px;line-height:1;
+  color:var(--head-mark);pointer-events:none;user-select:none;
+}
+.hwrap{
+  position:relative;z-index:1;max-width:1340px;margin:0 auto;
+  padding-block:18px 26px;display:flex;flex-direction:column;gap:18px;
+}
+.hrow{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.seal{
+  width:52px;height:52px;flex:none;display:grid;place-items:center;
+  background:var(--surface);color:var(--accent);
+  border-radius:18px 18px 18px 6px;
+  font-family:var(--cn);font-size:30px;font-weight:700;line-height:1;
+  box-shadow:0 4px 0 var(--head-2);transform:rotate(-5deg);
+}
+.brand .t{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand .t b{font-size:21px;font-weight:700;letter-spacing:0;color:var(--head-ink)}
+.brand .t span{font-size:13.5px;color:var(--head-ink-2)}
+
+.modes{
+  display:flex;gap:4px;margin-left:auto;padding:5px;position:relative;
+  background:var(--head-glass);border:2px solid var(--head-glass-line);border-radius:23px;
+}
+.mode{
+  position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;
+  min-height:46px;padding:0 20px;border-radius:17px;white-space:nowrap;
+  font-size:15.5px;font-weight:600;color:var(--head-ink-2);
+}
+.mode::before{
+  content:"";width:21px;height:21px;flex:none;background:currentColor;
+  -webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;
+}
+.mode:hover{color:var(--head-ink)}
+.mode[aria-selected="true"]{color:var(--head-pill-ink);font-weight:700}
+.mode-pill{
+  position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:0;
+  background:var(--head-pill);border-radius:17px;box-shadow:0 3px 0 var(--head-2);
+}
+.mode[data-m="list"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 3h3A2.5 2.5 0 0 1 11 5.5v3A2.5 2.5 0 0 1 8.5 11h-3A2.5 2.5 0 0 1 3 8.5v-3A2.5 2.5 0 0 1 5.5 3Zm10 0h3A2.5 2.5 0 0 1 21 5.5v3a2.5 2.5 0 0 1-2.5 2.5h-3A2.5 2.5 0 0 1 13 8.5v-3A2.5 2.5 0 0 1 15.5 3Zm-10 10h3a2.5 2.5 0 0 1 2.5 2.5v3A2.5 2.5 0 0 1 8.5 21h-3A2.5 2.5 0 0 1 3 18.5v-3A2.5 2.5 0 0 1 5.5 13Zm10 0h3a2.5 2.5 0 0 1 2.5 2.5v3a2.5 2.5 0 0 1-2.5 2.5h-3a2.5 2.5 0 0 1-2.5-2.5v-3a2.5 2.5 0 0 1 2.5-2.5Z'/%3E%3C/svg%3E")}
+.mode[data-m="cloud"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='8.5' cy='10' r='6'/%3E%3Ccircle cx='17.2' cy='16.6' r='4.4'/%3E%3Ccircle cx='16.4' cy='6' r='2.8'/%3E%3C/svg%3E")}
+.mode[data-m="comp"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='5' r='3.2'/%3E%3Ccircle cx='5.5' cy='18.5' r='3.2'/%3E%3Ccircle cx='18.5' cy='18.5' r='3.2'/%3E%3Cpath d='M12 7v5M12 12 6.5 16M12 12l5.5 4' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.mode[data-m="study"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='7' y='2.5' width='15' height='11.5' rx='3' opacity='.5'/%3E%3Crect x='2' y='8' width='16' height='13.5' rx='3'/%3E%3C/svg%3E")}
+.mode[data-m="src"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M7 2h7.5L20 7.5V19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm1.5 10v2h7v-2Zm0 4v2h7v-2Z'/%3E%3C/svg%3E")}
+/* เส้นทางการเรียน: หมุดสามจุดไล่ขึ้นเป็นขั้น สื่อว่ามีลำดับและมีขั้นถัดไป */
+.mode[data-m="path"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='5.5' cy='18.5' r='3.1'/%3E%3Ccircle cx='12' cy='12' r='3.1'/%3E%3Ccircle cx='18.5' cy='5.5' r='3.1'/%3E%3Cpath d='M7.7 16.3 9.8 14.2M14.2 9.8l2.1-2.1' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* ── เส้นทางการเรียน ───────────────────────────────────────────────────── */
+/* เส้นสันหลังตรง ไม่ใช่เส้นซิกแซก เพราะบนจอ 320px เส้นซิกแซกกินความกว้างไปกับ
+   การสลับซ้ายขวา จนไม่เหลือที่ให้ป้ายบอกว่าบทนั้นเรียนคำอะไร เส้นตรงเหลือที่ให้ */
+/* จาง ๆ ที่ขอบขวาบอกว่ายังมีระดับให้เลื่อนดูต่อ ที่ 390px เห็นแค่ 3 จาก 7 ระดับ
+   ใช้ท่าเดียวกับแถวตัวกรอง จะได้เป็นภาษาเดียวกันทั้งแอป */
+.lvtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),#0000)}
+.lvtabs::-webkit-scrollbar{display:none}
+.lvtab{
+  flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  border-radius:999px;padding:8px 14px;font-size:13px;font-weight:650;min-height:44px;
+  display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+  transition:background .16s,border-color .16s,color .16s;
+}
+.lvtab .pc{font-family:var(--num);font-size:11px;font-weight:700;opacity:.75;letter-spacing:.2px}
+.lvtab[aria-pressed="true"]{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.lvtab[aria-pressed="true"] .pc{opacity:.85}
+
+.pathwrap{display:flex;flex-direction:column;margin-top:2px}
+.plesson{
+  display:grid;grid-template-columns:46px minmax(0,1fr);align-items:stretch;
+  background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;
+  border-radius:var(--r-s);
+}
+.pspine{position:relative;display:grid;place-items:center}
+/* เส้นต่อเนื่องวาดจากตัวแถวเอง ไม่ใช่ element แยก จึงไม่มีช่องว่างระหว่างบท */
+.pspine::before{content:"";position:absolute;top:0;bottom:0;width:3px;background:var(--line);border-radius:2px}
+.plesson:first-of-type .pspine::before{top:calc(50% - 1px)}
+.plesson:last-of-type .pspine::before{bottom:calc(50% - 1px)}
+.pspine::after{content:"";position:absolute;top:0;height:50%;width:3px;background:var(--accent);border-radius:2px;opacity:0}
+.plesson.done .pspine::before,.plesson.reach .pspine::after{opacity:1}
+.plesson.done .pspine::before{background:var(--accent)}
+/* ห้ามใส่ z-index ให้ .pdot เด็ดขาด แถบเมนูล่างบนมือถืออยู่ใน stacking context ของ header
+   ค่า z-index บวกใด ๆ ในเนื้อหาจะกระโดดขึ้นไปทับเมนู วัดแล้วเห็นวงกลมบทที่ 8 ทับคำว่า "เส้นทาง"
+   ไม่ต้องใส่ก็ทับเส้นสันหลังอยู่แล้ว เพราะ ::before ของ .pspine วาดก่อนลูกของมันตามลำดับ DOM */
+.pdot{
+  position:relative;width:38px;height:38px;border-radius:50%;
+  border:2px solid var(--line-2);background:var(--surface);
+  display:grid;place-items:center;font-family:var(--num);font-weight:800;font-size:14px;color:var(--ink-3);
+  transition:transform .15s var(--ease-back),box-shadow .15s;
+}
+.pbody{
+  padding:11px 2px 11px 13px;min-width:0;display:flex;flex-direction:column;gap:3px;
+  border-bottom:1px solid var(--line);
+}
+.plesson:last-of-type .pbody{border-bottom:0}
+.pt{font-size:12.5px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pt .pn{font-family:var(--num);letter-spacing:.2px}
+.pt .pbadge{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;
+  background:var(--accent-wash);color:var(--accent);letter-spacing:.2px}
+/* ปล่อยให้ตัดบรรทัดได้สองบรรทัด ไม่ใช่บรรทัดเดียวแล้วตัดด้วยจุดสามจุด
+   วัดที่ 320px แล้วคำ 8 คำยาวเกิน 187px ที่มีอยู่เสมอ ถ้าบรรทัดเดียวจะเห็นแค่ครึ่งบท
+   ระยะห่างระหว่างคำใช้ word-spacing ไม่ใช่เว้นวรรคสองตัว เพื่อให้ตัดบรรทัดตรงช่องว่างจริง */
+.pw{font-family:var(--cn);font-size:15.5px;line-height:1.4;color:var(--ink);word-spacing:.4em;
+  overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
+.plesson.done .pdot{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.plesson.done .pdot .tick{font-size:19px;line-height:1}
+.plesson.now .pdot{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 4px var(--accent-wash)}
+.plesson.now .pw,.plesson.done .pt{color:var(--ink)}
+.plesson.ahead .pdot,.plesson.ahead .pw{opacity:.55}
+.plesson:active .pdot{transform:scale(.9)}
+@media (hover:hover){ .plesson:hover .pbody{background:var(--surface-2)} }
+
+/* ── แบบฝึกในคาบเรียน ──────────────────────────────────────────────────── */
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.qx{
+  flex:none;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-3);display:grid;place-items:center;cursor:pointer;
+  transition:color .15s,border-color .15s;
+}
+.qx svg{width:16px;height:16px;fill:currentColor}
+.qx:hover{color:var(--n4);border-color:var(--n4)}
+.qbar{flex:1 1 auto;height:12px;border-radius:999px;background:var(--line);overflow:hidden;min-width:0}
+.qbar i{display:block;height:100%;border-radius:999px;background:var(--accent);
+  transition:width .4s cubic-bezier(.22,1,.36,1)}
+.qn{flex:none;font-size:13px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.qskip{
+  flex:none;min-height:44px;padding:0 13px;border-radius:14px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-3);
+  font:inherit;font-size:13px;font-weight:650;cursor:pointer;
+  transition:color .15s,border-color .15s;
+}
+@media (hover:hover){ .qskip:hover{color:var(--accent);border-color:var(--accent)} }
+.qskip:active{transform:scale(.96)}
+
+/* ── กล่องสำรองความคืบหน้า ─────────────────────────────────────────────── */
+.bkbox{
+  margin-top:26px;padding:16px;border:1px dashed var(--line-2);border-radius:var(--r-m);
+  background:var(--surface-2);display:flex;flex-direction:column;gap:11px;
+}
+.bkhead{display:flex;flex-direction:column;gap:5px}
+.bkhead b{font-size:14.5px}
+.bkhead .muted{font-size:12.5px;line-height:1.6}
+.bkhint{margin:0;font-size:13px;line-height:1.6}
+
+/* ป้ายด้านบนหน้าเส้นทาง: ชวนย้ายบ้าน หรือเตือนว่าเปิดในเบราว์เซอร์ของแอปแชต */
+.hbanner{
+  display:flex;flex-direction:column;gap:8px;margin:0 0 18px;padding:14px 16px;
+  border:1px solid var(--accent);border-radius:var(--r-m);background:var(--accent-wash);
+}
+.hbanner b{font-size:15px;color:var(--ink)}
+.hbanner span{font-size:13px;line-height:1.6;color:var(--ink-2)}
+.hbanner .btn{align-self:flex-start}
+.hbanner.warn{border-color:var(--n4);background:color-mix(in srgb,var(--n4) 12%,var(--surface))}
+
+.bkta{
+  width:100%;box-sizing:border-box;margin-top:9px;padding:10px 12px;
+  border:1px solid var(--line-2);border-radius:var(--r-s);
+  background:var(--surface);color:var(--ink-2);
+  font-family:var(--num);font-size:12px;line-height:1.5;resize:vertical;
+  word-break:break-all;
+}
+.bkta:focus{outline:2px solid var(--accent);outline-offset:1px}
+#bkpanel .row{margin-top:9px}
+
+.qbody{display:flex;flex-direction:column;gap:16px}
+.qask{font-size:15px;font-weight:700;color:var(--ink-2)}
+.qstem{
+  border:1px solid var(--line);border-radius:var(--r-m);padding:20px 16px;
+  background:var(--surface-2);text-align:center;display:flex;flex-direction:column;gap:8px;
+}
+.qzh{font-family:var(--cn);font-size:40px;font-weight:700;line-height:1.15;color:var(--ink)}
+.qzh.big{font-size:56px}
+.qstem .qpy,.qfb .qpy{font-family:var(--num);font-size:17px;color:var(--ink-2)}
+.qth{font-size:21px;font-weight:700;line-height:1.45;color:var(--ink)}
+.qsent{font-family:var(--cn);font-size:25px;line-height:1.6;color:var(--ink);word-break:break-word}
+.blank2{color:var(--accent);letter-spacing:-.06em;padding:0 2px}
+.qtr{font-size:13px;line-height:1.5;color:var(--ink-3)}
+
+.qopts{display:flex;flex-direction:column;gap:10px}
+.qopt{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:60px;
+  padding:12px 14px;border-radius:var(--r-ctl);border:1px solid var(--line-2);
+  background:var(--surface);color:var(--ink);text-align:left;font:inherit;cursor:pointer;
+  box-shadow:0 3px 0 var(--line);
+  transition:border-color .14s,background .14s,transform .12s,box-shadow .12s,opacity .2s;
+}
+.qopt:active:not([disabled]){transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+@media (hover:hover){ .qopt:hover:not([disabled]){border-color:var(--accent);background:var(--accent-wash)} }
+.qkey{
+  flex:none;width:26px;height:26px;border-radius:9px;background:var(--surface-2);
+  border:1px solid var(--line);display:grid;place-items:center;
+  font-size:12.5px;font-weight:800;color:var(--ink-3);
+}
+.qtxt{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:2px;font-size:16px;line-height:1.45}
+.qtxt .ozh{font-family:var(--cn);font-size:25px;font-weight:700;line-height:1.2}
+.qtxt .opy{font-family:var(--num);font-size:13.5px;color:var(--ink-3)}
+.qopt[disabled]{cursor:default}
+.qopt.right{border-color:var(--n2);background:var(--accent-wash);box-shadow:0 3px 0 var(--n2)}
+.qopt.right .qkey{background:var(--n2);border-color:var(--n2);color:#fff}
+.qopt.wrong{border-color:var(--n4);box-shadow:0 3px 0 var(--n4)}
+.qopt.wrong .qkey{background:var(--n4);border-color:var(--n4);color:#fff}
+.qopt.dim{opacity:.45;box-shadow:none}
+
+.qfb{border-radius:var(--r-m);padding:14px 16px;display:flex;flex-direction:column;gap:6px;
+  border:1px solid var(--line);background:var(--surface-2)}
+.qfb.ok{border-color:var(--n2)}
+.qfb.no{border-color:var(--n4)}
+.qfbh{font-size:14px;font-weight:800;letter-spacing:.2px}
+.qfb.ok .qfbh{color:var(--n2)}
+.qfb.no .qfbh{color:var(--n4)}
+.qfbw{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.qfbw .cn{font-family:var(--cn);font-size:28px;font-weight:700;line-height:1.2}
+.qfbm{font-size:15px;line-height:1.55;color:var(--ink)}
+
+.qcard.intro{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;
+  border:1px solid var(--line);border-radius:var(--r-m);padding:26px 16px;background:var(--surface-2)}
+.qlabel{font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--accent);
+  background:var(--accent-wash);border-radius:999px;padding:4px 12px}
+.qmn{font-size:19px;font-weight:700;line-height:1.5;color:var(--ink);max-width:40ch}
+.qen{font-size:13px;color:var(--ink-3);max-width:44ch}
+.qex{font-family:var(--cn);font-size:19px;line-height:1.65;color:var(--ink-2);max-width:34ch;
+  border-top:1px solid var(--line);padding-top:11px;margin-top:3px}
+.qex mark{background:none;color:var(--accent);font-weight:700}
+.qfb .qex{font-size:17px;max-width:none;text-align:left}
+
+/* ปุ่มหลักค้างอยู่ก้นจอเสมอ
+   หน้าเฉลยสูงกว่าหน้าคำถาม (มีแผงเฉลยเพิ่มมา) วัดที่ 390px แล้วปุ่ม "ถัดไป" ตกใต้ขอบจอ
+   ซึ่งเป็นปุ่มที่ต้องกดทุกข้อ นักเรียนจะต้องเลื่อนลงทุกครั้งที่ตอบ
+   ไล่สีจากโปร่งไปทึบ ให้เนื้อหาที่เลื่อนผ่านข้างใต้ค่อย ๆ จางแทนที่จะถูกตัดเป็นเส้น */
+.qfoot{
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  position:sticky;bottom:0;z-index:1;margin-top:10px;padding:20px 0 4px;
+  background:linear-gradient(180deg,#0000,var(--surface) 26%);
+}
+.btn.big{min-height:56px;padding:0 34px;font-size:17px;flex:1 1 auto;max-width:420px;justify-content:center}
+.qhint{font-size:13px}
+
+.duebar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  border:1px solid var(--accent);border-radius:var(--r-m);padding:13px 15px;background:var(--accent-wash);
+}
+.duebar .dt{flex:1 1 auto;min-width:0;font-size:13px;color:var(--ink-2)}
+.duebar .dt b{display:block;font-size:15px;color:var(--ink);font-weight:700}
+.lvhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 0}
+.lvhead h4{margin:0}
+.lvhead .pc{font-family:var(--num);font-size:12.5px;color:var(--ink-3)}
+.pbar{height:7px;border-radius:999px;background:var(--line);overflow:hidden;margin:9px 0 2px}
+.pbar i{display:block;height:100%;border-radius:999px;background:var(--accent);
+  transition:width .5s cubic-bezier(.22,1,.36,1)}
+
+/* ── ตัวกรอง (แคปซูลสีขาวบนแผ่นหยก) ────────────────────────────────────── */
+.filters{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fld{
+  display:flex;align-items:center;gap:10px;min-width:0;min-height:50px;padding:0 18px;
+  background:var(--surface);color:var(--ink);
+  border:2px solid transparent;border-radius:var(--r-ctl);
+}
+.fld::before,.fld:has(select)::after{
+  content:"";width:20px;height:20px;flex:none;background:var(--ink-3);
+  -webkit-mask:var(--fi) center/contain no-repeat;mask:var(--fi) center/contain no-repeat;
+}
+.fld::before{display:none}
+.fld.grow::before{display:block;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E")}
+.fld:has(select)::after{width:16px;height:16px;order:3;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E")}
+.fld:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--head-glass-line)}
+.fld label{font-size:13.5px;font-weight:600;color:var(--ink-3);white-space:nowrap}
+.fld input,.fld select{
+  font:inherit;font-size:16px;font-weight:500;border:0;outline:0;background:transparent;color:var(--ink);
+  min-width:0;width:100%;min-height:44px;-webkit-appearance:none;appearance:none;
+}
+.fld select{cursor:pointer;padding-right:2px}
+.fld select option{color:var(--ink);background:var(--surface)}
+.fld input::placeholder{color:var(--ink-3);opacity:1}
+.fld input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none}
+.fld.grow{flex:1 1 260px;max-width:440px}
+.kbd{
+  font-family:var(--num);font-size:12px;font-weight:700;line-height:1;color:var(--ink-2);flex:none;
+  background:var(--surface-2);border:1.5px solid var(--line-2);border-bottom-width:3px;border-radius:7px;padding:3px 7px;
+}
+
+.seg{
+  display:flex;gap:4px;padding:4px;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  background:var(--surface);border:2px solid var(--line);border-radius:18px;
+}
+.seg::-webkit-scrollbar{display:none}
+.seg button{
+  flex:none;min-height:44px;padding:0 17px;border-radius:13px;white-space:nowrap;
+  font-size:14.5px;font-weight:600;color:var(--ink-2);
+}
+.seg button+button{border-left:0}
+.seg button:hover{background:var(--surface-2);color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:700}
+.filters .seg{border-color:transparent}
+
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.pill{
+  display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 14px;flex:none;
+  background:var(--surface);border:2px solid var(--line);border-radius:999px;
+  font-size:15px;font-weight:700;-webkit-text-fill-color:var(--ink);
+}
+.filters .pill{border-color:transparent}
+.pill .dot{
+  width:14px;height:14px;border-radius:50%;flex:none;background:currentColor;
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 60%,var(--ink));
+}
+.pill .n{font-family:var(--num);font-size:12.5px;font-weight:600;opacity:1;-webkit-text-fill-color:var(--ink-3)}
+.pill[aria-pressed="true"]{
+  border-color:currentColor;
+  background:color-mix(in srgb,currentColor 22%,var(--surface));
+}
+@supports (color:oklch(from red l c h)){
+  .pill[aria-pressed="true"]{
+    --pf:oklch(from currentColor clamp(.2,(.62 - l) * 100,.98) 0 0);
+    background:currentColor;-webkit-text-fill-color:var(--pf);
+  }
+  .pill[aria-pressed="true"] .dot{background:var(--pf);box-shadow:none}
+  .pill[aria-pressed="true"] .n{-webkit-text-fill-color:var(--pf);opacity:.85}
+}
+
+/* ── โครงหน้า / การ์ด ─────────────────────────────────────────────────── */
+.shell{
+  max-width:1340px;margin:0 auto;padding-block:30px 64px;
+  display:grid;grid-template-columns:minmax(0,1fr) 396px;gap:30px;align-items:start;
+}
+@media (max-width:1000px){.shell{grid-template-columns:minmax(0,1fr);gap:24px}}
+.card{
+  background:var(--surface);border:2px solid var(--line);border-radius:var(--r-card);
+  box-shadow:var(--shadow-1);
+}
+.pad{padding:26px}
+/* รายการคำและบัตรท่องจำ วางบนพื้นหน้าเลย ไม่ห่อกล่องขาวซ้อนกล่องขาว */
+.card:has(>.wgrid),.card:has(>.study){background:transparent;border:0;box-shadow:none;padding:2px 0}
+
+.bar{
+  display:flex;justify-content:space-between;align-items:center;gap:6px 18px;flex-wrap:wrap;
+  margin-bottom:20px;font-size:14.5px;color:var(--ink-2);
+}
+.bar b{font-family:var(--num);font-size:20px;font-weight:800;color:var(--accent-2);font-variant-numeric:tabular-nums}
+
+/* ── การ์ดคำ (ฟอง) ────────────────────────────────────────────────────── */
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,226px),1fr));gap:20px 16px}
+.wc{
+  position:relative;display:flex;flex-direction:column;gap:3px;min-width:0;min-height:128px;overflow:hidden;
+  padding:16px 18px 14px;text-align:left;
+  background:var(--surface);border:2px solid var(--line);border-radius:var(--r-bubble);
+  box-shadow:0 4px 0 var(--lvc,var(--line-2));
+}
+.wc::before{content:none}
+.wc:hover{border-color:var(--lvc,var(--line-2));box-shadow:0 4px 0 var(--lvc,var(--line-2));transform:none}
+.wc[aria-current="true"]:hover{border-color:var(--accent);box-shadow:0 4px 0 var(--accent)}
+.wc:hover .zh{transform:none}
+.wc[aria-current="true"]{
+  border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 9%,var(--surface));
+  box-shadow:0 4px 0 var(--accent);
+}
+.wc[aria-current="true"]::after{
+  content:"";position:absolute;top:14px;right:14px;width:11px;height:11px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px var(--accent-wash);
+}
+.wc .r1{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
+.wc .zh{font-family:var(--cn);font-size:34px;font-weight:700;line-height:1.25;transform-origin:left center}
+.wc .py{
+  font-family:var(--num);font-size:15.5px;font-weight:700;line-height:1.4;min-width:0;
+  white-space:normal;overflow:visible;
+  display:flex;flex-wrap:wrap;align-items:center;gap:1px 9px;
+}
+/* ความหมายไทยยาวกว่าอังกฤษเป็นปกติ: ลงได้ 2 บรรทัดแล้วค่อยตัดด้วย … (เดิมบรรทัดเดียว ตัดไป 30% ของ 120 ใบแรกที่ 375px)
+   ไม่ล็อกความสูง: แถวในกริดยืดการ์ดให้เท่ากันเองอยู่แล้ว ใบที่ข้อความสั้นแค่เหลือที่ว่างเหนือแถวป้าย
+   ใช้ -webkit-line-clamp (รองรับทุกเบราว์เซอร์หลัก) ไม่ใช้ line-clamp ที่ยังไม่นิ่ง */
+.wc .mn{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  font-size:14.5px;line-height:1.5;color:var(--ink-2);margin-top:3px;
+  overflow:hidden;white-space:normal;overflow-wrap:break-word;
+}
+/* แถวป้าย: ระดับ + ชนิดคำ + "ตัวอย่าง" อยู่บรรทัดเดียว ชนิดคำที่ยาวจะย่อด้วย … แทนการตกบรรทัด */
+/* ป้ายที่ยาวให้ตกบรรทัดใหม่ แล้วได้ความกว้างเต็มการ์ด ดีกว่าถูกตัดกลางคำ
+   วัดแล้วการตัดกลางคำเกิดทุกความกว้าง ไม่ใช่เฉพาะมือถือ (768px ก็ 3.8%) */
+.wc .r2{display:flex;gap:6px;align-items:center;margin-top:auto;padding-top:10px;flex-wrap:wrap;row-gap:6px;min-width:0}
+.wc .r2 .chipt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.wc .r2 .chipt+.chipt{flex:none}
+
+.lvdot{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:25px;padding:0 11px;
+  border-radius:999px;background:var(--lvc,var(--l7));
+  font-family:var(--num);font-size:12px;font-weight:800;letter-spacing:.01em;line-height:1;
+  color:#fff;text-shadow:0 1px 0 #0000003d;
+}
+@supports (color:oklch(from red l c h)){
+  .lvdot{color:oklch(from var(--lvc,var(--l7)) clamp(.2,(.62 - l) * 100,.98) 0 0);text-shadow:none}
+}
+.chipt{
+  display:inline-block;min-height:25px;padding:0 10px;white-space:nowrap;vertical-align:middle;
+  background:var(--surface-2);border:1.5px solid var(--line);border-radius:9px;
+  font-size:12.5px;font-weight:500;line-height:22px;color:var(--ink-2);
+}
+.tone1{color:var(--n1)}.tone2{color:var(--n2)}.tone3{color:var(--n3)}.tone4{color:var(--n4)}.tone5{color:var(--n5)}
+.syl{display:inline-flex;align-items:center;gap:5px}
+.tm{width:17px;height:12px;flex:none;overflow:visible}
+.tm path{fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.tm circle{fill:currentColor}
+
+.more{display:flex;justify-content:center;padding-top:26px}
+
+/* ── ปุ่ม ─────────────────────────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:0 24px;border-radius:var(--r-ctl);
+  background:var(--surface);border:2px solid var(--line-2);box-shadow:0 4px 0 var(--line-2);
+  font-size:16px;font-weight:700;color:var(--ink);
+}
+.btn:hover{border-color:var(--accent);color:var(--accent-2);box-shadow:0 4px 0 var(--line-2);transform:none}
+.btn.primary{
+  min-height:56px;padding:0 30px;font-size:17px;font-weight:700;
+  background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 5px 0 var(--accent-2);
+}
+.btn.primary:hover{background:var(--accent-hi);border-color:var(--accent-hi);color:var(--on-accent);box-shadow:0 5px 0 var(--accent-2)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:14.5px;border-radius:14px;box-shadow:0 3px 0 var(--line-2)}
+.btn.sm:hover{box-shadow:0 3px 0 var(--line-2)}
+.btn:disabled{opacity:.45;box-shadow:none}
+
+/* ── แผงรายละเอียด ────────────────────────────────────────────────────── */
+.card.pad.insp{
+  display:flex;flex-direction:column;gap:24px;padding:0;
+  position:sticky;top:20px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+}
+@media (max-width:1000px){.card.pad.insp{position:static;max-height:none;overflow:hidden}}
+.insp>*{margin-inline:24px}
+.insp>:first-child{margin-top:24px}
+.insp>:last-child{margin-bottom:26px}
+.insp h3{
+  display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--ink);
+  letter-spacing:0;text-transform:none;
+}
+.insp h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--accent);transform:rotate(45deg);flex:none}
+.insp h3::after{content:"";flex:1;height:2px;border-radius:2px;background:var(--line)}
+
+.insp>.hero{
+  margin:0;padding:26px 24px 24px;gap:16px;align-items:flex-start;
+  background:color-mix(in srgb,var(--accent) 11%,var(--surface));
+  border-bottom:2px solid var(--line);
+}
+.hero{display:flex;gap:16px;align-items:flex-start}
+.mzgbox{position:relative;width:104px;height:104px;flex:none;filter:drop-shadow(0 4px 0 var(--accent-ring))}
+.mzg{position:absolute;inset:0;width:100%;height:100%}
+.mzg rect{fill:var(--surface);stroke:var(--accent);stroke-width:2.5}
+.mzg path{stroke:var(--accent-ring);stroke-width:1.3;stroke-dasharray:3 4;fill:none;opacity:1}
+.mzgch{
+  position:absolute;inset:0;display:grid;place-items:center;line-height:1;
+  font-family:var(--cn);font-weight:700;color:var(--ink);cursor:pointer;
+}
+.mzgch:hover{color:var(--accent)}
+.hinfo{display:flex;flex-direction:column;gap:9px;min-width:0;flex:1 1 130px;padding-top:2px}
+.hpy{font-family:var(--num);font-size:25px;font-weight:700;line-height:1.3;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center}
+.hpy .syl{gap:6px}
+.hpy .tm{width:20px;height:14px}
+.htrad{font-size:13.5px;color:var(--ink-2)}
+.htrad b{font-family:var(--cn);font-size:16px;font-weight:600;color:var(--ink)}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+
+.ico{
+  width:48px;height:48px;flex:none;display:grid;place-items:center;color:var(--accent-2);
+  background:var(--surface);border:2px solid var(--line-2);border-radius:16px 16px 16px 6px;box-shadow:0 3px 0 var(--line-2);
+}
+.ico svg{width:20px;height:20px;fill:currentColor}
+.ico:hover{border-color:var(--accent);color:var(--accent)}
+.ico.on{color:var(--accent);border-color:var(--accent);background:var(--accent-wash);box-shadow:0 3px 0 var(--accent-ring)}
+#addcard:not(.on){background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 3px 0 var(--accent-2)}
+#addcard:not(.on):hover{background:var(--accent-hi);border-color:var(--accent-hi);color:var(--on-accent)}
+
+.freq{display:flex;flex-direction:column;gap:9px}
+.freq .muted{font-size:13.5px;color:var(--ink-2)}
+.freqbar{height:16px;border-radius:999px;background:var(--surface-2);border:2px solid var(--line);overflow:hidden}
+.freqbar i{
+  display:block;height:100%;border-radius:999px;background-color:var(--accent);transform-origin:left;
+  background-image:repeating-linear-gradient(-45deg,transparent 0 9px,#ffffff33 9px 18px);
+}
+
+.means{counter-reset:m;display:flex;flex-direction:column;gap:10px}
+.means div{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.55}
+.means div::before{
+  counter-increment:m;content:counter(m);flex:none;width:28px;height:28px;min-width:0;margin-top:1px;border:0;
+  display:grid;place-items:center;border-radius:10px 10px 10px 3px;
+  background:var(--accent-wash);color:var(--accent-2);font-family:var(--num);font-size:13.5px;font-weight:800;
+}
+
+.sect{display:flex;flex-direction:column;gap:12px}
+.cch{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;
+  background:var(--surface);border:2px solid var(--line-2);border-radius:15px;box-shadow:0 3px 0 var(--line-2);
+  font-size:14px;color:var(--ink);
+}
+.cch .zh{font-family:var(--cn);font-size:19px;font-weight:600;line-height:1.2}
+.cch .g{font-size:12.5px;color:var(--ink-2);max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cch:hover{border-color:var(--accent);background:var(--accent-wash)}
+
+.cblock{
+  display:flex;gap:14px;align-items:flex-start;padding:14px 16px 16px;
+  background:var(--surface-2);border:2px solid var(--line);border-radius:22px 22px 22px 8px;
+}
+.cblock .big{
+  flex:none;width:68px;height:68px;display:grid;place-items:center;
+  background:var(--surface);border:2px solid var(--line-2);border-radius:17px;box-shadow:0 3px 0 var(--line-2);
+  font-family:var(--cn);font-size:42px;font-weight:700;line-height:1;
+}
+.cblock .ci{display:flex;flex-direction:column;gap:7px;min-width:0;flex:1}
+.cline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.cline .cp{font-family:var(--num);font-size:19px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.cdef{font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.ids{display:flex;align-items:center;gap:9px;font-family:var(--cn);font-size:16px;color:var(--ink-2)}
+.idsg{width:20px;height:20px;flex:none}
+.idsg rect{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:1}
+.idsg rect.f{fill:var(--accent);opacity:.22;stroke:none}
+
+.ex{display:flex;flex-direction:column;gap:12px}
+.exi{
+  display:flex;flex-direction:column;gap:4px;padding:12px 16px 12px 18px;
+  background:var(--surface-2);border-left:5px solid var(--accent-ring);border-radius:6px 20px 20px 6px;
+}
+.exi:hover{border-color:var(--accent)}
+.exi .zh{font-family:var(--cn);font-size:19px;line-height:1.8}
+.exi .zh mark{
+  background:var(--accent-wash);color:var(--accent-2);font-weight:700;border-radius:6px;padding:0 4px;
+  box-shadow:inset 0 -2px 0 var(--accent-ring);
+}
+.exi .en{font-size:14px;line-height:1.55;color:var(--ink-2)}
+
+/* ── ประโยคพร้อมพินอินกำกับรายตัวอักษร ────────────────────────────────────
+   ใช้ ruby ซึ่งเบราว์เซอร์ขึ้นบรรทัดใหม่ให้เองถูกต้อง และพินอินอยู่ตรงหัวอักษรเสมอ
+   ไม่ใช่พินอินแถวเดียวข้างล่างที่นักเรียนต้องนับเองว่าพยางค์ไหนของอักษรไหน
+   line-height ต้องสูงขึ้นเพราะ rt กินที่เหนือบรรทัด ไม่งั้นสองบรรทัดจะทับกัน */
+.rb{display:block;line-height:2.5}
+/* เจาะจงกว่า .exi .zh และ .face .sx ที่ตั้ง line-height ไว้ต่ำกว่า จะได้ไม่ต้องพึ่งลำดับในไฟล์ */
+.exi .zh.rb,.face .sx.rb,.qex.rb,.qsent.rb{line-height:2.5}
+.rb ruby{ruby-position:over;-webkit-ruby-position:before;margin:0 1px}
+.rb rt{
+  font-family:var(--num);font-size:.52em;font-weight:600;line-height:1.25;
+  letter-spacing:.1px;text-align:center;
+}
+.rb ruby.hit,.rb span.hit{
+  background:var(--accent-wash);border-radius:6px;padding:0 3px;
+  box-shadow:inset 0 -2px 0 var(--accent-ring);
+}
+.rb ruby.hit{color:var(--accent-2);font-weight:700}
+.rb .blank2{color:var(--accent);letter-spacing:-.06em;padding:0 2px}
+
+/* ปุ่มฟังเสียงทั้งประโยค เล็กแต่ยังเป็นเป้าแตะเต็มขนาด */
+.say1{
+  flex:none;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-3);display:inline-grid;place-items:center;
+  cursor:pointer;vertical-align:middle;transition:color .15s,border-color .15s;
+}
+.say1 svg{width:17px;height:17px;fill:currentColor}
+.say1:active{transform:scale(.93)}
+@media (hover:hover){ .say1:hover{color:var(--accent);border-color:var(--accent)} }
+.exsay{display:flex;justify-content:flex-end;margin-top:-6px}
+/* ความหมายของประโยคตัวอย่าง วางใต้ประโยคเป็นบรรทัดแยก ตัวเล็กกว่าเพราะเป็นตัวช่วย ไม่ใช่สิ่งที่ต้องท่อง */
+.exen{
+  display:block;font-family:var(--ui);font-size:13px;line-height:1.5;
+  color:var(--ink-3);margin-top:6px;text-align:left;
+}
+.qex .exen,.face .sx .exen{max-width:40ch}
+.qcard.intro .exen{text-align:center;margin-left:auto;margin-right:auto}
+.muted{font-size:13.5px;color:var(--ink-3)}
+.blank{font-size:15px;line-height:1.7;color:var(--ink-2);padding:2px 0}
+
+/* ── เวที (ฟองคำ / ราก) ───────────────────────────────────────────────── */
+.stage{
+  position:relative;overflow:hidden;border-radius:0 0 26px 26px;
+  background-color:var(--surface);
+  background-image:radial-gradient(var(--grid) 1.6px,transparent 1.8px);background-size:28px 28px;
+}
+.card.stage{border-radius:var(--r-card)}
+.stage svg.canvas{display:block;width:100%;height:clamp(420px,64vh,720px);touch-action:none}
+.ovl{
+  position:absolute;pointer-events:none;max-width:calc(100% - 28px);backdrop-filter:none;
+  padding:7px 16px;border-radius:20px;font-size:13.5px;font-weight:600;color:var(--ink-2);
+  background:var(--surface);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);
+}
+.ovl.bl{left:14px;bottom:16px}
+.ovl.tr{right:14px;top:14px;font-family:var(--num);font-variant-numeric:tabular-nums}
+.node circle{cursor:pointer}
+.node text{pointer-events:none;text-anchor:middle;dominant-baseline:central;font-family:var(--cn);font-weight:600}
+.node.dim{opacity:.16}
+.link{fill:none;stroke-linecap:round}
+
+/* ── ท่องจำ ───────────────────────────────────────────────────────────── */
+.study{display:flex;flex-direction:column;gap:22px;align-items:center;padding:6px 0 18px;min-height:clamp(420px,64vh,700px);justify-content:center}
+.study h4{font-size:26px;text-align:center}
+.study .muted{text-align:center;font-size:15px;color:var(--ink-2)}
+.study .row{justify-content:center}
+
+.prog{
+  width:100%;max-width:520px;display:flex;align-items:center;gap:20px;flex-wrap:nowrap;justify-content:space-between;
+  padding:14px 22px 14px 16px;background:var(--surface);border:2px solid var(--line);border-radius:30px 30px 30px 10px;
+  box-shadow:0 4px 0 var(--line);
+}
+.ringwrap{position:relative;display:grid;place-items:center;flex:none}
+.ring{width:72px;height:72px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6;stroke-linecap:round}
+.ring .tr{stroke:var(--line)}
+.ring .vl{stroke:var(--accent)}
+.ringwrap span{position:absolute;font-family:var(--num);font-size:16px;font-weight:800;color:var(--accent-2)}
+.st{display:flex;flex:1;justify-content:space-around;gap:6px 14px;text-align:center;font-size:12.5px;color:var(--ink-2);line-height:1.3}
+.st span+span{padding-left:14px;border-left:2px solid var(--line)}
+.st b{display:block;font-family:var(--num);font-variant-numeric:tabular-nums;font-size:26px;font-weight:800;line-height:1.15;color:var(--ink)}
+.prog .st{flex-wrap:nowrap}
+
+.flip{perspective:1600px;width:100%;max-width:520px;height:clamp(300px,44vh,360px)}
+.flipin{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.flip.on .flipin{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:26px 22px 54px;text-align:center;
+  background:var(--surface);border:2px solid var(--line);border-radius:38px 38px 38px 12px;
+  box-shadow:0 8px 0 var(--line-2),var(--shadow-2);
+}
+.face>*{position:relative;z-index:1}
+.face:not(.back)::before{
+  content:"";position:absolute;z-index:0;top:50%;left:50%;width:min(76%,248px);aspect-ratio:1;transform:translate(-50%,-52%);
+  background:var(--line);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23000'%3E%3Crect x='1.5' y='1.5' width='97' height='97' rx='14' stroke-width='2.4'/%3E%3Cpath d='M50 4V96M4 50H96M9 9 91 91M91 9 9 91' stroke-width='1.3' stroke-dasharray='3 5'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23000'%3E%3Crect x='1.5' y='1.5' width='97' height='97' rx='14' stroke-width='2.4'/%3E%3Cpath d='M50 4V96M4 50H96M9 9 91 91M91 9 9 91' stroke-width='1.3' stroke-dasharray='3 5'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.face.back{
+  transform:rotateY(180deg);padding-bottom:26px;
+  background:color-mix(in srgb,var(--accent) 8%,var(--surface));
+  border-color:var(--accent-ring);box-shadow:0 8px 0 var(--accent-ring),var(--shadow-2);
+}
+.face .zh{font-family:var(--cn);font-size:clamp(66px,19vw,108px);line-height:1.1;font-weight:700}
+.face .zhs{font-family:var(--cn);font-size:44px;line-height:1.15;font-weight:700}
+.face .py{font-family:var(--num);font-size:28px;font-weight:700;display:flex;gap:4px 14px;align-items:center;flex-wrap:wrap;justify-content:center}
+.face .mn{font-size:18px;line-height:1.5;color:var(--ink);max-width:34ch;font-weight:500}
+.face .sx{font-family:var(--cn);font-size:15.5px;line-height:1.8;color:var(--ink-2);max-width:34ch}
+.face .sx mark{background:transparent;color:var(--accent-2);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent-ring)}
+.face .hintk{
+  position:absolute;left:18px;right:18px;bottom:16px;font-size:13.5px;line-height:1.4;color:var(--ink-3);
+}
+
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;max-width:520px}
+.gr{
+  --gc:var(--accent)!important;
+  position:relative;min-height:80px;padding:12px 6px 10px;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;
+  background:var(--surface);border:2px solid var(--line-2);border-radius:20px 20px 20px 7px;box-shadow:0 4px 0 var(--line-2);
+}
+.gr::before{
+  content:"";width:26px;height:11px;margin-bottom:4px;
+  background:linear-gradient(90deg,var(--gc) calc(var(--fill,1) * 25%),var(--line-2) 0);
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 4px,#0000 4px 7px);
+  mask:repeating-linear-gradient(90deg,#000 0 4px,#0000 4px 7px);
+  border-radius:2px;
+}
+.gr[data-g="0"]{--fill:1}
+.gr[data-g="1"]{--fill:2}
+.gr[data-g="2"]{--fill:3}
+.gr[data-g="3"]{--fill:4}
+.gr .g{font-size:18px;font-weight:700;line-height:1.2;color:var(--ink)}
+.gr .d{font-family:var(--num);font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.gr .k{
+  position:absolute;top:7px;right:8px;margin:0;font-family:var(--num);font-size:11px;font-weight:700;line-height:1;color:var(--ink-3);
+  border:1.5px solid var(--line-2);border-bottom-width:2.5px;border-radius:6px;padding:2px 6px;background:var(--surface-2);
+}
+.gr:hover{border-color:var(--accent);background:var(--accent-wash)}
+.gr:hover .g{color:var(--accent-2)}
+
+/* ── ที่มา ────────────────────────────────────────────────────────────── */
+.prose{display:flex;flex-direction:column;gap:26px;max-width:76ch}
+.prose p{margin:0;line-height:1.75}
+.prose h4{display:flex;align-items:center;gap:12px;font-size:21px}
+.prose h4::before{content:"";width:8px;height:24px;border-radius:4px 4px 4px 2px;background:var(--accent);flex:none}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px}
+.sbox{
+  position:relative;padding:16px 18px 15px;
+  background:var(--surface-2);border:2px solid var(--line);border-radius:22px 22px 22px 8px;box-shadow:0 4px 0 var(--line);
+}
+.sbox .v{font-family:var(--num);font-size:31px;font-weight:800;line-height:1.2;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--accent-2)}
+.sbox .k{font-size:13.5px;color:var(--ink-2);margin-top:2px}
+.tw{overflow-x:auto;border:2px solid var(--line);border-radius:22px}
+table.t{border-collapse:collapse;width:100%;font-size:14.5px}
+table.t th,table.t td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:2px solid var(--line)}
+table.t tr:last-child td{border-bottom:0}
+table.t th{font-size:13px;font-weight:700;color:var(--ink-2);background:var(--surface-2);text-transform:none;letter-spacing:0}
+table.t td b{color:var(--accent-2)}
+
+/* ── กำลังโหลด / toast ───────────────────────────────────────────────── */
+.load{display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;min-height:360px;text-align:center;color:var(--ink-2)}
+.loadch{
+  width:104px;height:104px;display:grid;place-items:center;
+  background:var(--surface);border:2px solid var(--line);border-radius:32px 32px 32px 10px;box-shadow:0 5px 0 var(--accent-ring);
+  font-family:var(--cn);font-size:56px;font-weight:700;line-height:1;color:var(--accent);opacity:1;
+}
+.study .loadch{margin-bottom:2px}
+.track{width:min(300px,72vw);height:12px;border-radius:999px;background:var(--surface-2);border:2px solid var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:34%;border-radius:999px;background:var(--accent)}
+
+#toast{
+  position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:90;
+  max-width:calc(100vw - 32px);padding:13px 24px;border-radius:20px 20px 20px 6px;
+  background:var(--ink);color:var(--bg);font-size:15px;font-weight:700;text-align:center;
+  box-shadow:0 4px 0 var(--accent),var(--shadow-pop);
+  transform:translate(-50%,24px);opacity:0;pointer-events:none;
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── จอแคบ: แถบเมนูล่างแบบแอป ───────────────────────────────────────── */
+@media (max-width:620px){
+  body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  header{border-radius:0 0 28px 28px}
+  header::before{font-size:180px;top:-30px;right:-6px}
+  header::after{display:none}
+  .hwrap{padding-block:14px var(--hdr-pad-b,22px);gap:14px}
+  .brand .t b{font-size:19px}
+  .seal{width:46px;height:46px;font-size:27px;border-radius:16px 16px 16px 5px}
+
+  .modes{
+    position:fixed;left:0;right:0;bottom:0;z-index:80;margin:0;gap:2px;
+    padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));
+    background:var(--surface);border:0;border-top:2px solid var(--line);border-radius:26px 26px 0 0;
+    box-shadow:0 -10px 28px -10px var(--shade);
+  }
+  .mode-pill{display:none}
+  /* ระหว่างคาบเรียนซ่อนแถบเมนูล่าง คืนพื้นที่ราว 86px ให้บัตรคำกับปุ่มคะแนน
+     วัดที่ 320x700 แล้วหน้ายาวเกินจอ 171px ปุ่มล่างทั้งสี่ตัวตกไปอยู่ใต้แถบเมนูพอดี
+     ออกจากบทได้ด้วยปุ่ม "ออกจากบท" ซึ่งพากลับหน้าเส้นทางที่มีเมนูครบตามเดิม
+     ใช้เฉพาะตอนเรียนบท ไม่ใช่ตอนทบทวนตามกำหนด ซึ่งเข้าออกได้อิสระ */
+  body.lesson .modes{display:none}
+  body.lesson{padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
+  .mode{
+    flex:1 1 0;min-width:0;min-height:58px;padding:6px 2px;flex-direction:column;justify-content:center;gap:3px;
+    border-radius:18px;font-size:12.5px;color:var(--ink-3);
+  }
+  .mode::before{width:25px;height:25px}
+  .mode:hover{color:var(--ink-2)}
+  .mode[aria-selected="true"]{color:var(--accent-2);background:var(--accent-wash)}
+
+  .filters{gap:10px}
+  .fld.grow{order:0;flex:1 1 100%;max-width:none}
+  .filters #sys{order:1;flex:none}
+  .filters #sys button{padding:0 12px}
+  .filters .fld:not(.grow){order:2;flex:1 1 0;min-width:0;padding:0 14px;gap:8px}
+  /* ป้าย "เรียง" ซ่อนทางสายตาแต่ยังอ่านออกเสียงได้ เพื่อให้ช่องเรียงนั่งแถวเดียวกับ HSK 3.0/2.0 */
+  .filters .fld:not(.grow) label{
+    position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;
+  }
+  .filters #lvchips{order:3}
+  .filters #kind{order:4}
+  .filters #lvchips,.filters #kind{flex:1 1 100%;min-width:0}
+  .filters .row{
+    flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-right:28px;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),#0000);
+  }
+  .filters .row::-webkit-scrollbar{display:none}
+  .filters #kind{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),#0000)}
+
+  .shell{padding-block:22px 28px}
+  .pad{padding:18px}
+  .wgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  .wc{min-height:136px;padding:14px 14px 12px}
+  .wc .zh{font-size:32px}
+  .wc .py{font-size:15px}
+  .wc .r2 .chipt:nth-child(n+3){display:none}
+  .sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .sbox .v{font-size:26px}
+  .ovl{font-size:12.5px;padding:6px 14px}
+  .insp>*{margin-inline:18px}
+  .insp>.hero{padding:22px 18px 20px}
+  .mzgbox{width:92px;height:92px}
+  .hpy{font-size:23px}
+  .study{min-height:0;gap:20px}
+  .prog{padding:12px 16px 12px 12px;gap:12px}
+  .ring{width:64px;height:64px}
+  .st b{font-size:23px}
+  .st span+span{padding-left:10px}
+  .flip{height:clamp(290px,48vh,340px)}
+  .grades{grid-template-columns:repeat(2,1fr);gap:12px}
+  .gr{min-height:76px}
+  #toast{bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ── ตารางหน้า "ที่มา" บนจอแคบ ─────────────────────────────────────────────────
+   ตารางสามคอลัมน์ที่ 375px ได้คอลัมน์ละ ~100px แถวเดียวสูง 374px คำไทยแตกกลางคำ (360px ต้องเลื่อนข้างในกรอบ)
+   จึงเปลี่ยนแต่ละแถวเป็นฟองแนวตั้ง: ชื่อ / รายละเอียด / "ป้าย: ค่า"
+   • สามคอลัมน์ (แหล่ง/ให้อะไร/สัญญาอนุญาต) ซ้อนที่ ≤500px: วัดตารางเดิมแล้วที่ 430px คอลัมน์เล็กสุด 114px แถวสูง 235px
+     ที่ 520px คอลัมน์เล็กสุด 124px แถวสูง 142px เริ่มอ่านได้ในรูปตาราง (ซ้อนที่ 568px จะสูงกว่าเดิมเปล่า ๆ)
+   • สองคอลัมน์ (ปัญหา/วิธีจัดการ) คอลัมน์ละ ~150px ที่ 375px อ่านได้ดีอยู่แล้ว (ซ้อนแล้วหน้ายาวขึ้น 220-300px)
+     จึงซ้อนเฉพาะ ≤359px ที่คอลัมน์เหลือ ~120px
+   • ตารางปุ่มลัดไม่มี <thead> สองคอลัมน์สั้น ๆ คงเป็นตาราง
+   • ป้ายหัวคอลัมน์ในฟองเขียนซ้ำด้วย ::before เพราะ CSS อ่านข้อความจาก <th> ไม่ได้
+     ถ้าแก้ข้อความหัวตารางใน renderSrc() ต้องแก้ content ตรงนี้ตาม
+   • ตัวเลือกขึ้นต้นด้วย .tw เพื่อให้ชนะกฎ table.t td ในบล็อกจอเตี้ยของ index.html
+     (padding 7px 9px, font 12.5px, overflow-wrap:anywhere ซึ่งหั่นคำกลางคำ) โดยไม่ต้องแก้ไฟล์นั้น */
+@media (max-width:500px){
+  .tw:has(th:nth-child(3)){border:0;border-radius:0;overflow:visible}
+  .tw table.t:has(th:nth-child(3)),
+  .tw table.t:has(th:nth-child(3)) tbody,
+  .tw table.t:has(th:nth-child(3)) tr,
+  .tw table.t:has(th:nth-child(3)) td{display:block;width:auto}
+  .tw table.t:has(th:nth-child(3)) thead{
+    position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;
+  }
+  .tw table.t:has(th:nth-child(3)) tbody{display:flex;flex-direction:column;gap:12px}
+  .tw table.t:has(th:nth-child(3)) tr{
+    padding:14px 16px 16px;
+    background:var(--surface-2);border:2px solid var(--line);border-radius:22px 22px 22px 8px;box-shadow:0 4px 0 var(--line);
+  }
+  .tw table.t:has(th:nth-child(3)) td{
+    padding:0;border:0;font-size:15px;line-height:1.65;color:var(--ink-2);
+    overflow-wrap:break-word;word-break:normal;
+  }
+  /* คอลัมน์แรกเป็นหัวข้อของฟอง คอลัมน์สามเป็นแถว "สัญญาอนุญาต  ค่า" */
+  .tw table.t:has(th:nth-child(3)) td:nth-child(1){font-size:16.5px;font-weight:700;line-height:1.4;color:var(--ink)}
+  .tw table.t:has(th:nth-child(3)) td:nth-child(2){margin-top:4px}
+  .tw table.t:has(th:nth-child(3)) td:nth-child(3){
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;
+    margin-top:12px;padding-top:11px;border-top:2px dashed var(--line);
+    font-size:14px;font-weight:600;color:var(--ink);
+  }
+  .tw table.t:has(th:nth-child(3)) td:nth-child(3)::before{content:"สัญญาอนุญาต";font-size:12.5px;font-weight:700;color:var(--ink-3)}
+}
+@media (max-width:359px){
+  .tw:has(thead):not(:has(th:nth-child(3))){border:0;border-radius:0;overflow:visible}
+  .tw table.t:has(thead):not(:has(th:nth-child(3))),
+  .tw table.t:has(thead):not(:has(th:nth-child(3))) tbody,
+  .tw table.t:has(thead):not(:has(th:nth-child(3))) tr,
+  .tw table.t:has(thead):not(:has(th:nth-child(3))) td{display:block;width:auto}
+  .tw table.t:has(thead):not(:has(th:nth-child(3))) thead{
+    position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;
+  }
+  .tw table.t:has(thead):not(:has(th:nth-child(3))) tbody{display:flex;flex-direction:column;gap:12px}
+  .tw table.t:has(thead):not(:has(th:nth-child(3))) tr{
+    padding:14px 16px 16px;
+    background:var(--surface-2);border:2px solid var(--line);border-radius:22px 22px 22px 8px;box-shadow:0 4px 0 var(--line);
+  }
+  .tw table.t:has(thead):not(:has(th:nth-child(3))) td{
+    padding:0;border:0;font-size:15px;line-height:1.65;color:var(--ink-2);
+    overflow-wrap:break-word;word-break:normal;
+  }
+  .tw table.t:has(thead):not(:has(th:nth-child(3))) td::before{
+    display:block;margin-bottom:1px;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--ink-3);
+  }
+  .tw table.t:has(thead):not(:has(th:nth-child(3))) td:nth-child(1){color:var(--ink)}
+  .tw table.t:has(thead):not(:has(th:nth-child(3))) td:nth-child(1)::before{content:"ปัญหาที่เจอ"}
+  .tw table.t:has(thead):not(:has(th:nth-child(3))) td:nth-child(2){margin-top:12px;padding-top:11px;border-top:2px dashed var(--line)}
+  .tw table.t:has(thead):not(:has(th:nth-child(3))) td:nth-child(2)::before{content:"วิธีจัดการ"}
+}
+@media (max-width:380px){
+  /* ช่องเรียงโดนบีบ: "ความถี่ที่ใช้จริง" ยาว 96px แต่ที่ 360px (จอ Android ที่พบบ่อยที่สุด) ช่องเหลือ 89px
+     ถูกตัดท้าย 7px (320px ถูกตัดเหลือ 49px) ย่อ padding ปุ่ม HSK และช่องเรียงให้ช่องเรียงได้ที่เพิ่ม
+     ฟอนต์ 16px ต้องคงไว้ ลดแล้ว iOS จะซูมหน้าเองตอนแตะ */
+  .filters #sys button{padding:0 9px}
+  .filters .fld:not(.grow){padding:0 12px;gap:6px}
+  .fld select{text-overflow:ellipsis}
+  .brand .t span{font-size:12.5px}
+  .st{font-size:11.5px}
+  .st span+span{padding-left:8px}
+  .prog{gap:8px}
+}
+
+/* ── ช่องค้นหาติดบนจอตอนเลื่อน (CSS ล้วน ไม่แตะ markup) ───────────────────────
+   ปัญหา: หัวหน้าสูง 328px (40% ของจอ 812px) เลื่อนหายไปทั้งแผ่น เปลี่ยนคำค้นต้องลากย้อนไปสุดหน้า
+   วิธี: หัวหน้าเป็น sticky ที่ top ติดลบ เลื่อนพ้น --hdr-away แล้วแผ่นหยกค้างไว้เฉพาะแถบล่างสุด
+         ซึ่งเป็นช่องค้นหา (ย้ายไปไว้ล่างสุดของตัวกรองด้วย order) ส่วนที่เหลือเลื่อนหายตามปกติ
+   • ที่ scrollY=0 ความสูงหัวหน้าเกือบเท่าเดิม ไม่เพิ่มพื้นที่ ข้อแลกคือตอนเลื่อนไกลมีแถบค้างบนจอสูง 72px (+เงา 6px)
+   • ตัวกรองอื่น (HSK/ระดับ/ชนิด/เรียง) ยังต้องเลื่อนกลับขึ้นไปหา ติดจอเฉพาะช่องค้นหาเท่านั้น
+   • --hdr-away = ความสูงหัวหน้าทั้งหมด − แถบที่ต้องการให้ค้าง (วัดจริงด้วย getBoundingClientRect: หัวหน้าสูง
+     324px เท่ากันทุกความกว้าง 320-620px เพราะทุกแถวล็อกความสูงด้วย min-height และไม่พับบรรทัด
+     ช่องค้นหาสูง 50px ชิดล่างเว้น --hdr-pad-b 14px เหนือช่องเว้นช่องว่างเดิม 10px เหลือ 8px)
+     ถ้าเพิ่ม/ลดแถวตัวกรอง ต้องปรับเลขนี้ตาม: น้อยไป = แถบที่ค้างเห็นแถวอื่นโผล่ขึ้นมา, มากไป = ช่องค้นหาถูกตัดหาย
+   • body ต้องสูงตามเนื้อหา (แก้ไว้ที่ส่วนฐานด้านบน) ไม่งั้น sticky หลุดหลังเลื่อนไปหนึ่งจอ (วัดแล้ว)
+   • ยกเว้น iOS (WebKit): ยังทดสอบกับเครื่องจริงไม่ได้ และหัวหน้านี้ห่อปุ่มเมนูล่าง (position:fixed) ไว้ข้างใน
+     iOS จึงคงพฤติกรรมเดิมทุกอย่าง (ช่องค้นหาอยู่บนสุด หัวหน้าไม่ติดจอ) ถ้าทดสอบบนไอโฟนแล้วเมนูล่างปกติดี
+     ให้ลบบรรทัด @supports not (-webkit-touch-callout:none) ครอบนี้ออก (แค่ครอบ ไม่ต้องแก้ข้างใน) */
+@supports not (-webkit-touch-callout:none){
+  @media (max-width:620px){
+    header{
+      --hdr-pad-b:14px;
+      --hdr-away:252px;
+      position:sticky;top:calc(env(safe-area-inset-top,0px) - var(--hdr-away));z-index:60;
+    }
+    /* ค้างเฉพาะโหมดคลังคำ: ท่องจำ/ที่มาซ่อนตัวกรองไว้ ส่วนฟองคำ/ราก ช่องค้นหาไม่ได้กรองกราฟ
+       (และแถบที่ค้างจะบังกราฟ 72px) จึงคงเป็นแผ่นที่เลื่อนหายตามปกติ */
+    header:not(:has(.mode[data-m="list"][aria-selected="true"])){position:relative;top:auto;z-index:auto}
+    .filters .fld.grow{order:5}
+    /* scrollIntoView (ปุ่ม J/K, เลือกคำ) ต้องไม่หยุดใต้แถบที่ค้าง */
+    html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+  }
+}
+
+/* ── โทรศัพท์แนวนอน (จอเตี้ย) ────────────────────────────────────────────────
+   812x375: หัวหน้าสูง 418px = 111% ของจอ เปิดมาไม่เห็นการ์ดสักใบ (ตัวควบคุมพับเป็น 5 แถว)
+   ย่อให้ตัวควบคุมทั้งหมดเป็นแถบเดียวที่เลื่อนข้างได้ (ช่องค้นหา → HSK → เรียง → ระดับ → ชนิด) เหลือ 148px
+   วางท้ายบล็อกจอแคบและบล็อก sticky เพื่อทับได้ (ที่ ≤620px กว้างก็เข้าเงื่อนไขนี้ได้ เช่น 568x320)
+   หัวหน้าไม่ติดจอในแนวนอน: ค่า --hdr-away ของบล็อกด้านบนคิดไว้สำหรับหัวหน้าแนวตั้งสูง 324px เท่านั้น */
+@media (max-height:500px) and (orientation:landscape){
+  header,header:not(:has(.mode[data-m="list"][aria-selected="true"])){position:relative;top:auto;z-index:auto}
+  .hwrap{padding-block:10px 14px;gap:10px}
+  .hrow{flex-wrap:nowrap;gap:12px}
+  .brand .t span{display:none}
+  .seal{width:44px;height:44px;font-size:25px}
+  .mode{min-height:44px;padding:0 14px;gap:7px;font-size:14.5px}
+  .filters{
+    flex-wrap:nowrap;gap:10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+    padding:4px 28px 4px 0;margin-block:-4px;  /* padding-block กันวงโฟกัสถูกตัด */
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),#0000);
+  }
+  .filters::-webkit-scrollbar{display:none}
+  .filters>*{flex:none}
+  .filters .fld.grow{order:0;flex:0 0 250px;max-width:none}
+  .filters .row{flex-wrap:nowrap;overflow:visible;padding-right:0;-webkit-mask-image:none;mask-image:none}
+  .filters #lvchips,.filters #kind{order:0;flex:none;-webkit-mask-image:none;mask-image:none}
+  .filters #sys,.filters .fld:not(.grow){order:0;flex:none}
+  .filters .fld:not(.grow){min-width:190px}
+  .filters .fld:not(.grow) label{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto}
+}
+
+/* จอสัมผัส: ไม่มีคีย์บอร์ด ซ่อนป้ายปุ่มลัด */
+@media (hover:none){.kbd,.gr .k,.face .hintk .kbd{display:none}}
+/* เครื่องที่ไม่มีเมาส์ก็ไม่มีแป้นพิมพ์ ป้ายปุ่มลัดถูกซ่อนไปแล้วด้านบน
+   แต่ประโยคที่ห่อมันอยู่จะเหลือ "กดเลข –" ลอยอยู่ จึงซ่อนทั้งประโยค */
+@media (hover:none){.qhint{display:none}}
+/* ...ยกเว้นตารางปุ่มลัดในหน้า "ที่มา": ทั้งคอลัมน์แรกของตารางเป็น .kbd ถ้าซ่อนก็เหลือช่องว่าง (วัดได้ 0 จาก 8 ป้ายที่เห็น) */
+@media (hover:none){.tw .kbd{display:inline}}
+/* ลิงก์ในตาราง สูงแค่ 19px (เป้าแตะต้องได้ 44px) ขยายพื้นที่แตะด้วย padding แล้วหัก margin ติดลบกลับ
+   ความสูงของบรรทัดจึงไม่เปลี่ยน */
+@media (max-width:620px),(pointer:coarse){
+  .tw td a{display:inline-block;padding-block:12px;margin-block:-12px}
+}
+
+/* ล้างท่า hover แบบขยับของสไตล์เดิม (ถ้ายังโหลดคู่กัน) ให้เหลือแค่เปลี่ยนสี
+   ท่าขยับจริงอยู่ในบล็อก no-preference ด้านล่างเท่านั้น */
+.pill:hover,.cch:hover,.ico:hover,.gr:hover,.mzgch:hover{transform:none}
+.gr:hover{box-shadow:0 4px 0 var(--line-2)}
+
+/* ── การเคลื่อนไหว: เปิดเฉพาะเมื่อผู้ใช้ไม่ได้ขอให้ลด ─────────────────── */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+
+  .mode{transition:color .25s var(--ease),background .25s var(--ease)}
+  .mode-pill{transition:left .45s var(--ease-back),width .45s var(--ease)}
+  .seal{transition:transform .35s var(--ease-back)}
+  .brand:hover .seal{transform:rotate(3deg) scale(1.06)}
+  .fld{transition:border-color .2s}
+  .seg button{transition:background .2s,color .2s}
+  .pill{transition:transform .2s var(--ease-back),background .2s,border-color .2s}
+  .pill:hover{transform:translateY(-2px)}
+  .pill:active{transform:translateY(1px)}
+
+  .wc{transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .2s,background .2s}
+  .wc .zh{transition:transform .25s var(--ease-back)}
+  .wc:hover{transform:translateY(-3px);border-color:var(--lvc,var(--line-2));box-shadow:0 7px 0 var(--lvc,var(--line-2))}
+  .wc[aria-current="true"]:hover{border-color:var(--accent);box-shadow:0 7px 0 var(--accent)}
+  .wc:hover .zh{transform:scale(1.07)}
+  .wc:active{transform:translateY(3px);box-shadow:0 1px 0 var(--lvc,var(--line-2))}
+  .wc[aria-current="true"]:active{box-shadow:0 1px 0 var(--accent)}
+
+  .btn{transition:transform .16s var(--ease),box-shadow .16s var(--ease),background .2s,border-color .2s,color .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--line-2)}
+  .btn.primary:hover{box-shadow:0 7px 0 var(--accent-2)}
+  .btn.sm:hover{box-shadow:0 5px 0 var(--line-2)}
+  .btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--line-2)}
+  .btn.primary:active{box-shadow:0 1px 0 var(--accent-2);transform:translateY(4px)}
+  .btn:disabled:hover,.btn:disabled:active{transform:none}
+
+  .ico,.cch{transition:transform .16s var(--ease),box-shadow .16s var(--ease),background .2s,border-color .2s,color .2s}
+  .ico:hover,.cch:hover{transform:translateY(-2px)}
+  .ico:active,.cch:active{transform:translateY(3px);box-shadow:0 0 0 transparent}
+  .mzgch{transition:color .2s,transform .3s var(--ease-back)}
+  .mzgch:hover{transform:scale(1.08)}
+
+  .gr{transition:transform .16s var(--ease),box-shadow .16s var(--ease),background .2s,border-color .2s}
+  .gr:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--accent-ring)}
+  .gr:active{transform:translateY(4px);box-shadow:0 0 0 var(--line-2)}
+  .gr .g{transition:color .2s}
+
+  .flipin{transition:transform .62s cubic-bezier(.3,.9,.3,1)}
+  .ring .vl{transition:stroke-dashoffset .8s var(--ease)}
+
+  .node circle{transition:filter .2s}
+  .nodewrap{transition:opacity .35s var(--ease)}
+  #toast{transition:opacity .3s var(--ease),transform .35s var(--ease-back)}
+
+  /* ภาพเข้า */
+  .stag>*{animation:rise .5s var(--ease) backwards;animation-delay:calc(var(--i,0) * 18ms)}
+  .swap{animation:swapin .4s var(--ease) backwards}
+  .inkdrop{animation:ink .55s var(--ease) backwards}
+  .popin{animation:pop .45s var(--ease-back) backwards}
+  .freqbar i{animation:grow .8s var(--ease) backwards}
+  .loadch{animation:bob 1.6s ease-in-out infinite}
+  .track i{animation:slide 1.15s ease-in-out infinite}
+  @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.97)}}
+  @keyframes swapin{from{opacity:0;transform:translateY(8px)}}
+  @keyframes ink{from{opacity:0;transform:scale(.86);filter:blur(7px)}}
+  @keyframes pop{from{opacity:0;transform:scale(.88)}}
+  @keyframes grow{from{transform:scaleX(0)}}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+  @keyframes slide{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition:none!important;scroll-behavior:auto!important;
+  }
+  .track i{width:100%}
+}

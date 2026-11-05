@@ -1,0 +1,2839 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#04745e"><meta name="description" content="เรียนคำศัพท์จีน HSK ครบ 11,470 คำ มีคำแปลไทย เส้นทางการเรียน แบบฝึก และพินอินทั้งประโยค"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="คำจีน HSK"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>html{color-scheme:light dark}:root{padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>คลังคำจีน HSK</title>
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<style>
+/* ──────────────────────────────────────────────────────────────────────────
+   เอกลักษณ์: 米字格 — ช่องตารางที่คนจีนใช้ฝึกคัดตัวอักษร
+   เส้นตารางจาง ๆ วิ่งอยู่ใต้ทั้งหน้า ตัวอักษรหลักนั่งในช่องของมันจริง ๆ
+   สีมีสามระบบที่แยกหน้าที่กันชัด: ชาดแดง = ปุ่มและสิ่งที่กดได้
+   สเกลไล่เฉด = ระดับความยาก  ห้าสี = วรรณยุกต์
+   ────────────────────────────────────────────────────────────────────────── */
+:root{
+  --bg:#f6f7fb;
+  --bg-2:#eef0f7;
+  --surface:#ffffff;
+  --surface-2:#f2f4fa;
+  --line:#e0e4ef;
+  --line-2:#ccd2e2;
+  --grid:#dde2ee;
+  --ink:#121620;
+  --ink-2:#4e576b;
+  --ink-3:#8a93a8;
+
+  --accent:#d93a1f;
+  --accent-2:#b32d14;
+  --accent-wash:#d93a1f12;
+  --accent-ring:#d93a1f45;
+
+  --l1:#0d9488; --l2:#0284c7; --l3:#4f46e5; --l4:#7c3aed; --l5:#be1d74; --l6:#c2410c; --l7:#92754a;
+  --n1:#c62a1f; --n2:#0b8a5e; --n3:#1b5fd9; --n4:#7b35c4; --n5:#78819a;
+
+  --shadow-1:0 1px 2px #0b102008, 0 2px 8px #0b10200a;
+  --shadow-2:0 2px 6px #0b10200f, 0 14px 38px #0b102014;
+  --shadow-pop:0 18px 48px #0b102022;
+
+  --cn:"Noto Serif SC",serif;
+  --ui:"Anuphan","IBM Plex Sans Thai","Noto Sans",system-ui,sans-serif;
+  --num:"Noto Sans","Anuphan",system-ui,sans-serif;
+
+  --r-s:9px; --r-m:14px; --r-l:20px;
+  --ease:cubic-bezier(.16,.84,.34,1);
+  --ease-back:cubic-bezier(.34,1.4,.5,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#090b11;
+    --bg-2:#0d1018;
+    --surface:#12151f;
+    --surface-2:#191d2a;
+    --line:#232838;
+    --line-2:#323950;
+    --grid:#1a1f2d;
+    --ink:#e9edf8;
+    --ink-2:#aab3c8;
+    --ink-3:#737d94;
+
+    --accent:#ff5a42;
+    --accent-2:#ff7a66;
+    --accent-wash:#ff5a4216;
+    --accent-ring:#ff5a4250;
+
+    --l1:#2dd4bf; --l2:#38bdf8; --l3:#818cf8; --l4:#a78bfa; --l5:#f472b6; --l6:#fb923c; --l7:#d6b56e;
+    --n1:#ff6b5c; --n2:#34d399; --n3:#60a5fa; --n4:#c084fc; --n5:#8892a8;
+
+    --shadow-1:0 1px 2px #00000040, 0 2px 8px #00000030;
+    --shadow-2:0 2px 6px #00000050, 0 14px 38px #00000045;
+    --shadow-pop:0 18px 48px #00000070;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#090b11; --bg-2:#0d1018; --surface:#12151f; --surface-2:#191d2a;
+  --line:#232838; --line-2:#323950; --grid:#1a1f2d;
+  --ink:#e9edf8; --ink-2:#aab3c8; --ink-3:#737d94;
+  --accent:#ff5a42; --accent-2:#ff7a66; --accent-wash:#ff5a4216; --accent-ring:#ff5a4250;
+  --l1:#2dd4bf; --l2:#38bdf8; --l3:#818cf8; --l4:#a78bfa; --l5:#f472b6; --l6:#fb923c; --l7:#d6b56e;
+  --n1:#ff6b5c; --n2:#34d399; --n3:#60a5fa; --n4:#c084fc; --n5:#8892a8;
+  --shadow-1:0 1px 2px #00000040, 0 2px 8px #00000030;
+  --shadow-2:0 2px 6px #00000050, 0 14px 38px #00000045;
+  --shadow-pop:0 18px 48px #00000070;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--ui);font-size:15px;line-height:1.55;letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:56px 56px;
+  background-position:center top;
+}
+h1,h2,h3,h4{margin:0;text-wrap:balance;font-weight:600;letter-spacing:-.01em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+
+/* ── header ───────────────────────────────────────────────────────────── */
+header{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:60;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid var(--line);
+}
+.hwrap{max-width:1340px;margin:0 auto;padding-block:10px;display:flex;flex-direction:column;gap:10px}
+.hrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.seal{
+  width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;flex:none;
+  display:grid;place-items:center;font-family:var(--cn);font-size:19px;font-weight:700;
+  box-shadow:0 2px 10px var(--accent-ring);
+}
+.brand .t{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand .t b{font-size:15px;font-weight:600;letter-spacing:-.015em}
+.brand .t span{font-size:11.5px;color:var(--ink-3)}
+
+.modes{display:flex;gap:2px;margin-left:auto;background:var(--surface-2);padding:3px;border-radius:999px;border:1px solid var(--line);position:relative}
+.mode{color:var(--ink-3);padding:6px 15px;border-radius:999px;font-size:13.5px;position:relative;z-index:1;transition:color .25s var(--ease);white-space:nowrap}
+.mode:hover{color:var(--ink-2)}
+.mode[aria-selected="true"]{color:var(--ink);font-weight:600}
+.mode-pill{
+  position:absolute;z-index:0;top:3px;bottom:3px;border-radius:999px;
+  background:var(--surface);box-shadow:var(--shadow-1);
+  transition:left .42s var(--ease), width .42s var(--ease);
+}
+@media (max-width:620px){.modes{width:100%;margin-left:0;justify-content:space-between}.mode{padding:6px 10px;font-size:12.5px}}
+
+/* ── filters ──────────────────────────────────────────────────────────── */
+.filters{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.fld{
+  display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-s);padding:5px 11px;min-width:0;transition:border-color .2s,box-shadow .2s;
+}
+.fld:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-wash)}
+.fld label{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.fld input,.fld select{font:inherit;font-size:13.5px;border:0;background:transparent;color:var(--ink);min-width:0;width:100%}
+.fld.grow{flex:1 1 210px;max-width:380px}
+.kbd{font-family:var(--num);font-size:10px;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:0 4px;flex:none}
+
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden}
+.seg button{padding:5px 12px;font-size:12.5px;color:var(--ink-3);transition:color .2s,background .2s;position:relative}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{color:var(--ink-2)}
+.seg button[aria-pressed="true"]{color:var(--accent);background:var(--accent-wash);font-weight:600}
+
+.pill{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-3);
+  border-radius:999px;padding:3.5px 12px;font-size:12px;display:inline-flex;gap:6px;align-items:center;
+  transition:transform .18s var(--ease-back),border-color .2s,color .2s,background .2s;
+}
+.pill:hover{transform:translateY(-1px);color:var(--ink-2)}
+.pill[aria-pressed="true"]{color:var(--ink);border-color:currentColor;background:var(--surface-2)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 18%,transparent)}
+.pill .n{font-family:var(--num);font-variant-numeric:tabular-nums;font-size:11px;opacity:.65}
+
+/* ── shell ────────────────────────────────────────────────────────────── */
+.shell{max-width:1340px;margin:0 auto;padding-block:16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 364px;gap:18px;align-items:start}
+@media (max-width:1000px){.shell{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--shadow-1)}
+.pad{padding:18px}
+
+/* ── word grid ────────────────────────────────────────────────────────── */
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:13px;font-size:12.5px;color:var(--ink-3)}
+.bar b{color:var(--ink);font-family:var(--num);font-variant-numeric:tabular-nums;font-weight:600}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.wc{
+  text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);
+  padding:11px 13px 10px;display:flex;flex-direction:column;gap:3px;min-width:0;position:relative;overflow:hidden;
+  transition:transform .22s var(--ease),border-color .22s,box-shadow .22s;
+}
+.wc::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--lvc,var(--line-2));
+  transform:scaleY(0);transform-origin:50% 0;transition:transform .3s var(--ease);
+}
+.wc:hover{transform:translateY(-2px);border-color:var(--line-2);box-shadow:var(--shadow-2)}
+.wc:hover::before{transform:scaleY(1)}
+.wc[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-wash)}
+.wc[aria-current="true"]::before{transform:scaleY(1);background:var(--accent)}
+.wc .r1{display:flex;align-items:center;gap:8px;min-width:0}
+.wc .zh{font-family:var(--cn);font-size:22px;font-weight:600;line-height:1.3;transition:transform .22s var(--ease-back);transform-origin:left center}
+.wc:hover .zh{transform:scale(1.06)}
+.wc .py{font-family:var(--num);font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:4px;min-width:0}
+.wc .mn{font-size:12.5px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wc .r2{display:flex;gap:5px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.lvdot{
+  font-family:var(--num);font-size:10px;font-weight:700;color:#fff;background:var(--lvc);
+  border-radius:999px;padding:1px 7px;letter-spacing:.02em;flex:none;
+}
+.chipt{font-size:10.5px;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:0 7px;white-space:nowrap}
+.tone1{color:var(--n1)}.tone2{color:var(--n2)}.tone3{color:var(--n3)}.tone4{color:var(--n4)}.tone5{color:var(--n5)}
+
+/* เส้นวรรณยุกต์ วาดรูปทรงของเสียงจริง */
+.tm{width:13px;height:9px;flex:none;overflow:visible}
+.tm path{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tm circle{fill:currentColor}
+
+.more{display:flex;justify-content:center;padding-top:16px}
+.btn{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);padding:8px 18px;font-size:13.5px;
+  transition:transform .18s var(--ease-back),border-color .2s,background .2s,box-shadow .2s;
+}
+.btn:hover{transform:translateY(-1px);border-color:var(--line-2);box-shadow:var(--shadow-1)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;box-shadow:0 2px 12px var(--accent-ring)}
+.btn.primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.btn.sm{padding:4px 11px;font-size:12px}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+
+/* ── inspector ────────────────────────────────────────────────────────── */
+.insp{display:flex;flex-direction:column;gap:17px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 118px)}
+@media (max-width:1000px){.insp{position:static}}
+.insp h3{
+  font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);font-weight:600;
+  display:flex;align-items:center;gap:8px;
+}
+.insp h3::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.hero{display:flex;gap:15px;align-items:flex-start}
+.mzgbox{position:relative;width:92px;height:92px;flex:none}
+.mzg{position:absolute;inset:0;width:100%;height:100%}
+.mzg rect{fill:var(--surface-2);stroke:var(--line-2);stroke-width:1.5}
+.mzg path{stroke:var(--line-2);stroke-width:1;stroke-dasharray:3 4;opacity:.85}
+.mzgch{
+  position:absolute;inset:0;display:grid;place-items:center;font-family:var(--cn);font-weight:700;
+  line-height:1;color:var(--ink);cursor:pointer;
+}
+.mzgch:hover{color:var(--accent)}
+.hinfo{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1;padding-top:3px}
+.hpy{font-family:var(--num);font-size:19px;font-weight:600;display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.hpy .syl{display:inline-flex;align-items:center;gap:4px}
+.htrad{font-size:11.5px;color:var(--ink-3)}
+.htrad b{font-family:var(--cn);font-weight:400;color:var(--ink-2)}
+.badges{display:flex;flex-wrap:wrap;gap:5px}
+
+.freq{display:flex;flex-direction:column;gap:4px}
+.freqbar{height:5px;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.freqbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transform-origin:left;animation:grow .7s var(--ease) backwards}
+@keyframes grow{from{transform:scaleX(0)}}
+
+.means{counter-reset:m;display:flex;flex-direction:column;gap:5px}
+.means div{display:flex;gap:9px;font-size:14px;line-height:1.5}
+.means div::before{
+  counter-increment:m;content:counter(m);font-family:var(--num);font-size:10px;font-weight:700;
+  color:var(--ink-3);border:1px solid var(--line);border-radius:5px;min-width:17px;height:17px;
+  display:grid;place-items:center;flex:none;margin-top:3px;
+}
+
+.sect{display:flex;flex-direction:column;gap:9px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.cch{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-s);padding:3px 9px;
+  font-size:13px;display:inline-flex;align-items:center;gap:6px;
+  transition:transform .18s var(--ease-back),border-color .2s,background .2s;
+}
+.cch:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--accent-wash)}
+.cch .zh{font-family:var(--cn);font-size:16px}
+.cch .g{font-size:10.5px;color:var(--ink-3);max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.cblock{
+  border:1px solid var(--line);border-radius:var(--r-m);padding:11px 12px;display:flex;gap:12px;
+  align-items:flex-start;background:var(--surface-2);
+}
+.cblock .big{font-family:var(--cn);font-size:36px;line-height:1;font-weight:600;flex:none}
+.cblock .ci{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.cline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px}
+.cline .cp{font-family:var(--num);font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.cdef{font-size:12px;color:var(--ink-3);line-height:1.45}
+.ids{display:flex;align-items:center;gap:7px;font-family:var(--cn);font-size:14px;color:var(--ink-2)}
+.idsg{width:17px;height:17px;flex:none}
+.idsg rect{fill:none;stroke:var(--accent);stroke-width:1.4;opacity:.9}
+.idsg rect.f{fill:var(--accent);opacity:.16;stroke:none}
+
+.ex{display:flex;flex-direction:column;gap:11px}
+.exi{
+  border-left:2px solid var(--line);padding:1px 0 1px 12px;display:flex;flex-direction:column;gap:3px;
+  transition:border-color .25s;
+}
+.exi:hover{border-color:var(--accent)}
+.exi .zh{font-family:var(--cn);font-size:16.5px;line-height:1.75}
+.exi .zh mark{background:var(--accent-wash);color:var(--accent);font-weight:700;border-radius:4px;padding:1px 2px}
+.exi .en{font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.ico{
+  width:32px;height:32px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;flex:none;color:var(--ink-2);
+  transition:transform .18s var(--ease-back),border-color .2s,color .2s;
+}
+.ico:hover{transform:scale(1.08);border-color:var(--accent);color:var(--accent)}
+.ico.on{color:var(--accent);border-color:var(--accent);background:var(--accent-wash)}
+.ico svg{width:15px;height:15px;fill:currentColor}
+.muted{font-size:12.5px;color:var(--ink-3)}
+.blank{font-size:13px;color:var(--ink-3);padding:4px 0;line-height:1.6}
+
+/* ── stage ────────────────────────────────────────────────────────────── */
+.stage{position:relative;overflow:hidden}
+.stage svg.canvas{display:block;width:100%;height:clamp(420px,64vh,700px);touch-action:none}
+.ovl{position:absolute;pointer-events:none;font-size:11.5px;color:var(--ink-3);background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(6px);padding:4px 11px;border-radius:999px;border:1px solid var(--line)}
+.ovl.bl{left:13px;bottom:12px}
+.ovl.tr{right:13px;top:12px;font-variant-numeric:tabular-nums;font-family:var(--num)}
+.node circle{cursor:pointer}
+.node text{pointer-events:none;text-anchor:middle;dominant-baseline:central;font-family:var(--cn);font-weight:600}
+.node.dim{opacity:.16}
+.nodewrap{transition:opacity .35s var(--ease)}
+.link{fill:none;stroke-linecap:round}
+
+/* ── flashcards ───────────────────────────────────────────────────────── */
+.study{display:flex;flex-direction:column;gap:18px;align-items:center;padding:26px 16px 30px;min-height:clamp(420px,64vh,700px);justify-content:center}
+.prog{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center}
+.ring{width:54px;height:54px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+.ring .tr{stroke:var(--line)}
+.ring .vl{stroke:var(--accent);transition:stroke-dashoffset .7s var(--ease)}
+.ringwrap{position:relative;display:grid;place-items:center}
+.ringwrap span{position:absolute;font-family:var(--num);font-size:13px;font-weight:700}
+.st{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:12px;color:var(--ink-3);text-align:center}
+.st b{font-family:var(--num);font-variant-numeric:tabular-nums;color:var(--ink);font-size:17px;font-weight:700;display:block}
+
+.flip{perspective:1400px;width:100%;max-width:450px;height:290px}
+.flipin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .62s cubic-bezier(.3,.9,.3,1)}
+.flip.on .flipin{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);box-shadow:var(--shadow-2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;padding:24px 20px;text-align:center;
+}
+.face.back{transform:rotateY(180deg)}
+.face .zh{font-family:var(--cn);font-size:clamp(50px,13vw,76px);line-height:1.08;font-weight:700}
+.face .zhs{font-family:var(--cn);font-size:34px;font-weight:700}
+.face .py{font-family:var(--num);font-size:21px;font-weight:600;display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:center}
+.face .mn{font-size:14.5px;color:var(--ink-2);line-height:1.5;max-width:36ch}
+.face .sx{font-family:var(--cn);font-size:14.5px;color:var(--ink-3);line-height:1.75;max-width:34ch}
+.face .sx mark{background:transparent;color:var(--accent);font-weight:700}
+.face .hintk{font-size:12px;color:var(--ink-3)}
+
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:450px}
+.gr{
+  border:1px solid var(--line);border-radius:var(--r-m);padding:10px 4px;background:var(--surface);
+  display:flex;flex-direction:column;gap:2px;align-items:center;
+  transition:transform .18s var(--ease-back),border-color .2s,background .2s;
+}
+.gr:hover{transform:translateY(-2px);border-color:var(--gc);background:color-mix(in srgb,var(--gc) 9%,var(--surface))}
+.gr .g{font-size:13px;font-weight:600;color:var(--gc)}
+.gr .d{font-size:10px;color:var(--ink-3);font-family:var(--num)}
+.gr .k{font-family:var(--num);font-size:9.5px;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-top:2px}
+
+/* ── sources ──────────────────────────────────────────────────────────── */
+.prose{display:flex;flex-direction:column;gap:18px;max-width:72ch}
+.prose p{margin:0;line-height:1.7}
+.prose h4{font-size:16px;display:flex;align-items:center;gap:9px}
+.prose h4::before{content:"";width:3px;height:17px;border-radius:2px;background:var(--accent);flex:none}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:10px}
+.sbox{border:1px solid var(--line);border-radius:var(--r-m);padding:13px 14px;background:var(--surface-2);position:relative;overflow:hidden}
+.sbox .v{font-family:var(--num);font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sbox .k{font-size:11.5px;color:var(--ink-3);margin-top:1px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-m)}
+table.t{border-collapse:collapse;width:100%;font-size:13px}
+table.t th,table.t td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.t tr:last-child td{border-bottom:0}
+table.t th{font-size:10.5px;color:var(--ink-3);font-weight:600;text-transform:uppercase;letter-spacing:.09em;background:var(--surface-2)}
+table.t td b{color:var(--accent)}
+a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-offset:3px}
+
+/* ── loading & toast ──────────────────────────────────────────────────── */
+.load{display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;min-height:340px;color:var(--ink-3);text-align:center}
+.loadch{font-family:var(--cn);font-size:46px;color:var(--ink);opacity:.9}
+.track{width:min(290px,70vw);height:3px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.track i{display:block;height:100%;width:34%;background:var(--accent);border-radius:999px;animation:slide 1.15s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
+
+#toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);
+  background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:999px;font-size:13px;font-weight:500;
+  box-shadow:var(--shadow-pop);opacity:0;pointer-events:none;z-index:90;
+  transition:opacity .3s var(--ease),transform .3s var(--ease);
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── motion ───────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion:no-preference){
+  .stag>*{animation:rise .5s var(--ease) backwards;animation-delay:calc(var(--i,0) * 15ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(12px) scale(.985)}}
+  .swap{animation:swapin .4s var(--ease) backwards}
+  @keyframes swapin{from{opacity:0;transform:translateY(8px)}}
+  .inkdrop{animation:ink .52s var(--ease) backwards}
+  @keyframes ink{from{opacity:0;transform:scale(.88);filter:blur(7px)}}
+  .popin{animation:pop .4s var(--ease-back) backwards}
+  @keyframes pop{from{opacity:0;transform:scale(.9)}}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+<!-- ชุดสไตล์หลัก วางหลัง style ด้านบนเพื่อให้ทับค่าเดิมได้ ถ้าไฟล์ไม่มีหน้าก็ยังใช้สไตล์พื้นฐานข้างบน -->
+<!-- เลขรุ่นต่อท้ายชื่อไฟล์: ต้องเปลี่ยนทุกครั้งที่ theme.css หรือ graph.js เปลี่ยน
+     กับดักเดียวกับ DATA_V คือถ้าลืม คนที่เปิดแอปค้างไว้จะได้ HTML ใหม่กับ CSS เก่า
+     หน้าใหม่จะไม่มีสไตล์เลย และไม่มี error ให้เห็นว่าเกิดอะไรขึ้น -->
+<link rel="stylesheet" href="theme.css?v=20261106a">
+
+<style>
+/* ──────────────────────────────────────────────────────────────────────────
+   แก้ปัญหาที่วัดได้จากการทดสอบบนจอมือถือจริง วางไว้ท้ายสุดเพื่อให้ทับค่าก่อนหน้า
+   ไม่แก้ theme.css โดยตรง จะได้แยกออกว่าอะไรเป็นดีไซน์ อะไรเป็นการแก้บั๊ก
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* ลากนิ้วขึ้นลงบนกราฟต้องเลื่อนหน้าได้ เดิม touch-action:none กินทุกทิศ
+   เหลือแถบเริ่มลากข้างละ 18px ซึ่งแคบเกินกว่าจะใช้งานจริง
+   pan-y ให้แนวตั้งเป็นของหน้า ส่วนแตะและบีบยังเป็นของกราฟ */
+.stage svg.canvas{touch-action:pan-y}
+
+/* บัตรท่องจำ: ด้านหน้าทะลุขึ้นมาซ้อนด้านหลังจนอ่านไม่ออก (เจอบนมือถือจริง)
+   สาเหตุคือ backface-visibility ไม่ทำงานบนเบราว์เซอร์มือถือหลายตัว โดยเฉพาะเมื่อ
+   ด้านบัตรมี ::before และลูกที่ตั้ง z-index ซึ่งทำให้บริบท 3 มิติถูกยุบ
+   จึงเลิกพึ่งคุณสมบัตินั้น แล้วซ่อนด้านที่ไม่ได้ใช้ด้วย visibility ซึ่งรองรับทุกที่
+   เลือก visibility ไม่ใช่ display เพราะต้องคงขนาดบัตรไว้ให้เท่าเดิม */
+.flip:not(.on) .face.back{visibility:hidden}
+.flip.on .face:not(.back){visibility:hidden}
+
+@media (max-width:1000px){
+  /* เลือกคำแล้วให้แผงรายละเอียดขึ้นมาอยู่บนสุด แทนที่จะไปต่อท้ายการ์ด 120 ใบ
+     ซึ่งวัดได้ว่าห่างถึง 10,888px หรือ 13 หน้าจอ */
+  .shell.has-sel #rail{order:-1}
+  #railback{
+    display:flex;align-items:center;gap:7px;width:100%;
+    background:var(--surface-2,#eee);border:1px solid var(--line,#ddd);
+    border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:600;min-height:44px;
+  }
+}
+@media (min-width:1001px){ #railback{display:none} }
+
+@media (max-width:700px){
+  /* หน้าจอท่องจำต้องพอดีจอโดยไม่ต้องเลื่อน ที่ 320x568 เดิมต้องเลื่อน 247px
+     ถึงจะเห็นปุ่มให้คะแนน ซึ่งเป็นปุ่มที่กดบ่อยที่สุดในแอป */
+  .study{gap:12px;padding:12px 12px 16px;justify-content:flex-start}
+  .flip{height:clamp(176px,32vh,300px)}
+  .face{padding:14px 13px;gap:7px}
+  .face .zh{font-size:clamp(38px,11vw,62px)}
+  .face .zhs{font-size:27px}
+  .face .py{font-size:18px;gap:7px}
+  /* ความหมายอังกฤษยาวได้ถึง 191 ตัวอักษร เลยล้นออกนอกบัตร
+     ให้เลื่อนในบัตรแทนที่จะทะลุออกมา */
+  .face .mn{font-size:13px;max-width:100%;overflow-y:auto;max-height:5.2em}
+  .face .sx{font-size:12.5px;max-width:100%;overflow-y:auto;max-height:4.6em}
+  .prog{gap:11px}
+  .ring{width:48px;height:48px}
+  .st{gap:12px;font-size:11px}
+  .st b{font-size:15px}
+
+  /* แถบเลือกรากมี 70 ปุ่ม สูงรวม 1,286px ดันวงแหวนลงไปเริ่มที่ y=1,773 */
+  .comp-pick{max-height:124px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+}
+
+/* จอเตี้ย (iPhone SE และรุ่นเล็ก) ต้องบีบหน้าท่องจำให้พอดีจอ ไม่ต้องเลื่อนเลย
+   วัดแล้วที่ 320x568 ปุ่มให้คะแนนตกเป็นสองแถว แถวล่างจมใต้แถบเมนู 113px */
+@media (max-height:680px) and (max-width:700px){
+  .study{gap:9px;padding:8px 10px 12px}
+  .flip{height:clamp(140px,25vh,230px)}
+  .face{padding:11px 12px;gap:5px}
+  .face .zh{font-size:clamp(34px,10vw,52px)}
+  .face .mn{max-height:3.6em}
+  .face .sx{max-height:3.2em}
+  .face .hintk{font-size:11px}
+  .prog{gap:9px}
+  .ring{width:40px;height:40px}
+  .ringwrap span{font-size:11px}
+  .st{gap:10px;font-size:10.5px}
+  .st b{font-size:13px}
+  /* บังคับปุ่มให้คะแนนเป็นแถวเดียว ป้ายสั้นพออยู่ได้ที่ 320px */
+  .grades{grid-template-columns:repeat(4,1fr);gap:6px}
+  .gr{min-height:56px;padding:6px 2px;gap:0}
+  .gr .g{font-size:12px}
+  .gr .d{font-size:9px}
+  .gr .k{display:none}
+
+  /* (ตารางหน้าที่มาย้ายไปจัดการใน theme.css แล้ว ซึ่งซ้อนเป็นบล็อกแนวตั้งบนจอแคบ
+     กฎชั่วคราวที่เคยอยู่ตรงนี้ถูกลบออก เพราะมันทับงานนั้นบนจอเตี้ย) */
+}
+
+/* ข้อความแนะนำใต้กราฟใช้คำของเมาส์ ("คลิก" "Esc") ซึ่งไม่มีความหมายบนจอสัมผัส
+   และวัดแล้วว่ามันทับฟองแถวล่างสุดของกราฟที่ความกว้าง 320px เป็นแถบสูงราว 64px
+   บนเครื่องที่ไม่มีเมาส์จึงซ่อนทิ้ง ได้พื้นที่คืนและไม่บอกวิธีใช้ที่ผิดเครื่อง */
+@media (hover:none){
+  .stage .ovl.bl{display:none}
+}
+</style>
+
+<header>
+  <div class="hwrap gut">
+    <div class="hrow">
+      <div class="brand">
+        <div class="seal">词</div>
+        <div class="t"><b>คลังคำจีน HSK</b><span>11,470 คำ จากชุดข้อมูลเปิด</span></div>
+      </div>
+      <div class="modes" role="tablist" id="modes">
+        <div class="mode-pill" id="mpill"></div>
+        <button class="mode" role="tab" aria-selected="true"  data-m="path">เส้นทาง</button>
+        <button class="mode" role="tab" aria-selected="false" data-m="list">คลังคำ</button>
+        <button class="mode" role="tab" aria-selected="false" data-m="cloud">ฟองคำ</button>
+        <button class="mode" role="tab" aria-selected="false" data-m="comp">ราก</button>
+        <button class="mode" role="tab" aria-selected="false" data-m="src">ที่มา</button>
+      </div>
+    </div>
+    <div class="filters" id="filters"></div>
+  </div>
+</header>
+
+<div class="shell gut" id="shell">
+  <div id="main">
+    <div class="card pad"><div class="load">
+      <div class="loadch">词</div>
+      <div class="track"><i></i></div>
+      <div>กำลังโหลดคลังข้อมูล</div>
+      <div class="muted" id="loadnote">คำศัพท์ · ตัวอักษร · ส่วนประกอบ · ประโยค</div>
+    </div></div>
+  </div>
+  <aside id="rail"></aside>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<!-- โมดูลกราฟฟองคำ ถ้าโหลดไม่ได้ หน้าจะถอยไปใช้ภาพรวมแบบเดิมเอง -->
+<script src="graph.js?v=20261026a"></script>
+<script>
+/* ===========================================================================
+   words.json: [คำ, ตัวเต็ม, พินอิน, [ความหมาย], HSK3.0, HSK2.0,
+                [ชนิดคำ], ราก, อันดับความถี่, [ลักษณนาม]]
+   =========================================================================== */
+const W_S=0, W_TR=1, W_PY=2, W_M=3, W_N=4, W_O=5, W_POS=6, W_RAD=7, W_Q=8, W_CL=9;
+
+let WORDS=[], CHARS={}, COMPS={}, SENTS={s:[],x:{}}, META={}, LINKS=null;
+let TH={}, BLOCK=null, SECONDARY=false, SEM=null;
+
+/* คำที่อยู่หมวดความหมายเดียวกัน คนละเรื่องกับคำที่ใช้ตัวอักษรร่วมกัน
+   เช่น 蛋糕 ควรพาไปหา 面包 巧克力 ไม่ใช่ 笨蛋 ที่แค่ใช้ตัว 蛋 เหมือนกัน */
+function semanticOf(i, min){
+  if(!SEM || !SEM.adj) return [];
+  return (SEM.adj[String(i)] || []).filter(e => e[1] >= (min || 30));
+}
+function topicOf(i){ return SEM && SEM.topics ? SEM.topics[String(i)] : null; }
+let byWord=new Map(), charIdx=new Map(), compList=[], SEARCH=[];
+
+/* ความหมายที่จะแสดง ใช้ภาษาไทยก่อนถ้ามี ไม่มีค่อยถอยไปอังกฤษ
+   คืน {th, en} เพื่อให้ครูเทียบต้นฉบับได้ด้วย ไม่ใช่กลบทิ้ง */
+function meaningOf(w){
+  const en = (w[W_M] || []);
+  const t = TH[w[W_S]];
+  /* ok = มีแหล่งอิสระ (PanLex หรือ WordNet) ให้คำไทยที่ตรงกับคำแปลนี้
+     เป็นคนละเส้นทางกับที่ใช้แปล จึงถือเป็นการยืนยัน ไม่ใช่การอ้างตัวเอง */
+  return { th: t ? t[0] : '', src: t ? t[1] : '', ok: !!(t && t[2]), en: en };
+}
+/* ป้ายบอกที่มาของคำแปลไทย ครูจะได้รู้ว่าคำไหนควรตรวจทานก่อนเอาไปสอน */
+const TH_SRC_TH = {
+  wikt: ['มีหลักฐานจาก Wiktionary', 'var(--l1)'],
+  wd:   ['จาก Wikidata', 'var(--l2)'],
+  mix:  ['ผสม ควรตรวจทาน', 'var(--l6)'],
+  mt:   ['โมเดลแปล ควรตรวจทาน', 'var(--l6)']
+};
+function TH_SRC(src, ok){
+  const s = TH_SRC_TH[src];
+  let out = s ? '<span class="chipt" style="color:' + s[1] + ';border-color:currentColor" ' +
+    'title="ที่มาของคำแปลภาษาไทย">' + esc(s[0]) + '</span>' : '';
+  /* ตราประทับแยกต่างหากจากป้ายที่มา เพราะเป็นคนละเรื่อง
+     ที่มา = คำแปลนี้ได้มาจากไหน · ยืนยัน = มีแหล่งอื่นที่ไม่เกี่ยวกันให้คำเดียวกัน */
+  if(ok) out += '<span class="chipt" style="color:var(--l2);border-color:currentColor" ' +
+    'title="มีพจนานุกรมอิสระ (PanLex หรือ WordNet) ให้คำไทยที่ตรงกับคำแปลนี้">ยืนยันจากแหล่งอิสระ</span>';
+  return out;
+}
+
+/* ประโยคที่ผ่านการคัดแล้วเท่านั้น คัดด้วย blocklist ที่ตรวจความเหมาะสมกับห้องเรียน */
+function examplesOf(word){
+  const ids = SENTS.x[word] || [];
+  return BLOCK ? ids.filter(i=>!BLOCK.has(i)) : ids;
+}
+
+const POS_TH = {
+  n:'คำนาม', v:'คำกริยา', a:'คำคุณศัพท์', d:'คำวิเศษณ์', vn:'กริยา/นาม', an:'คุณศัพท์/นาม',
+  ad:'คุณศัพท์/วิเศษณ์', m:'คำบอกจำนวน', q:'ลักษณนาม', mq:'จำนวน+ลักษณนาม', qv:'ลักษณนามกริยา',
+  qt:'ลักษณนามเวลา', r:'คำสรรพนาม', p:'คำบุพบท', c:'คำสันธาน', cc:'คำสันธานคู่', u:'คำช่วย',
+  y:'คำลงท้าย', e:'คำอุทาน', o:'คำเลียนเสียง', t:'คำบอกเวลา', tg:'หน่วยคำเวลา',
+  f:'คำบอกทิศ/ตำแหน่ง', s:'คำบอกสถานที่', b:'คำจำแนก', z:'คำบอกสภาพ', l:'สำนวน', g:'หน่วยคำ',
+  h:'คำนำหน้า', k:'คำต่อท้าย', nr:'ชื่อคน', ns:'ชื่อสถานที่', nt:'ชื่อองค์กร', nz:'วิสามานยนาม',
+  Mg:'หน่วยคำจำนวน', Rg:'หน่วยคำสรรพนาม', nx:'อักษรผสม'
+};
+const FUNC_POS = new Set(['c','cc','p','u','y','r','d','f','s','m','q','mq','qv','qt','e','h','k']);
+
+/* ── วรรณยุกต์ ─────────────────────────────────────────────────────────── */
+const TONE_MAP = {
+  'ā':1,'ē':1,'ī':1,'ō':1,'ū':1,'ǖ':1,'ḿ':1,
+  'á':2,'é':2,'í':2,'ó':2,'ú':2,'ǘ':2,'ń':2,
+  'ǎ':3,'ě':3,'ǐ':3,'ǒ':3,'ǔ':3,'ǚ':3,'ň':3,
+  'à':4,'è':4,'ì':4,'ò':4,'ù':4,'ǜ':4,'ǹ':4
+};
+function toneOf(syl){ for(const ch of (syl||'')){ const t = TONE_MAP[ch]; if(t) return t; } return 5; }
+
+/* รูปร่างของเสียงแต่ละวรรณยุกต์ วาดเป็นเส้นจริง ไม่ใช่แค่สี */
+const TONE_PATH = {
+  1:'M1.5 2.5 H11.5',
+  2:'M1.5 8 L11.5 1.5',
+  3:'M1.5 2.5 C3 7.5 5 8.5 6.5 8 C8.5 7.2 10 4.5 11.5 1.5',
+  4:'M1.5 1.5 L11.5 8',
+  5:''
+};
+function toneMark(t){
+  if(t === 5) return '<svg class="tm" viewBox="0 0 13 9" aria-hidden="true"><circle cx="6.5" cy="5" r="1.6"/></svg>';
+  return '<svg class="tm" viewBox="0 0 13 9" aria-hidden="true"><path d="' + TONE_PATH[t] + '"/></svg>';
+}
+function pyHTML(py, marks){
+  if(!py) return '';
+  return py.split(/\s+/).filter(Boolean).map(s=>{
+    const t = toneOf(s);
+    return '<span class="syl tone' + t + '">' + esc(s) + (marks ? toneMark(t) : '') + '</span>';
+  }).join(marks ? '' : ' ');
+}
+const ESC_MAP = {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'};
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, c=>ESC_MAP[c]); }
+
+/* ── พินอินทั้งประโยค ────────────────────────────────────────────────────
+   อักษรจีนตัวเดียวกันอ่านไม่เหมือนกันตามคำที่มันอยู่
+   长 ใน 长城 อ่าน cháng แต่ใน 校长 อ่าน zhǎng · 行 ใน 银行 อ่าน háng แต่ใน 行李 อ่าน xíng
+   จึงต่อพินอินของอักษรทีละตัวไม่ได้ ต้องตัดคำก่อนแล้วใช้พินอินของ "คำ"
+
+   ตัดด้วยวิธีจับคู่ยาวสุดจากซ้าย กับคลังคำ 11,470 คำที่มีอยู่แล้ว
+   ตัวที่ไม่อยู่ในคำใดเลยค่อยถอยไปใช้เสียงอ่านหลักจาก chars.json
+   คิดสดตอนแสดงผล ไม่เก็บเป็นไฟล์ เพราะ 13,998 ประโยคจะเพิ่มขนาดดาวน์โหลด
+   โดยที่หน้าหนึ่งแสดงประโยคแค่ไม่กี่ประโยค */
+const CJK_RE = /[㐀-䶿一-鿿豈-﫿]/;
+let MAXW = 0;
+function sylOf(idx, n){
+  const sy = (WORDS[idx][W_PY] || '').trim().split(/\s+/).filter(Boolean);
+  return sy.length === n ? sy : null;    /* จำนวนพยางค์ไม่ตรงจำนวนอักษร จับคู่ไม่ได้ */
+}
+function sentPinyin(sen){
+  if(!MAXW){ byWord.forEach((v, k)=>{ const n = [...k].length; if(n > MAXW) MAXW = n; }); }
+  const ch = [...String(sen == null ? '' : sen)];
+  const out = [];
+  for(let i = 0; i < ch.length; ){
+    if(!CJK_RE.test(ch[i])){ out.push({c: ch[i], py: ''}); i++; continue; }
+    let hit = null;
+    for(let n = Math.min(MAXW, ch.length - i); n >= 2; n--){
+      const idx = byWord.get(ch.slice(i, i + n).join(''));
+      if(idx == null) continue;
+      const sy = sylOf(idx, n);
+      if(sy){ hit = {n, sy}; break; }
+    }
+    if(hit){
+      for(let k = 0; k < hit.n; k++) out.push({c: ch[i + k], py: hit.sy[k]});
+      i += hit.n;
+      continue;
+    }
+    out.push({c: ch[i], py: loneReading(ch[i])});
+    i++;
+  }
+  return out;
+}
+
+/* เสียงอ่านของอักษรที่ยืนเดี่ยว ไม่ถูกคลุมด้วยคำใดเลย (2.8% ของอักษรทั้งหมด)
+
+   เรียงลำดับแหล่งจากการวัด ไม่ใช่จากการเดา: ในครั้งที่สองแหล่งขัดกัน 5,088 ครั้ง
+   chars.json ถูก 4,194 ครั้ง (82%) เพราะมันเป็นพจนานุกรม *อักษร* จึงให้เสียงหลัก
+   ส่วน words.json เป็นแถวคำศัพท์ HSK ซึ่งบางแถวถือเสียงรอง
+   了 liǎo แทน le (3,010 ครั้ง) · 吗 má แทน ma (789) · 着 zháo แทน zhe (243) · 重 chóng แทน zhòng
+
+   PARTICLE คือตัวที่ *ผิดทั้งสองแหล่ง* หรือ chars.json ผิด ต้องกำหนดเอง
+   คำลงท้ายพวกนี้ออกเสียงเบาเสมอ และนักเรียนเจอทุกประโยค ถ้าผิดจะเห็นชัดที่สุด */
+const PARTICLE = {
+  '吧':'ba',   /* 吧 ทั้งสองแหล่งให้ bā ซึ่งคือคำว่า "บาร์" ไม่ใช่คำลงท้าย */
+  '呢':'ne',   /* 呢 chars.json ให้ né ซึ่งเป็นเสียงอ่านในชื่อเฉพาะ */
+  '哦':'o',    /* 哦 chars.json ให้ ó */
+  '谁':'shéi'  /* 谁 chars.json ให้ shuí ซึ่งเป็นเสียงอ่านแบบหนังสือ ตำราสอนใช้ shéi */
+};
+function loneReading(c){
+  if(PARTICLE[c]) return PARTICLE[c];
+  const cp = (CHARS[c] || {}).py;
+  if(cp) return cp;
+  const one = byWord.get(c);
+  const sy = one == null ? null : sylOf(one, 1);
+  return sy ? sy[0] : '';
+}
+
+/* ประโยคพร้อมพินอินกำกับรายตัวอักษร ใช้ ruby ซึ่งเบราว์เซอร์ขึ้นบรรทัดใหม่ให้เองถูกต้อง
+   mark  คำที่ต้องเน้น · blank ถ้าจริง คำที่เน้นจะกลายเป็นช่องว่างและไม่มีพินอิน (ข้อเติมคำ) */
+function sentRuby(sen, mark, blank){
+  const parts = sentPinyin(sen);
+  const hit = new Set();
+  if(mark){
+    const m = [...mark];
+    for(let i = 0; i + m.length <= parts.length; i++){
+      let ok = true;
+      for(let k = 0; k < m.length; k++) if(parts[i + k].c !== m[k]){ ok = false; break; }
+      if(ok) for(let k = 0; k < m.length; k++) hit.add(i + k);
+    }
+  }
+  return parts.map((p, i)=>{
+    const on = hit.has(i);
+    if(on && blank) return '<span class="blank2">＿</span>';
+    const cls = on ? ' class="hit"' : '';
+    if(!p.py) return '<span' + cls + '>' + esc(p.c) + '</span>';
+    return '<ruby' + cls + '>' + esc(p.c) +
+      '<rt class="tone' + toneOf(p.py) + '">' + esc(p.py) + '</rt></ruby>';
+  }).join('');
+}
+
+/* ปุ่มฟังเสียงแบบใช้ซ้ำได้ ผูกตัวรับคลิกไว้ที่เอกสารครั้งเดียว
+   จับใน capture phase เพื่อให้ทำงานก่อนตัวรับของบัตรคำ ไม่งั้นกดฟังเสียงแล้วบัตรจะพลิกไปด้วย */
+const SVG_SOUND = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8.3 2.2a.6.6 0 0 1 .95.49v10.62a.6.6 0 0 1-.95.49L4.9 11.2H2.6a.6.6 0 0 1-.6-.6V5.4a.6.6 0 0 1 .6-.6h2.3Zm3.3 1.9a5 5 0 0 1 0 7.8l-.9-1.2a3.5 3.5 0 0 0 0-5.4Zm-1.6 2.1a2.3 2.3 0 0 1 0 3.6l-.9-1.2a.8.8 0 0 0 0-1.2Z"/></svg>';
+/* ความหมายของประโยคตัวอย่าง
+   ประโยคทุกประโยคในคลังมีคำแปลอังกฤษครบ 100% แต่เดิมแสดงแค่ในแผงรายละเอียดกับข้อเติมคำ
+   ในคาบเรียน หน้าเฉลย และหลังบัตรคำ นักเรียนเห็นประโยคจีนพร้อมพินอินแต่ไม่รู้ว่าแปลว่าอะไร
+   ประโยคตัวอย่างจึงแทบไม่ช่วยอะไรเลย ตรงนั้นคือที่ที่ต้องใช้มันมากที่สุด */
+function exMeaning(id){
+  const en = ((SENTS.s[id] || [])[1] || '').trim();
+  return en ? '<span class="exen">' + esc(en) + '</span>' : '';
+}
+function sayBtn(text, label){
+  return '<button class="say1" data-say="' + esc(text) + '" title="ฟังเสียง" aria-label="' +
+    esc(label || ('ฟังเสียง ' + text)) + '">' + SVG_SOUND + '</button>';
+}
+addEventListener('click', e=>{
+  const b = e.target && e.target.closest && e.target.closest('[data-say]');
+  if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  speak(b.dataset.say);
+}, true);
+
+/* แผนผังโครงสร้างตัวอักษร จากตัวดำเนินการ IDS */
+const IDS_BOX = {
+  '⿰':[[0,0,.46,1,1],[.54,0,.46,1,0]],
+  '⿱':[[0,0,1,.46,1],[0,.54,1,.46,0]],
+  '⿲':[[0,0,.28,1,1],[.36,0,.28,1,0],[.72,0,.28,1,0]],
+  '⿳':[[0,0,1,.28,1],[0,.36,1,.28,0],[0,.72,1,.28,0]],
+  '⿴':[[0,0,1,1,1],[.28,.28,.44,.44,0]],
+  '⿵':[[0,0,1,1,1],[.26,.38,.48,.62,0]],
+  '⿶':[[0,0,1,1,1],[.26,0,.48,.62,0]],
+  '⿷':[[0,0,1,1,1],[.38,.26,.62,.48,0]],
+  '⿸':[[0,0,1,1,1],[.36,.36,.64,.64,0]],
+  '⿹':[[0,0,1,1,1],[0,.36,.64,.64,0]],
+  '⿺':[[0,0,1,1,1],[.36,0,.64,.64,0]],
+  '⿻':[[0,0,.72,.72,1],[.28,.28,.72,.72,0]]
+};
+function idsGlyph(op){
+  const b = IDS_BOX[op];
+  if(!b) return '';
+  const r = b.map(([x,y,w,h,f])=>
+    '<rect class="' + (f?'f':'') + '" x="' + (x*15+1) + '" y="' + (y*15+1) + '" width="' + (w*15) +
+    '" height="' + (h*15) + '" rx="1.6"/>').join('');
+  return '<svg class="idsg" viewBox="0 0 17 17" aria-hidden="true">' + r + '</svg>';
+}
+
+const LVC = ['','var(--l1)','var(--l2)','var(--l3)','var(--l4)','var(--l5)','var(--l6)','var(--l7)'];
+function lvLabel(n){ return n === 7 ? '7-9' : String(n); }
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ── สถานะ ────────────────────────────────────────────────────────────── */
+const S = {
+  mode:'path', sys:'n', levels:new Set(), kind:'all', q:'', sort:'freq',
+  sel:null, limit:120, comp:null, card:null, revealed:false, view:[], groupBy:'rad',
+  /* เส้นทางการเรียน: plv ระดับที่กำลังดู · plimit จำนวนบทที่กางออก ·
+     lesson รหัสบทที่กำลังเรียน (null = โหมดทบทวนตามกำหนด) · lq คิวคำที่เหลือในบทนี้ */
+  plv:1, plimit:24, lesson:null,
+  /* คาบเรียน: steps คือลำดับขั้นของคาบ · stepAt ขั้นปัจจุบัน · quiz โจทย์ที่สร้างไว้ของขั้นนี้
+     qAt ขั้นที่ quiz ถูกสร้าง (กันสร้างใหม่ทุกครั้งที่วาดจอ) · pick ตัวเลือกที่กดไปแล้ว
+     tries จำนวนครั้งที่ตอบผิดต่อคำ · score ผลรวมของคาบ
+     ห้ามตั้งชื่อว่า q เด็ดขาด เพราะ S.q คือคำค้นหา ซึ่ง filtered() เรียก .trim() ทุกครั้ง
+     เคยตั้งชื่อชนกันแล้วทำให้แท็บคลังคำ ฟองคำ และปุ่มเติมกองพังทั้งหมดตั้งแต่เปิดแอป */
+  steps:null, stepAt:0, quiz:null, qAt:-1, pick:null, tries:null, score:null
+};
+
+/* ── โหลด ─────────────────────────────────────────────────────────────── */
+/* PK-BEGIN
+   ไฟล์ใน data/pk/ คือข้อมูลชุดเดียวกับ data/*.json แต่เก็บแบบย่อ (สร้างด้วย build/slim_data.py
+   ดูรูปแบบที่หัวไฟล์นั้น) ตัวถอดรหัสด้านล่างคืนโครงสร้างเดิมทุกประการ จึงไม่มีโค้ดส่วนอื่นต้องรู้เรื่องนี้
+   build/verify_slim.mjs ดึงบล็อกนี้ไปรันกับไฟล์จริงแล้วเทียบกับไฟล์เต็มทีละค่า */
+const B36V = (()=>{ const t = new Int8Array(128).fill(-1);
+  '0123456789abcdefghijklmnopqrstuvwxyz'.split('').forEach((c,i)=>{ t[c.charCodeAt(0)] = i; }); return t; })();
+
+/* รายการเพื่อนบ้านต่อคำ: n=จำนวนต่อคำ(ฐาน36) j=รหัสคำ 3 หลักฐาน36 t=ชนิด(ฐาน16) w0=น้ำหนักเส้นแรก d=ส่วนต่างน้ำหนักถัดไป */
+function pkAdj(p, typed){
+  const adj = {}, n = p.n, j = p.j, d = p.d, t = p.t, w0 = p.w0;
+  let e = 0, x = 0, q = 0;
+  for(let i = 0; i < n.length; i++){
+    const c = n.charCodeAt(i);
+    if(c === 45) continue;                                  /* '-' = คำนี้ไม่มีรายการ */
+    const len = B36V[c], list = new Array(len);
+    let w = w0[q++];
+    for(let k = 0; k < len; k++, e++){
+      if(k) w -= d.charCodeAt(x++) - 35;
+      const o = e * 3;
+      const id = B36V[j.charCodeAt(o)] * 1296 + B36V[j.charCodeAt(o + 1)] * 36 + B36V[j.charCodeAt(o + 2)];
+      list[k] = typed ? [id, B36V[t.charCodeAt(e)], w] : [id, w];
+    }
+    adj[i] = list;
+  }
+  return adj;
+}
+
+const PK = {
+  words:     p => p.c[0].map((_, i) => p.c.map(col => col[i])),
+  chars:     p => { const o = {};
+                    p.k.forEach((ch, i) => { const c = {}; p.f.forEach((f, j) => { c[f] = p.c[j][i]; }); o[ch] = c; });
+                    return o; },
+  sentences: p => ({ s: p.cn.map((c, i) => [c, p.en[i]]), x: p.x }),
+  links:     p => ({ v: p.v, adj: pkAdj(p, true) }),
+  semantic:  p => { const topics = {};
+                    for(const k in p.tm) topics[k] = p.tt[p.tm[k]];
+                    return { v: p.v, adj: pkAdj(p, false), topics }; },
+  blocklist: p => ({ v: p.v, drop: p.drop })
+};
+/* PK-END */
+
+/* DATA_SRC[ชื่อ] = 'pk' ถ้ามาจากไฟล์ย่อ, 'full' ถ้าถอยไปใช้ไฟล์เต็ม (ไว้ให้ตอนทดสอบตรวจว่าใช้ทางไหนจริง) */
+const DATA_SRC = {};
+
+/* หมายเลขรุ่นของข้อมูล ต่อท้าย URL ทุกไฟล์เพื่อบังคับให้เบราว์เซอร์โหลดใหม่
+   ถ้าไม่มีตัวนี้ นักเรียนที่เคยเปิดแอปไปแล้วจะได้ข้อมูลเก่าจากแคชของตัวเอง
+   โดยไม่มีอะไรบอก — เจอกับตัวตอนทดสอบ ไฟล์บนดิสก์มี 3,183 คำ แต่เบราว์เซอร์อ่านได้ 2,213
+   **ต้องเปลี่ยนค่านี้ทุกครั้งที่ไฟล์ใน data/ เปลี่ยน** ไม่งั้นการอัปเดตจะไปไม่ถึงคนที่เคยเปิด */
+const DATA_V = '20261105c';
+
+/* โหลดไฟล์เดียว คืน null ถ้าไม่มี ใช้กับไฟล์ที่เป็นของเสริม
+   ลอง data/pk/ ก่อน ถ้าไม่มีหรือถอดรหัสไม่ได้ ถอยไปใช้ไฟล์เต็มใน data/ ซึ่งโครงสร้างเดิม */
+async function grab(name, required){
+  const v = '?v=' + DATA_V;
+  if(PK[name]){
+    try{
+      const r = await fetch('data/pk/' + name + '.json' + v);
+      if(r.ok){ const val = PK[name](await r.json()); DATA_SRC[name] = 'pk'; return val; }
+    }catch(err){ console.warn('data/pk/' + name + '.json ใช้ไม่ได้ ถอยไปใช้ไฟล์เต็ม:', err); }
+  }
+  DATA_SRC[name] = 'full';
+  try{
+    const r = await fetch('data/' + name + '.json' + v);
+    if(!r.ok){ if(required) throw new Error(name + '.json → HTTP ' + r.status); return null; }
+    return await r.json();
+  }catch(err){
+    if(required) throw err;
+    return null;
+  }
+}
+
+/* โหลดเป็นช่วง ๆ เพราะข้อมูลทั้งชุดหนักหลายเมกะไบต์
+   ถ้ารอให้ครบก่อนค่อยวาด นักเรียนที่ต่อไวไฟโรงเรียนพร้อมกันจะเจอจอเปล่านาน
+   ช่วงแรกเอาแค่คำศัพท์ หน้าแรกก็ใช้งานได้แล้ว ที่เหลือตามมาทีหลัง */
+async function boot(){
+  const note = document.getElementById('loadnote');
+  try{
+    note.textContent = 'คำศัพท์ 11,470 คำ';
+    WORDS = await grab('words', true);
+    META  = (await grab('meta')) || {};
+  }catch(err){
+    document.getElementById('main').innerHTML =
+      '<div class="card pad"><h4>เปิดคลังข้อมูลไม่ได้</h4><p class="muted">' + esc(err.message) +
+      ' — ไฟล์ข้อมูลต้องอยู่ในโฟลเดอร์ data/ ข้างหน้าเว็บนี้</p></div>';
+    return;
+  }
+  index();
+  buildLessons();
+  buildFilters();
+  setMode('path');
+  /* รับความคืบหน้าจากลิงก์ได้หลังโหลดคำศัพท์แล้วเท่านั้น เพราะต้องแปลงรหัสคำกลับเป็นคำ */
+  importFromHash();
+  addEventListener('hashchange', importFromHash);
+
+  /* ช่วงที่สอง: รายละเอียดตัวอักษร ประโยค และคำแปลไทย ทยอยมาเบื้องหลัง */
+  const [chars, comps, sents, th, block, sem] = await Promise.all([
+    grab('chars'), grab('comps'), grab('sentences'), grab('th'), grab('blocklist'), grab('semantic')
+  ]);
+  if(sem && sem.adj) SEM = sem;
+  if(chars) CHARS = chars;
+  if(comps) COMPS = comps;
+  if(sents) SENTS = sents;
+  if(th && th.m){ TH = th.m; index(); }   /* สร้างดัชนีค้นหาใหม่ จะได้ค้นด้วยคำไทยได้ */
+  if(block && block.drop) BLOCK = new Set(block.drop);
+  compList = Object.keys(COMPS).sort((a,b)=>COMPS[b].c.length - COMPS[a].c.length);
+  if(!S.comp) S.comp = compList[0] || null;
+  SECONDARY = true;
+  render();
+}
+
+/* ตารางความสัมพันธ์หนัก 2 MB โหลดต่อเมื่อผู้ใช้เปิดหน้าฟองคำจริง ๆ */
+let linksPromise = null;
+function ensureLinks(){
+  if(LINKS) return Promise.resolve(LINKS);
+  if(!linksPromise) linksPromise = grab('links').then(v=>{ LINKS = v; return v; });
+  return linksPromise;
+}
+
+/* ถอดวรรณยุกต์: สร้างช่วงอักขระจากรหัสตัวเลข เพราะอักขระผสมดิบในซอร์สเสี่ยงเพี้ยน */
+const DIACRITIC = new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g');
+function plainPy(py){ return (py||'').normalize('NFD').replace(DIACRITIC, ''); }
+
+function index(){
+  byWord = new Map(); charIdx = new Map();
+  WORDS.forEach((w,i)=>{
+    byWord.set(w[W_S], i);
+    for(const ch of new Set(w[W_S])){
+      if(!charIdx.has(ch)) charIdx.set(ch, []);
+      charIdx.get(ch).push(i);
+    }
+  });
+  /* เก็บพินอินสามแบบ: มีวรรณยุกต์ / ไม่มี / ไม่มีและไม่เว้นวรรค
+     เพราะคนพิมพ์ค้นหาจริงมักพิมพ์ติดกันอย่าง laoban ไม่ใช่ lao ban */
+  SEARCH = WORDS.map(w=>{
+    const p = plainPy(w[W_PY]);
+    const t = TH[w[W_S]];
+    return (w[W_S] + ' ' + w[W_PY] + ' ' + p + ' ' + p.replace(/\s+/g,'') + ' ' +
+            (t ? t[0] + ' ' : '') + (w[W_M]||[]).join(' ')).toLowerCase();
+  });
+  compList = Object.keys(COMPS).sort((a,b)=>COMPS[b].c.length - COMPS[a].c.length);
+  S.comp = compList[0] || null;
+}
+
+/* ── ตัวกรอง ──────────────────────────────────────────────────────────── */
+function filtered(){
+  const q = S.q.trim().toLowerCase();
+  const out = [];
+  for(let i=0;i<WORDS.length;i++){
+    const w = WORDS[i];
+    const lv = S.sys === 'n' ? w[W_N] : w[W_O];
+    if(!lv) continue;
+    if(S.levels.size && !S.levels.has(lv)) continue;
+    if(S.kind !== 'all'){
+      const len = [...w[W_S]].length;
+      if(S.kind === 'func'     && !(w[W_POS]||[]).some(p=>FUNC_POS.has(p))) continue;
+      if(S.kind === 'single'   && len !== 1) continue;
+      if(S.kind === 'compound' && len < 2) continue;
+      if(S.kind === 'withex'   && !examplesOf(w[W_S]).length) continue;
+    }
+    if(q && !SEARCH[i].includes(q)) continue;
+    out.push(i);
+  }
+  const lvl = i => S.sys === 'n' ? WORDS[i][W_N] : WORDS[i][W_O];
+  if(S.sort === 'freq')       out.sort((a,b)=>(WORDS[a][W_Q]||99999)-(WORDS[b][W_Q]||99999));
+  else if(S.sort === 'level') out.sort((a,b)=>lvl(a)-lvl(b) || (WORDS[a][W_Q]||99999)-(WORDS[b][W_Q]||99999));
+  else out.sort((a,b)=>WORDS[a][W_S].localeCompare(WORDS[b][W_S],'zh'));
+  return out;
+}
+
+function buildFilters(){
+  const box = document.getElementById('filters');
+  box.innerHTML =
+    '<div class="fld grow"><label for="q">ค้นหา</label>' +
+      '<input id="q" type="search" placeholder="汉字 · พินอิน · คำอังกฤษ" autocomplete="off">' +
+      '<span class="kbd">/</span></div>' +
+    '<div class="seg" id="sys">' +
+      '<button data-sys="n" aria-pressed="true">HSK 3.0</button>' +
+      '<button data-sys="o" aria-pressed="false">HSK 2.0</button></div>' +
+    '<div class="row" id="lvchips"></div>' +
+    '<div class="seg" id="kind">' +
+      '<button data-k="all" aria-pressed="true">ทั้งหมด</button>' +
+      '<button data-k="single" aria-pressed="false">คำเดี่ยว</button>' +
+      '<button data-k="compound" aria-pressed="false">คำประสม</button>' +
+      '<button data-k="func" aria-pressed="false">คำเชื่อม</button>' +
+      '<button data-k="withex" aria-pressed="false">มีตัวอย่าง</button></div>' +
+    '<div class="fld"><label for="sort">เรียง</label><select id="sort">' +
+      '<option value="freq">ความถี่ที่ใช้จริง</option><option value="level">ระดับ</option>' +
+      '<option value="zh">ตัวอักษร</option></select></div>';
+
+  const q = document.getElementById('q');
+  let t;
+  q.oninput = ()=>{ clearTimeout(t); t = setTimeout(()=>{
+    S.q = q.value; S.limit = 120; render();
+    /* บนมือถือช่องค้นหาค้างอยู่บนจอได้แม้เลื่อนลงไปไกล ถ้าพิมพ์ตอนนั้นแล้วไม่พาไปไหน
+       ผลลัพธ์จะอยู่เหนือจอ ผู้ใช้เห็นแค่รายการเดิมแล้วนึกว่าค้นหาไม่ทำงาน
+       ใช้ instant ไม่ใช่ smooth เพราะธีมตั้ง scroll-behavior:smooth ไว้
+       ซึ่งจะไถยาวเป็นพันพิกเซลทุกครั้งที่พิมพ์ตัวอักษร */
+    if(innerWidth <= 1000 && scrollY > 300){
+      const m = document.getElementById('main');
+      if(m) scrollTo({ top: Math.max(0, m.offsetTop - 80), behavior:'instant' });
+    }
+  }, 170); };
+  box.querySelectorAll('#sys button').forEach(b=>b.onclick=()=>{
+    S.sys = b.dataset.sys; S.levels.clear(); S.limit = 120;
+    box.querySelectorAll('#sys button').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+    drawLevelChips(); render();
+  });
+  box.querySelectorAll('#kind button').forEach(b=>b.onclick=()=>{
+    S.kind = b.dataset.k; S.limit = 120;
+    box.querySelectorAll('#kind button').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+    render();
+  });
+  document.getElementById('sort').onchange = e=>{ S.sort = e.target.value; render(); };
+  drawLevelChips();
+}
+function drawLevelChips(){
+  const max = S.sys === 'n' ? 7 : 6;
+  const counts = new Array(8).fill(0);
+  WORDS.forEach(w=>{ const lv = S.sys==='n'?w[W_N]:w[W_O]; if(lv) counts[lv]++; });
+  const box = document.getElementById('lvchips');
+  let h = '';
+  for(let l=1;l<=max;l++)
+    h += '<button class="pill" data-lv="' + l + '" aria-pressed="' + S.levels.has(l) + '" style="color:' + LVC[l] + '">' +
+         '<span class="dot"></span>' + lvLabel(l) + '<span class="n">' + counts[l].toLocaleString() + '</span></button>';
+  box.innerHTML = h;
+  box.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{
+    const l = +b.dataset.lv;
+    S.levels.has(l) ? S.levels.delete(l) : S.levels.add(l);
+    S.limit = 120; drawLevelChips(); render();
+  });
+}
+
+/* ── โหมด ─────────────────────────────────────────────────────────────── */
+function movePill(){
+  const on = document.querySelector('.mode[aria-selected="true"]');
+  const pill = document.getElementById('mpill');
+  if(!on || !pill) return;
+  pill.style.left  = on.offsetLeft + 'px';
+  pill.style.width = on.offsetWidth + 'px';
+}
+function setMode(m){
+  /* ออกจากหน้าท่องจำไปโหมดอื่น = เลิกคาบเรียนที่ค้างอยู่ ไม่งั้นกลับเข้ามาอีกทีจะเจอคิวเก่า
+     ที่ไม่ตรงกับบทที่เส้นทางชี้อยู่ ความคืบหน้าที่ให้คะแนนไปแล้วไม่หาย เพราะเก็บใน srs */
+  if(m !== 'study'){ S.lesson = null; S.steps = null; S.quiz = null; S.qAt = -1; S.pick = null; }
+  S.mode = m;
+  /* หน้าท่องจำไม่มีแท็บของตัวเอง เพราะเข้าจากบทเรียนในเส้นทาง จึงให้แท็บเส้นทางค้างสว่างไว้
+     ไม่งั้นจะไม่มีแท็บไหนถูกเลือกเลย แถบเลื่อนใต้แท็บจะค้างผิดที่ และ screen reader อ่านไม่ออกว่าอยู่ไหน */
+  const tab = (m === 'study') ? 'path' : m;
+  document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.m===tab)));
+  movePill();
+  const wide = (m === 'study' || m === 'src' || m === 'path');
+  document.getElementById('filters').hidden = wide;
+  document.getElementById('rail').hidden = wide;
+  document.getElementById('shell').style.gridTemplateColumns = wide ? 'minmax(0,1fr)' : '';
+  /* สลับโหมดแล้วต้องกลับไปบนสุด เดิมอยู่ที่ y=12,288 กดไปโหมดฟองคำ
+     แล้วค้างที่ y=2,450 เห็นแต่แผงคำเดิม ไม่เห็นกราฟเลย */
+  scrollTo({top:0, behavior:'auto'});
+  render();
+}
+/* ตาข่ายนิรภัยของ animation ขาเข้า
+   คลาส stag ให้การ์ดเริ่มที่ opacity 0 แล้วค่อยไล่กันขึ้นมา ถ้าเครื่องไหน animation
+   ไม่เดิน (เบราว์เซอร์หรี่การวาด เครื่องช้า โหมดประหยัดแบต) การ์ดจะค้างมองไม่เห็นถาวร
+   จึงถอดคลาสทิ้งหลังจากเวลาที่ animation ควรจบไปแล้ว เนื้อหาจะโผล่เสมอไม่ว่าอะไรเกิดขึ้น */
+function settleStagger(){
+  clearTimeout(settleStagger._t);
+  settleStagger._t = setTimeout(()=>{
+    document.querySelectorAll('.stag').forEach(e=>e.classList.remove('stag'));
+  }, 1400);
+}
+
+function render(){
+  const main = document.getElementById('main');
+  /* โหมดโฟกัสระหว่างคาบเรียน: ซ่อนแถบเมนูล่างบนมือถือ (กฎอยู่ใน theme.css) */
+  document.body.classList.toggle('lesson', S.mode === 'study' && !!S.lesson);
+  if(S.mode === 'path')       renderPath(main);
+  else if(S.mode === 'list')  renderList(main);
+  else if(S.mode === 'cloud') renderCloud(main);
+  else if(S.mode === 'comp')  renderComp(main);
+  else if(S.mode === 'study') renderStudy(main);
+  else                        renderSrc(main);
+  if(S.mode === 'list' || S.mode === 'cloud' || S.mode === 'comp') renderRail();
+  settleStagger();
+}
+
+/* ── 1. คลังคำ ────────────────────────────────────────────────────────── */
+/* ป้ายชนิดคำแบบสั้น สำหรับการ์ดในคลังคำซึ่งกว้างราว 108px บนจอ 320px
+   วัดแล้วป้ายเต็มถูกตัดกลางคำ 81.7% ของการ์ดที่ 320px และ 64.2% ที่ 390px
+   เพราะเดิมแสดงสองชนิดคั่นด้วยจุด เช่น "คำลงท้าย · คำช่วย"
+   แก้สองทาง: แสดงชนิดเดียว และตัดคำนำหน้า "คำ" ออก (คำนาม -> นาม)
+   ชนิดคำครบทุกตัวยังอยู่ในแผงรายละเอียด ซึ่งมีที่พอแสดงเต็ม */
+/* ป้ายที่ยาวเกินแม้ตัด "คำ" ออกแล้ว กำหนดรูปสั้นเอง (ยังเหลือ 4.2% ที่ 320px ก่อนแก้ตรงนี้) */
+const POS_CARD = {f:'บอกทิศ', qt:'ลักษณนาม', qv:'ลักษณนาม', mq:'จำนวน', tg:'หน่วยเวลา', nz:'ชื่อเฉพาะ'};
+function posShort(p){
+  if(POS_CARD[p]) return POS_CARD[p];
+  const t = POS_TH[p] || p;
+  return (t.length > 4 && t.slice(0, 2) === 'คำ') ? t.slice(2) : t;
+}
+function wcard(i, n){
+  const w = WORDS[i];
+  const lv = S.sys === 'n' ? w[W_N] : w[W_O];
+  const all = (w[W_POS]||[]).map(p=>POS_TH[p]||p).join(' · ');
+  const pos = (w[W_POS]||[]).slice(0,1).map(posShort).join('');
+  return '<button class="wc" data-i="' + i + '" aria-current="' + (S.sel===i) + '"' +
+    (all ? ' title="' + esc(all) + '"' : '') +
+    ' style="--i:' + Math.min(n,26) + ';--lvc:' + (LVC[lv]||'var(--l7)') + '">' +
+    '<span class="r1"><span class="zh">' + esc(w[W_S]) + '</span>' +
+      '<span class="py">' + pyHTML(w[W_PY], true) + '</span></span>' +
+    '<span class="mn">' + esc(meaningOf(w).th || (w[W_M]||[])[0] || '') + '</span>' +
+    '<span class="r2"><span class="lvdot">' + lvLabel(lv) + '</span>' +
+      (pos ? '<span class="chipt">' + esc(pos) + '</span>' : '') +
+      (examplesOf(w[W_S]).length ? '<span class="chipt">ตัวอย่าง</span>' : '') +
+    '</span></button>';
+}
+function renderList(main){
+  const ids = filtered();
+  S.view = ids;
+  const show = ids.slice(0, S.limit);
+  main.innerHTML = '<div class="card pad swap">' +
+    '<div class="bar"><span>พบ <b>' + ids.length.toLocaleString() + '</b> คำ · แสดง <b>' +
+      show.length.toLocaleString() + '</b></span>' +
+    '<span>' + (S.sort==='freq' ? 'เรียงตามความถี่ที่ใช้จริงในภาษา' : S.sort==='level' ? 'เรียงตามระดับ' : 'เรียงตามตัวอักษร') + '</span></div>' +
+    '<div class="wgrid stag">' + show.map((i,n)=>wcard(i,n)).join('') + '</div>' +
+    (ids.length > show.length ? '<div class="more"><button class="btn" id="more">แสดงเพิ่มอีก 240 คำ</button></div>' : '') +
+    (ids.length === 0 ? '<p class="blank">ไม่พบคำที่ตรงเงื่อนไข ลองล้างตัวกรองหรือเปลี่ยนคำค้น</p>' : '') +
+    '</div>';
+  main.querySelectorAll('.wc').forEach(b=>b.onclick=()=>select(+b.dataset.i));
+  const m = document.getElementById('more');
+  if(m) m.onclick = ()=>{ S.limit += 240; renderList(main); settleStagger(); };
+}
+function select(i, scroll){
+  S.sel = i;
+  document.querySelectorAll('.wc').forEach(b=>b.setAttribute('aria-current', String(+b.dataset.i===i)));
+  renderRail();
+  if(S.mode === 'cloud') cloudPaint();
+  /* จอแคบ: ย้ายแผงรายละเอียดขึ้นไปไว้บนสุดด้วย CSS order แล้วกระโดดไปบนทันที
+     เดิมเลื่อนลงไปหาแผงที่อยู่ท้ายการ์ดทั้งหมด วัดได้ 10,888px หรือราว 13 หน้าจอ
+     และกระโดดแบบทันที ไม่ใช่เลื่อนนุ่ม เพราะเลื่อนนุ่มระยะเท่านั้นกินเวลานานมาก */
+  const narrow = innerWidth <= 1000;
+  const shell = document.getElementById('shell');
+  /* ย้ายแผงขึ้นบนเฉพาะในคลังคำ ซึ่งแผงคือผลลัพธ์ของการกด
+     ในโหมดฟองคำผู้ใช้กำลังมองกราฟอยู่ ถ้าดันแผงขึ้นไปเหนือกราฟ กราฟจะถูกผลักออกนอกจอ
+     Chrome มี scroll anchoring กันไว้ให้ แต่ Safari ไม่รับประกัน จึงไม่เสี่ยง */
+  if(shell) shell.classList.toggle('has-sel', narrow && S.mode === 'list' && S.sel != null);
+  if(!scroll && narrow && S.mode === 'list') scrollTo({top:0, behavior:'auto'});
+  if(scroll){
+    const el = document.querySelector('.wc[data-i="' + i + '"]');
+    if(el) el.scrollIntoView({block:'nearest', behavior: REDUCED ? 'auto' : 'smooth'});
+  }
+}
+
+/* ── 2. แผงรายละเอียด ─────────────────────────────────────────────────── */
+function speak(text){
+  try{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN'; u.rate = .85;
+    const v = speechSynthesis.getVoices().find(v=>/zh[-_]?CN|Chinese/i.test(v.lang + ' ' + v.name));
+    if(v) u.voice = v;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>t.classList.remove('on'), 1900);
+}
+function relatedWords(i){
+  const w = WORDS[i], out = new Map();
+  for(const ch of new Set(w[W_S])){
+    for(const j of (charIdx.get(ch)||[])){
+      if(j === i) continue;
+      if(!out.has(j)) out.set(j, []);
+      out.get(j).push(ch);
+    }
+  }
+  return [...out.entries()]
+    .sort((a,b)=> b[1].length - a[1].length || (WORDS[a[0]][W_Q]||99999) - (WORDS[b[0]][W_Q]||99999))
+    .slice(0, 18);
+}
+const SVG_PLAY = '<svg viewBox="0 0 16 16"><path d="M3.5 2.6a.6.6 0 0 1 .93-.5l8 5.4a.6.6 0 0 1 0 1l-8 5.4a.6.6 0 0 1-.93-.5V2.6Z"/></svg>';
+const SVG_ADD  = '<svg viewBox="0 0 16 16"><path d="M7.25 2.5h1.5v4.75H13.5v1.5H8.75V13.5h-1.5V8.75H2.5v-1.5h4.75V2.5Z"/></svg>';
+const SVG_OK   = '<svg viewBox="0 0 16 16"><path d="M6.4 11.5 2.9 8l1.06-1.06L6.4 9.38l5.64-5.64L13.1 4.8 6.4 11.5Z"/></svg>';
+
+function renderRail(){
+  const rail = document.getElementById('rail');
+  if(S.sel == null){
+    rail.innerHTML = '<div class="card pad insp"><h3>รายละเอียดคำ</h3>' +
+      '<p class="blank">เลือกคำสักคำ แล้วทุกอย่างจะขึ้นตรงนี้ — ตัวอักษรในช่องคัด 米字格 เส้นวรรณยุกต์ ' +
+      'แผนผังโครงสร้าง ประโยคตัวอย่าง และคำที่ใช้ตัวอักษรร่วมกัน</p></div>';
+    return;
+  }
+  const w = WORDS[S.sel];
+  const chs = [...w[W_S]];
+  const p = [];
+
+  /* ทางกลับไปรายการ จอแคบเท่านั้น (CSS ซ่อนบนจอกว้าง) — เดิมกดคำแล้วไม่มีทางกลับเลย */
+  p.push('<button id="railback">&#8592; กลับไปรายการคำ</button>');
+
+  p.push('<div class="hero">' +
+    '<div class="mzgbox inkdrop">' +
+      '<svg class="mzg" viewBox="0 0 100 100" aria-hidden="true">' +
+        '<rect x="1.5" y="1.5" width="97" height="97" rx="8"/>' +
+        '<path d="M50 2V98M2 50H98M4 4L96 96M96 4L4 96"/></svg>' +
+      '<div class="mzgch" id="bigch" title="คลิกเพื่อฟังเสียง" style="font-size:' +
+        (chs.length > 2 ? 30 : chs.length > 1 ? 40 : 54) + 'px">' + esc(w[W_S]) + '</div></div>' +
+    '<div class="hinfo">' +
+      '<div class="hpy">' + pyHTML(w[W_PY], true) + '</div>' +
+      (w[W_TR] ? '<div class="htrad">ตัวเต็ม <b>' + esc(w[W_TR]) + '</b></div>' : '') +
+      '<div class="badges">' +
+        (w[W_N] ? '<span class="lvdot" style="--lvc:' + LVC[w[W_N]] + '">HSK 3.0 · ' + lvLabel(w[W_N]) + '</span>' : '') +
+        (w[W_O] ? '<span class="lvdot" style="--lvc:' + LVC[w[W_O]] + '">HSK 2.0 · ' + w[W_O] + '</span>' : '') +
+      '</div>' +
+      '<div class="badges">' +
+        (w[W_POS]||[]).map(x=>'<span class="chipt">' + esc(POS_TH[x]||x) + '</span>').join('') +
+        ((w[W_CL]||[]).length ? '<span class="chipt">ลักษณนาม ' + esc(w[W_CL].join('/')) + '</span>' : '') +
+      '</div>' +
+    '</div>' +
+    '<div style="display:flex;flex-direction:column;gap:7px">' +
+      '<button class="ico" id="say" title="ฟังเสียง" aria-label="ฟังเสียง">' + SVG_PLAY + '</button>' +
+      '<button class="ico' + (srs.get(w[W_S]) ? ' on' : '') + '" id="addcard" title="เพิ่มเข้ากองท่องจำ" aria-label="เพิ่มเข้ากองท่องจำ">' +
+        (srs.get(w[W_S]) ? SVG_OK : SVG_ADD) + '</button>' +
+    '</div></div>');
+
+  if(w[W_Q]){
+    const pct = Math.max(2, Math.round(100 - Math.min(100, w[W_Q] / 120)));
+    p.push('<div class="freq"><div class="muted">ความถี่ในภาษาจริง — อันดับ ' +
+      '<b class="num">' + w[W_Q].toLocaleString() + '</b></div>' +
+      '<div class="freqbar"><i style="width:' + pct + '%"></i></div></div>');
+  }
+
+  const mn = meaningOf(w);
+  p.push('<div class="sect"><h3>ความหมาย</h3>' +
+    (mn.th ? '<div class="means"><div>' + esc(mn.th) + '</div></div>' +
+             '<div class="badges" style="margin-top:4px">' + TH_SRC(mn.src, mn.ok) + '</div>' +
+             '<div class="muted" style="margin-top:2px">ต้นฉบับอังกฤษ: ' +
+             esc(mn.en.join('; ')) + '</div>'
+           : '<div class="means">' +
+             (mn.en.map(m=>'<div>' + esc(m) + '</div>').join('') || '<p class="blank">ไม่มีข้อมูล</p>') +
+             '</div>') +
+    '</div>');
+
+  const blocks = chs.map(ch=>{
+    const c = CHARS[ch];
+    if(!c) return '<div class="cblock"><span class="big">' + esc(ch) + '</span>' +
+                  '<span class="ci blank">ไม่มีข้อมูลตัวอักษรนี้</span></div>';
+    const comps = (c.p||[]).filter(x=>x!==ch);
+    const t = toneOf(c.py||'');
+    return '<div class="cblock"><span class="big">' + esc(ch) + '</span><span class="ci">' +
+      '<span class="cline"><span class="cp tone' + t + '">' + esc(c.py||'') + toneMark(t) + '</span>' +
+        (c.rad ? '<span class="chipt">ราก ' + esc(c.rad) + '</span>' : '') + '</span>' +
+      (c.def ? '<span class="cdef">' + esc(c.def.slice(0,70)) + '</span>' : '') +
+      (c.ids ? '<span class="ids">' + idsGlyph(c.ids[0]) + esc(c.ids) + '</span>' : '') +
+      (comps.length ? '<span class="row">' + comps.map(x=>
+        '<button class="cch" data-comp="' + esc(x) + '"><span class="zh">' + esc(x) + '</span>' +
+        (COMPS[x] ? '<span class="g">' + esc((COMPS[x].def||'').slice(0,18)) + '</span>' : '') +
+        '</button>').join('') + '</span>' : '') +
+      (c.ety ? '<span class="cdef">' + esc(c.ety.slice(0,130)) + '</span>' : '') +
+      '</span></div>';
+  }).join('');
+  p.push('<div class="sect"><h3>แยกตัวอักษร</h3><div class="sect stag">' + blocks + '</div></div>');
+
+  const ex = examplesOf(w[W_S]);
+  p.push('<div class="sect"><h3>ประโยคตัวอย่าง</h3>' +
+    (ex.length
+      ? '<div class="ex stag">' + ex.map(k=>{
+          const [cn,en] = SENTS.s[k];
+          return '<div class="exi"><span class="zh rb">' + sentRuby(cn, w[W_S]) + '</span>' +
+            '<span class="en">' + esc(en) + '</span>' +
+            '<span class="exsay">' + sayBtn(cn, 'ฟังเสียงทั้งประโยค') + '</span></div>';
+        }).join('') + '</div>'
+      : '<p class="blank">คลัง Tatoeba ไม่มีประโยคที่ใช้คำนี้ ยิ่งคำหายากยิ่งไม่มี</p>') +
+    '</div>');
+
+  /* หมวดความหมาย มาก่อนคำที่ใช้ตัวอักษรร่วม เพราะนี่คือสิ่งที่ช่วยให้พูดได้จริง */
+  const sem = semanticOf(S.sel).slice(0, 14);
+  const topic = topicOf(S.sel);
+  if(sem.length){
+    p.push('<div class="sect"><h3>คำในหมวดความหมายเดียวกัน' +
+      (topic ? ' <span class="chipt" style="text-transform:none;letter-spacing:0">' + esc(topic) + '</span>' : '') +
+      '</h3><div class="row">' +
+      sem.map(([j, wt])=>{
+        const o = WORDS[j];
+        const th = (TH[o[W_S]] || [])[0];
+        return '<button class="cch" data-go="' + j + '" title="' + esc(o[W_PY]) + ' — ' +
+          esc(th || (o[W_M] || [])[0] || '') + '"><span class="zh">' + esc(o[W_S]) + '</span>' +
+          (th ? '<span class="g">' + esc(th) + '</span>' : '') + '</button>';
+      }).join('') + '</div></div>');
+  }
+
+  const rel = relatedWords(S.sel);
+  p.push('<div class="sect"><h3>คำที่ใช้ตัวอักษรร่วมกัน</h3>' +
+    (rel.length
+      ? '<div class="row">' + rel.map(([j,cs])=>{
+          const o = WORDS[j];
+          return '<button class="cch" data-go="' + j + '" title="' + esc(o[W_PY]) + ' — ' +
+            esc((o[W_M]||[])[0]||'') + '"><span class="zh">' + esc(o[W_S]) + '</span>' +
+            '<span class="g">' + esc(cs.join('')) + '</span></button>';
+        }).join('') + '</div>'
+      : '<p class="blank">ไม่มีคำอื่นในคลังที่ใช้ตัวอักษรเดียวกัน</p>') +
+    '</div>');
+
+  rail.innerHTML = '<div class="card pad insp">' + p.join('') + '</div>';
+  const back = document.getElementById('railback');
+  if(back) back.onclick = ()=>{
+    const el = document.querySelector('.wc[data-i="' + S.sel + '"]');
+    if(el) el.scrollIntoView({block:'center', behavior:'auto'});
+    else scrollTo({top:0, behavior:'auto'});
+  };
+  const say = ()=>speak(w[W_S]);
+  document.getElementById('say').onclick = say;
+  document.getElementById('bigch').onclick = say;
+  document.getElementById('addcard').onclick = ()=>{
+    if(srs.get(w[W_S])){ srs.remove(w[W_S]); toast('เอา ' + w[W_S] + ' ออกจากกองแล้ว'); }
+    else { srs.add(w[W_S]); toast('เพิ่ม ' + w[W_S] + ' เข้ากองท่องจำแล้ว'); }
+    renderRail();
+  };
+  rail.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>select(+b.dataset.go));
+  rail.querySelectorAll('[data-comp]').forEach(b=>b.onclick=()=>{
+    if(COMPS[b.dataset.comp]){ S.comp = b.dataset.comp; setMode('comp'); }
+  });
+}
+
+/* ── 3. ฟองคำ ─────────────────────────────────────────────────────────── */
+let cloudPaint = ()=>{};
+const CLOUD_CAP = 900;
+/* ใช้โมดูลกราฟถ้าโหลดมาได้ ถ้าไม่ได้ก็ถอยไปใช้ภาพรวมแบบเดิมด้านล่าง */
+const GROUPS = [['rad','ตามราก'],['lv','ตามระดับ'],['pos','ตามชนิดคำ']];
+/* ตัวเลือกที่ส่งให้โมดูลกราฟ แยกออกมาเพราะต้องใช้ทั้งตอนวาดครั้งแรก
+   และตอนวาดซ้ำหลังตารางความสัมพันธ์โหลดเสร็จ */
+function graphOpts(crumb, count, back){
+  return {
+    words: WORDS,
+    links: LINKS,
+    comps: COMPS,
+    chars: CHARS,
+    colorOf: i => LVC[(S.sys==='n' ? WORDS[i][W_N] : WORDS[i][W_O])] || 'var(--l7)',
+    hud: false,          /* ปุ่มสลับกลุ่มและ breadcrumb ทำไว้ข้างนอก SVG แล้ว จะได้ไม่ซ้อนกัน */
+    onSelect: i => select(i),
+    onLevel: st => {
+      back.hidden = (st.level === 'clusters');
+      crumb.textContent =
+        st.level === 'clusters' ? 'เลือกก้อนเพื่อเปิดดูคำข้างใน'
+        : st.level === 'cluster' ? (st.clusterLabel || st.clusterKey)
+        : (WORDS[st.wordIndex] ? WORDS[st.wordIndex][W_S] + ' และคำที่เชื่อมโยง' : '');
+      count.textContent = [
+        st.shown != null ? st.shown.toLocaleString() + ' ฟอง' : '',
+        st.hidden ? 'ซ่อนอีก ' + st.hidden.toLocaleString() : '',
+        st.linksShown ? st.linksShown.toLocaleString() + ' เส้น' : ''
+      ].filter(Boolean).join(' · ');
+      const h = document.getElementById('ghint');
+      if(h) h.textContent =
+        st.level === 'clusters' ? 'คลิกก้อนเพื่อซูมเข้าไปดูคำข้างใน'
+        : st.level === 'cluster' ? 'คลิกคำเพื่อดูเครือข่ายของมัน'
+        : 'คลิกคำรอบ ๆ เพื่อกางเครือข่ายต่อ · Esc เพื่อถอย';
+    },
+    reduced: REDUCED
+  };
+}
+
+function renderGraphView(main){
+  main.innerHTML =
+    '<div class="card swap">' +
+      '<div class="pad" style="padding-bottom:12px">' +
+        '<div class="bar" style="margin-bottom:10px">' +
+          '<span id="gcrumb">เลือกก้อนเพื่อเปิดดูคำข้างใน</span>' +
+          '<span id="gcount"></span></div>' +
+        '<div class="row">' +
+          '<div class="seg" id="gby">' + GROUPS.map(([k,l])=>
+            '<button data-g="' + k + '" aria-pressed="' + (S.groupBy===k) + '">' + l + '</button>').join('') +
+          '</div>' +
+          '<button class="btn sm" id="gback" hidden>ย้อนกลับ</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="stage"><svg class="canvas" id="sv"></svg>' +
+        '<div class="ovl bl" id="ghint">คลิกก้อนเพื่อซูมเข้าไปดูคำข้างใน</div></div>' +
+    '</div>';
+
+  const svg = document.getElementById('sv');
+  const crumb = document.getElementById('gcrumb');
+  const count = document.getElementById('gcount');
+  const back = document.getElementById('gback');
+
+  /* ตารางความสัมพันธ์หนัก จึงโหลดตอนเปิดหน้านี้ครั้งแรกเท่านั้น
+     ระหว่างรอ ให้วาดก้อนจากข้อมูลคำที่มีอยู่แล้วไปก่อน จะได้ไม่เห็นจอเปล่า */
+  crumb.textContent = LINKS ? 'เลือกก้อนเพื่อเปิดดูคำข้างใน' : 'กำลังเตรียมเครือข่ายคำ…';
+  ensureLinks().then(()=>{
+    if(S.mode !== 'cloud' || !document.body.contains(svg)) return;
+    WordGraph.mount(svg, graphOpts(crumb, count, back));
+    WordGraph.clusters(S.groupBy);
+  });
+
+  WordGraph.mount(svg, graphOpts(crumb, count, back));
+  WordGraph.clusters(S.groupBy);
+
+  main.querySelectorAll('#gby button').forEach(b=>b.onclick=()=>{
+    S.groupBy = b.dataset.g;
+    main.querySelectorAll('#gby button').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+    WordGraph.clusters(S.groupBy);
+  });
+  back.onclick = ()=>WordGraph.back();
+}
+
+function renderCloud(main){
+  if(window.WordGraph && WORDS.length) return renderGraphView(main);
+  main.innerHTML = '<div class="card stage swap"><svg class="canvas" id="sv"></svg>' +
+    '<div class="ovl tr" id="cc"></div>' +
+    '<div class="ovl bl">ขนาด = ความถี่ · สี = ระดับ · คลิกเพื่อดูคำที่ใช้ตัวอักษรร่วมกัน</div></div>';
+  const all = filtered();
+  const ids = all.slice(0, CLOUD_CAP);
+  const el = document.getElementById('sv');
+  const W = Math.max(320, el.getBoundingClientRect().width);
+  const H = Math.max(320, el.getBoundingClientRect().height);
+  const svg = d3.select(el).attr('viewBox',[0,0,W,H]);
+  svg.selectAll('*').remove();
+  document.getElementById('cc').textContent = ids.length.toLocaleString() + ' คำ' +
+    (all.length > CLOUD_CAP ? ' จาก ' + all.length.toLocaleString() : '');
+  if(!ids.length) return;
+
+  const root = svg.append('g'), gl = root.append('g'), gn = root.append('g').attr('class','nodewrap');
+  const data = ids.map(i=>({i, w:WORDS[i]}));
+  const maxQ = 12000;
+  /* sum() เรียก accessor กับโหนดรากด้วย ซึ่งไม่มี .w จึงต้องกันไว้ */
+  const nodes = d3.pack().size([W-6,H-6]).padding(2.4)(
+    d3.hierarchy({children:data}).sum(d=>d.w ? Math.pow(Math.max(1, maxQ - (d.w[W_Q]||maxQ)), 1.25) : 0)
+  ).leaves();
+
+  const pos = new Map();
+  const sel = gn.selectAll('g').data(nodes).join('g').attr('class','node')
+    .attr('transform',d=>{ pos.set(d.data.i,{x:d.x+3,y:d.y+3}); return 'translate(' + (d.x+3) + ',' + (d.y+3) + ')'; })
+    .on('click',(e,d)=>select(d.data.i));
+  const circ = sel.append('circle')
+    .attr('fill',d=>LVC[(S.sys==='n'?d.data.w[W_N]:d.data.w[W_O])] || 'var(--l7)')
+    .attr('r', REDUCED ? d=>d.r : 0);
+  if(!REDUCED){
+    circ.transition().delay((d,i)=>Math.min(i,70)*9).duration(520)
+        .ease(d3.easeBackOut.overshoot(1.15)).attr('r',d=>d.r);
+  }
+  const txt = sel.append('text')
+    .attr('font-size',d=>Math.max(7, Math.min(d.r*.78, d.r*1.75/[...d.data.w[W_S]].length)))
+    .attr('fill','#fff')
+    .text(d=>d.r>10 ? d.data.w[W_S] : '');
+  if(!REDUCED){
+    txt.attr('opacity',0).transition().delay((d,i)=>Math.min(i,70)*9 + 180).duration(300).attr('opacity',1);
+  }
+  sel.append('title').text(d=>d.data.w[W_S] + ' ' + d.data.w[W_PY] + ' — ' + ((d.data.w[W_M]||[])[0]||''));
+
+  cloudPaint = ()=>{
+    gl.selectAll('*').remove();
+    if(S.sel == null || !pos.has(S.sel)){ sel.classed('dim',false); return; }
+    const rel = relatedWords(S.sel).filter(([j])=>pos.has(j));
+    const keep = new Set([S.sel, ...rel.map(([j])=>j)]);
+    sel.classed('dim',d=>!keep.has(d.data.i));
+    const o = pos.get(S.sel);
+    const ln = gl.selectAll('line').data(rel).join('line').attr('class','link')
+      .attr('x1',o.x).attr('y1',o.y)
+      .attr('x2',d=>pos.get(d[0]).x).attr('y2',d=>pos.get(d[0]).y)
+      .attr('stroke','var(--accent)').attr('stroke-width',d=>.9+d[1].length*1.5)
+      .attr('stroke-opacity',.8);
+    if(!REDUCED){
+      ln.each(function(d){
+        const p = pos.get(d[0]);
+        const L = Math.hypot(p.x-o.x, p.y-o.y);
+        d3.select(this).attr('stroke-dasharray', L).attr('stroke-dashoffset', L)
+          .transition().duration(420).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0);
+      });
+    }
+  };
+  cloudPaint();
+  svg.call(d3.zoom().scaleExtent([.6,10]).on('zoom',e=>root.attr('transform',e.transform)));
+}
+
+/* ── 4. ราก ───────────────────────────────────────────────────────────── */
+function renderComp(main){
+  /* ข้อมูลส่วนประกอบมาในช่วงโหลดที่สอง ระหว่างนั้นเดิมขึ้น "0 ตัว" กับพื้นที่ว่าง
+     โดยไม่บอกอะไรเลย ผู้ใช้จะนึกว่าพัง */
+  if(!compList.length){
+    main.innerHTML = '<div class="card pad swap"><div class="load">' +
+      '<div class="loadch">部</div><div class="track"><i></i></div>' +
+      '<div>กำลังเตรียมข้อมูลส่วนประกอบตัวอักษร</div></div></div>';
+    return;
+  }
+  const pick = compList.slice(0,70).map(c=>
+    '<button class="pill" data-c="' + esc(c) + '" aria-pressed="' + (S.comp===c) + '" title="' +
+    esc(COMPS[c].def||'') + '"><span style="font-family:var(--cn);font-size:15px">' + esc(c) +
+    '</span><span class="n">' + COMPS[c].c.length + '</span></button>').join('');
+  main.innerHTML =
+    '<div class="card pad swap" style="margin-bottom:14px">' +
+      '<div class="bar"><span>ส่วนประกอบที่สอนได้ <b>' + compList.length +
+      '</b> ตัว · เรียงตามจำนวนตัวอักษรที่ใช้มัน</span></div><div class="row comp-pick">' + pick + '</div></div>' +
+    '<div class="card stage"><svg class="canvas" id="sv2"></svg><div class="ovl tr" id="cc2"></div>' +
+      '<div class="ovl bl">คลิกตัวอักษรในวงเพื่อดูคำที่ใช้ตัวนั้น</div></div>';
+  main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ S.comp = b.dataset.c; renderComp(main); });
+  drawRing();
+}
+function drawRing(){
+  const el = document.getElementById('sv2');
+  if(!el || !S.comp) return;
+  const box = el.getBoundingClientRect();
+  const narrow = box.width <= 480;                       /* [W1] มือถือ: เวทีกว้างไม่เกิน 480px */
+  const W = Math.max(narrow ? 240 : 320, box.width);     /* [W1] เดิมบังคับขั้นต่ำ 320 ทำให้จอ 320px ถูกย่อ 11% */
+  const H = Math.max(320, box.height);
+  const svg = d3.select(el).attr('viewBox',[0,0,W,H]);
+  svg.selectAll('*').remove();
+  const root = svg.append('g').attr('transform','translate(' + W/2 + ',' + H/2 + ')');
+  const meta = COMPS[S.comp];
+
+  const scored = meta.c.map(ch=>{
+    const ws = charIdx.get(ch) || [];
+    let best = 99999;
+    ws.forEach(i=>{ const q = WORDS[i][W_Q]||99999; if(q<best) best=q; });
+    return {ch, best, n:ws.length};
+  }).sort((a,b)=>a.best-b.best);
+
+  /* ความจุของแต่ละวงมาจากเส้นรอบวงจริง ถ้าตั้งตายตัวพอจอแคบฟองจะซ้อนกัน */
+  /* [W1] มือถือ: วงตัวอักษรเส้นผ่านศูนย์กลาง 44px (เป้าแตะ), ระยะห่างจุดศูนย์กลาง 52px, วงกลางใหญ่พอใส่ตัวอักษร 12px
+          และใช้วงรี (กว้างตามจอ สูงตามเวที) เพราะเวทีบนมือถือสูงกว่ากว้าง จะได้ใส่ตัวอักษรได้มากกว่าวงกลม */
+  const nodeR = narrow ? 22 : Math.max(12, Math.min(22, Math.min(W,H)/26));
+  const ctrR  = narrow ? 50 : Math.round(nodeR * 2.7);
+  const gap   = narrow ? 52 : nodeR * 2.5;
+  const maxR  = Math.min(W,H)/2 - nodeR - 8;
+  const ax    = W/2 - nodeR - 6, ay = H/2 - nodeR - 48;  // มือถือ: ครึ่งแกนนอน/ตั้งสูงสุดของวงรี (เว้นบน/ล่างให้ .ovl.tr และ .ovl.bl ไม่ทับตัวอักษร)
+  const q     = narrow ? ay/ax : 1;                       // อัตราส่วนแกนตั้ง:แกนนอน
+  const perim = (a,b)=>Math.PI * (3*(a+b) - Math.sqrt((3*a+b)*(a+3*b)));
+  const rings = [];
+  let radius = ctrR + nodeR * 2.1;
+  const pool = scored.slice();
+  while(pool.length && radius <= (narrow ? ax : maxR)){
+    const cap = Math.max(6, Math.floor((narrow ? perim(radius, radius*q) : 2 * Math.PI * radius) / gap));
+    rings.push({r:radius, items:pool.splice(0, cap)});
+    radius += gap;
+  }
+  const shown = rings.reduce((a,x)=>a+x.items.length,0);
+  document.getElementById('cc2').textContent = 'แสดง ' + shown + ' จาก ' + meta.c.length + ' ตัวอักษร';
+
+  /* [W1] ตำแหน่งบนวงรีให้ห่างเท่ากันตามความยาวเส้นโค้ง (วงกลมใช้มุมเท่ากันตามเดิม) */
+  const ellipsePts = (a, b, n)=>{
+    const M = 480, cum = [0], t0 = -Math.PI/2, px = t=>[a*Math.cos(t0+t), b*Math.sin(t0+t)];
+    let prev = px(0);
+    for(let s = 1; s <= M; s++){ const p = px(s/M*2*Math.PI); cum.push(cum[s-1] + Math.hypot(p[0]-prev[0], p[1]-prev[1])); prev = p; }
+    const out = [];
+    for(let j = 0, s = 0; j < n; j++){
+      const target = cum[M] * j / n;
+      while(s < M && cum[s+1] < target) s++;
+      const f = (target - cum[s]) / Math.max(1e-9, cum[s+1] - cum[s]);
+      out.push(px((s + f)/M*2*Math.PI));
+    }
+    return out;
+  };
+
+  let k = 0;
+  rings.forEach(({r:rr, items:ring})=>{
+    const pts = narrow ? ellipsePts(rr, rr*q, ring.length) : null;
+    ring.forEach((item,i)=>{
+      let x, y;
+      if(pts){ x = pts[i][0]; y = pts[i][1]; }
+      else { const a = (i/ring.length)*Math.PI*2 - Math.PI/2; x = Math.cos(a)*rr; y = Math.sin(a)*rr; }
+      const delay = Math.min(k++, 80) * 11;
+
+      const line = root.append('line').attr('x1',0).attr('y1',0)
+        .attr('stroke','var(--line-2)').attr('stroke-width',1).attr('opacity',.8)
+        .attr('x2', REDUCED ? x : 0).attr('y2', REDUCED ? y : 0);
+      if(!REDUCED) line.transition().delay(delay).duration(430).ease(d3.easeCubicOut).attr('x2',x).attr('y2',y);
+
+      const g = root.append('g').attr('class','node').style('cursor','pointer')
+        .attr('transform', REDUCED ? 'translate(' + x + ',' + y + ')' : 'translate(0,0) scale(.2)')
+        .on('click',()=>{
+          const ws = (charIdx.get(item.ch)||[]).slice()
+            .sort((p,q)=>(WORDS[p][W_Q]||9e9)-(WORDS[q][W_Q]||9e9));
+          if(ws.length){ S.sel = ws[0]; renderRail(); toast(item.ch + ' ใช้ใน ' + ws.length + ' คำ'); }
+        });
+      if(!REDUCED){
+        g.style('opacity',0).transition().delay(delay).duration(480).ease(d3.easeBackOut.overshoot(1.1))
+         .attr('transform','translate(' + x + ',' + y + ') scale(1)').style('opacity',1);
+      }
+      g.append('circle').attr('r',nodeR).attr('fill','var(--surface-2)')
+        .attr('stroke','var(--line-2)').attr('stroke-width',1.4);
+      g.append('text').attr('font-size',nodeR).style('fill','var(--ink)').text(item.ch);
+      const c = CHARS[item.ch] || {};
+      g.append('title').text(item.ch + ' ' + (c.py||'') + ' ' + (c.def||'') + ' · ใช้ใน ' + item.n + ' คำ');
+    });
+  });
+
+  const c = root.append('g').attr('class', REDUCED ? '' : 'popin');
+  c.append('circle').attr('r',ctrR).attr('fill','var(--accent)');
+  if(narrow){
+    /* [W1] มือถือ: ตัวอักษรกลางวงเล็กสุด 12px (เดิม 8.5px) ข้อความตัดสั้นลงให้อยู่ในวง */
+    c.append('text').attr('text-anchor','middle').attr('dominant-baseline','central')
+      .attr('font-size',ctrR*.7).attr('dy',-ctrR*.2).style('fill','#fff')
+      .style('font-family','var(--cn)').style('font-weight','700').text(S.comp);
+    c.append('text').attr('text-anchor','middle').attr('font-size',12).attr('dy',ctrR*.32)
+      .style('fill','#fff').style('font-family','var(--num)').text((meta.py||'').slice(0,12));
+    const df = (meta.def||'');
+    c.append('text').attr('text-anchor','middle').attr('font-size',12).attr('dy',ctrR*.58)
+      .style('fill','#fff').style('font-family','var(--ui)').text(df.length > 11 ? df.slice(0,10).trim() + '…' : df);
+  } else {
+    c.append('text').attr('text-anchor','middle').attr('dominant-baseline','central')
+      .attr('font-size',ctrR*.76).attr('dy',-ctrR*.13).style('fill','#fff')
+      .style('font-family','var(--cn)').style('font-weight','700').text(S.comp);
+    c.append('text').attr('text-anchor','middle').attr('font-size',Math.max(9,ctrR*.2)).attr('dy',ctrR*.4)
+      .style('fill','#ffffffd8').style('font-family','var(--num)').text((meta.py||'').slice(0,14));
+    c.append('text').attr('text-anchor','middle').attr('font-size',Math.max(8.5,ctrR*.19)).attr('dy',ctrR*.64)
+      .style('fill','#ffffffb3').style('font-family','var(--ui)').text((meta.def||'').slice(0,18));
+  }
+}
+
+/* ── 5. เส้นทางการเรียน ───────────────────────────────────────────────── */
+
+/* แอปมีคำ 11,470 คำ แต่ไม่เคยบอกว่าควรเริ่มที่ไหนหรืออะไรคือขั้นถัดไป
+   มันเป็นคลังให้ค้นหา ไม่ใช่หลักสูตรให้เดิน ซึ่งคือสิ่งที่แอปสอนภาษามีแล้วเราไม่มี
+
+   แบ่งคำของแต่ละระดับ HSK เป็นบทละ 8 คำ เรียงจากคำที่ใช้บ่อยที่สุดในภาษาจริง
+   (คอลัมน์ความถี่ W_Q ยิ่งเลขน้อยยิ่งใช้บ่อย คำที่ไม่มีอันดับไปอยู่ท้าย)
+   ตัดคำที่ท่องเป็นบัตรคำไม่ได้ออกด้วยเกณฑ์เดียวกับกองท่องจำ
+
+   ความคืบหน้าเก็บแยกจากกองท่องจำ เพราะปุ่ม "ล้างกองทั้งหมด" ต้องไม่ลบประวัติการเรียน
+   และคนที่เอาคำออกจากกองเองก็ไม่ควรเสียบทที่เรียนจบไปแล้ว */
+const LESSON_SIZE = 8;
+let LESSONS = null;
+let LVIDX = null;      /* รหัสคำทั้งหมดของแต่ละระดับ เรียงตามความถี่ ใช้เป็นคลังตัวลวงของแบบฝึก */
+
+function buildLessons(){
+  const by = new Map();
+  for(let i = 0; i < WORDS.length; i++){
+    const w = WORDS[i], lv = w[W_N];
+    if(!lv || !isTeachable(w)) continue;
+    if(!by.has(lv)) by.set(lv, []);
+    by.get(lv).push(i);
+  }
+  LESSONS = {}; LVIDX = {};
+  [...by.keys()].sort((a,b)=>a-b).forEach(lv=>{
+    const ids = by.get(lv).sort((a,b)=>(WORDS[a][W_Q]||9e9) - (WORDS[b][W_Q]||9e9));
+    LVIDX[lv] = ids;
+    const out = [];
+    for(let i = 0; i < ids.length; i += LESSON_SIZE) out.push(ids.slice(i, i + LESSON_SIZE));
+    LESSONS[lv] = out;
+  });
+}
+
+const lpath = {
+  key:'hskpath_v1',
+  data:(function(){ try{ return JSON.parse(localStorage.getItem('hskpath_v1')||'{}'); }catch(e){ return {}; } })(),
+  save(){ try{ localStorage.setItem(this.key, JSON.stringify(this.data)); }catch(e){} },
+  words(id){
+    const p = String(id||'').split('-');
+    return ((LESSONS||{})[+p[0]] || [])[+p[1]] || [];
+  },
+  isDone(id){ return !!(this.data.done || {})[id]; },
+  markDone(id){ (this.data.done = this.data.done || {})[id] = Date.now(); this.save(); },
+  /* บทที่ควรเรียนต่อ = บทแรกของระดับที่ยังไม่จบ ถ้าจบหมดแล้วคืนบทสุดท้าย */
+  nextOpen(lv){
+    const ls = (LESSONS||{})[lv] || [];
+    for(let n = 0; n < ls.length; n++) if(!this.isDone(lv + '-' + n)) return n;
+    return Math.max(0, ls.length - 1);
+  },
+  doneCount(lv){
+    const ls = (LESSONS||{})[lv] || [];
+    let k = 0;
+    for(let n = 0; n < ls.length; n++) if(this.isDone(lv + '-' + n)) k++;
+    return k;
+  }
+};
+
+/* เริ่มคาบเรียนหนึ่งบท
+   คาบแบ่งสองช่วง
+     ช่วงรู้จักคำ  เห็นคำ พินอิน ความหมาย ประโยคตัวอย่าง แล้วกดถัดไป ไม่มีการให้คะแนน
+                   เพราะจะให้คนให้คะแนนความจำของคำที่เพิ่งเห็นครั้งแรกได้อย่างไร
+                   ช่วงนี้มีเฉพาะคำที่ยังไม่เคยทบทวน เปิดบทเดิมซ้ำจึงข้ามไปวัดผลเลย
+     ช่วงวัดผล     แบบฝึกเลือกตอบที่ตรวจคำตอบได้ ผลตรงนี้คือสิ่งที่เข้ากองทบทวน
+   คำที่อยู่ในกองแล้วไม่แตะช่วงทบทวนที่สะสมมา */
+function openLesson(id){
+  const ws = lpath.words(id);
+  if(!ws.length) return;
+  ws.forEach(i=>{ if(!srs.get(WORDS[i][W_S])) srs.add(WORDS[i][W_S]); });
+  const fresh = ws.filter(i=>{ const c = srs.get(WORDS[i][W_S]); return !c || !c.reps; });
+  S.steps  = fresh.map(i=>({kind:'intro', w:i})).concat(ws.map(i=>({kind:'quiz', w:i})));
+  S.stepAt = 0; S.quiz = null; S.qAt = -1; S.pick = null;
+  S.tries  = {}; S.score = {right:0, wrong:0};
+  /* ตั้งค่าก่อนเรียก setMode ได้ เพราะ setMode ล้าง S.lesson เฉพาะตอนออกจากโหมดท่องจำ */
+  S.lesson = id;
+  setMode('study');
+}
+function lessonNo(id){ return (+String(id||'').split('-')[1] || 0) + 1; }
+
+/* ── ความคืบหน้าที่ไม่หาย ───────────────────────────────────────────────────
+   ต้นเหตุที่ความคืบหน้าหาย (สอบสวนแล้ว 6 พ.ย. 2026)
+     การเผยแพร่เวอร์ชันใหม่ไม่ได้ลบ ทดสอบแล้วข้อมูลรอดข้ามเวอร์ชัน
+     แต่ตอนแอปอยู่ในกรอบของ claude.ai ที่เก็บเป็นแบบบุคคลที่สาม แยกตามแอปที่เปิด
+     ครูส่งลิงก์ทาง LINE นักเรียนเปิดในเบราว์เซอร์ของ LINE วันหลังเปิดจาก Safari
+     = คนละที่เก็บ ความคืบหน้าเหมือนหายไป และ Safari ยังลบที่เก็บแบบนี้เองหลัง 7 วัน
+   ในกรอบนั้นแก้ไม่ได้: CSP ล็อก connect-src ไว้ ยิงข้อมูลออกไปเซิร์ฟเวอร์ไหนไม่ได้
+   และฐานข้อมูลของแพลตฟอร์มให้คนเปิดลิงก์สาธารณะเขียนไม่ได้
+
+   ทางแก้คือแอปมีบ้านของตัวเอง (HOME_URL) ที่เก็บเป็นของแอปเองจริง ๆ ติดตั้งลงหน้าจอได้
+   ขอให้เบราว์เซอร์เก็บไว้ถาวรได้ และย้ายเครื่องด้วยลิงก์แทนการจดรหัส */
+const HOME_URL = 'https://paamzuza77.github.io/hsk-thai/';
+const IN_ARTIFACT = /\.claudeusercontent\.com$/.test(location.hostname);
+/* เบราว์เซอร์ในแอปแชต ที่เก็บแยกจากเบราว์เซอร์หลักของเครื่อง และมักถูกล้างเมื่อปิดแอป */
+const IN_APP_BROWSER = (()=>{
+  const u = navigator.userAgent || '';
+  if(/\bLine\//i.test(u)) return 'LINE';
+  if(/FBAN|FBAV|FB_IAB/.test(u)) return 'Facebook';
+  if(/Instagram/i.test(u)) return 'Instagram';
+  if(/Messenger/i.test(u)) return 'Messenger';
+  return '';
+})();
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent || '') ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const IS_STANDALONE = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) ||
+  navigator.standalone === true;
+/* อัดเป็นไบต์แล้วค่อย base64 ไม่ใช่ JSON ตรง ๆ
+   แบบ JSON ใช้คำจีนเป็นกุญแจ ซึ่งกินสามไบต์ต่อตัวแล้ว base64 ขยายอีก 1.33 เท่า
+   วัดแล้วเรียนจบระดับเดียว (63 บท 497 คำ) ได้รหัส 18,472 ตัวอักษร ยาวเกินกว่าจะวางในโน้ตหรือแชต
+   แบบไบต์ใช้รหัสคำเป็นตัวเลขและเก็บเวลาเป็นส่วนต่างจากฐาน เหลือราวหนึ่งในสาม
+   ตัวเลขทุกตัวเขียนแบบ varint คือเจ็ดบิตต่อไบต์ บิตบนสุดบอกว่ายังมีไบต์ถัดไป */
+function vwrite(out, n){
+  n = Math.max(0, Math.round(n));
+  while(n > 127){ out.push((n & 127) | 128); n = Math.floor(n / 128); }
+  out.push(n);
+}
+function vread(st){
+  let n = 0, shift = 1;
+  for(;;){
+    if(st.i >= st.b.length) throw new Error('รหัสขาด');
+    const c = st.b[st.i++];
+    n += (c & 127) * shift;
+    if(!(c & 128)) return n;
+    shift *= 128;
+  }
+}
+const CODE_EPOCH = 29000000;              /* นาทีตั้งต้น ราวกลางปี 2025 ลดขนาดตัวเลขเวลา */
+function packProgress(){
+  const out = [];
+  out.push(2);                            /* รุ่นของรูปแบบ */
+  const done = Object.keys((lpath.data || {}).done || {});
+  vwrite(out, done.length);
+  done.forEach(id=>{
+    const p = String(id).split('-');
+    vwrite(out, +p[0] || 0);
+    vwrite(out, +p[1] || 0);
+  });
+  /* กองทบทวน: เรียงตามรหัสคำแล้วเก็บเป็นส่วนต่าง ตัวเลขจะเล็กลงมาก */
+  const idx = [];
+  Object.keys(srs.data).forEach(w=>{ const i = byWord.get(w); if(i != null) idx.push(i); });
+  idx.sort((a,b)=>a-b);
+  vwrite(out, idx.length);
+  let prev = 0;
+  idx.forEach(i=>{
+    const c = srs.data[WORDS[i][W_S]];
+    vwrite(out, i - prev); prev = i;
+    vwrite(out, Math.max(0, Math.round(c.due/60000) - CODE_EPOCH));
+    vwrite(out, Math.max(0, Math.round(c.iv)));
+    vwrite(out, Math.max(0, Math.round(c.ease * 50)));
+    vwrite(out, Math.min(255, c.reps || 0));
+  });
+  return Uint8Array.from(out);
+}
+
+/* ── ส่งความคืบหน้าเป็นลิงก์ ──────────────────────────────────────────────
+   แทนรหัสยาว ๆ ที่ต้องคัดลอกไปเก็บเอง ความคืบหน้าถูกฝังในลิงก์
+   นักเรียนกดแชร์ ส่งให้ตัวเองทาง LINE แล้วแตะลิงก์บนอีกเครื่อง ก็ได้ความคืบหน้าทันที
+
+   ข้อจำกัดที่ต้องรองรับ: LINE รับข้อความได้ไม่เกิน 5,000 ตัวอักษร
+   ไบต์แบบ varint ของคนที่เรียนจบหนึ่งระดับยาว 4,828 ตัวหลังเป็น base64 เฉียดเพดาน
+   จึงบีบอัดอีกชั้นด้วย deflate ที่เบราว์เซอร์มีในตัว (CompressionStream)
+   ตัวอักษรตัวแรกบอกรูปแบบ: z = บีบอัดแล้ว · r = ไม่ได้บีบ (เบราว์เซอร์เก่า)
+   ใช้ base64 แบบปลอดภัยในลิงก์ (- _ แทน + /) เพราะแอปแชตบางตัวแปลง + เป็นช่องว่าง */
+function b64url(bytes){
+  let bin = '';
+  for(let i = 0; i < bytes.length; i += 4096)
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 4096));
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function unb64url(s){
+  s = s.replace(/-/g, '+').replace(/_/g, '/');
+  while(s.length % 4) s += '=';
+  const bin = atob(s);
+  const b = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+  return b;
+}
+async function zipBytes(bytes, dir){
+  const S2 = dir === 'in' ? new DecompressionStream('deflate-raw') : new CompressionStream('deflate-raw');
+  const w = S2.writable.getWriter();
+  w.write(bytes); w.close();
+  return new Uint8Array(await new Response(S2.readable).arrayBuffer());
+}
+async function encodeProgress(){
+  const raw = packProgress();
+  if(typeof CompressionStream === 'function'){
+    try{ return 'z' + b64url(await zipBytes(raw, 'out')); }catch(e){}
+  }
+  return 'r' + b64url(raw);
+}
+async function decodeProgress(code){
+  const clean = String(code || '').replace(/\s+/g, '');
+  const say = msg=>Object.assign(new Error(msg), {userFacing: true});
+  if(!clean) throw say('ไม่มีข้อมูลความคืบหน้าในลิงก์');
+  const kind = clean[0];
+  if(kind === 'z'){
+    if(typeof DecompressionStream !== 'function')
+      throw say('เบราว์เซอร์นี้เก่าเกินไป ลองเปิดด้วย Chrome หรือ Safari รุ่นใหม่');
+    return zipBytes(unb64url(clean.slice(1)), 'in');
+  }
+  if(kind === 'r') return unb64url(clean.slice(1));
+  /* รหัสรุ่นก่อนที่เป็น base64 ธรรมดา (จากกล่องบันทึกเดิม) ยังรับได้ */
+  return unb64url(clean);
+}
+/* ลิงก์ส่งความคืบหน้า ชี้ไปบ้านหลักเสมอ ไม่ใช่หน้าปัจจุบัน
+   เพราะถ้ากดจากในกรอบของ claude.ai ลิงก์ของกรอบเปิดตรง ๆ ไม่ได้
+   openExternalBrowser=1 บอกแอป LINE ให้เปิดในเบราว์เซอร์ของเครื่องแทนเบราว์เซอร์ในแอป */
+async function transferLink(){
+  return HOME_URL + '?openExternalBrowser=1#p=' + (await encodeProgress());
+}
+
+async function applyProgressCode(code){
+  /* ข้อความผิดพลาดของเบราว์เซอร์เป็นภาษาอังกฤษเชิงเทคนิค (atob … Latin1 range)
+     ซึ่งนักเรียนอ่านแล้วไม่รู้ว่าต้องทำอะไร จึงดักแล้วบอกเป็นภาษาคน */
+  let lessons = [], deck = [];
+  try{
+    const b = await decodeProgress(code);
+    const st = {b, i: 0};
+    if(b[st.i++] !== 2) throw new Error('รุ่นไม่ตรง');
+    const nL = vread(st);
+    if(nL > 20000) throw new Error('จำนวนบทผิดปกติ');
+    for(let k = 0; k < nL; k++) lessons.push(vread(st) + '-' + vread(st));
+    const nW = vread(st);
+    if(nW > 20000) throw new Error('จำนวนคำผิดปกติ');
+    let prev = 0;
+    for(let k = 0; k < nW; k++){
+      prev += vread(st);
+      deck.push([prev, vread(st), vread(st), vread(st), vread(st)]);
+    }
+  }catch(e){
+    /* ข้อผิดพลาดที่ติดป้ายว่าบอกผู้ใช้ได้ (เช่น เบราว์เซอร์เก่าเกิน) ส่งต่อตามเดิม เพราะบอกทางแก้ได้ตรงกว่า */
+    if(e && e.userFacing) throw e;
+    throw new Error('อ่านลิงก์ความคืบหน้าไม่ออก ลิงก์อาจถูกตัดตอนส่ง ลองส่งใหม่อีกครั้ง');
+  }
+  /* รวมกับของเดิม ไม่ลบทิ้ง เผื่อเครื่องนี้เรียนไปแล้วบางบท */
+  const done = (lpath.data.done = lpath.data.done || {});
+  let nd = 0;
+  lessons.forEach(id=>{ if(!done[id]){ done[id] = Date.now(); nd++; } });
+  lpath.save();
+  let nk = 0;
+  deck.forEach(a=>{
+    const w = (WORDS[a[0]] || [])[W_S];
+    if(!w) return;
+    const cur = srs.data[w];
+    /* ถ้าเครื่องนี้ทบทวนคำนั้นมามากกว่า ให้ยึดของเครื่องนี้ */
+    if(cur && cur.reps >= a[4]) return;
+    srs.data[w] = {due: (a[1] + CODE_EPOCH) * 60000, iv: a[2], ease: a[3]/50, reps: a[4]};
+    nk++;
+  });
+  srs.save();
+  return {lessons: nd, words: nk, totalLessons: lessons.length, totalWords: deck.length};
+}
+
+function renderPath(main){
+  if(!LESSONS) buildLessons();
+  const lvs = Object.keys(LESSONS).map(Number).sort((a,b)=>a-b);
+  if(!lvs.length){
+    main.innerHTML = '<div class="card pad"><p class="blank">ยังไม่มีข้อมูลคำศัพท์</p></div>';
+    return;
+  }
+  if(lvs.indexOf(S.plv) < 0) S.plv = lvs[0];
+  const lv = S.plv, ls = LESSONS[lv];
+  const cur = lpath.nextOpen(lv);
+  /* กางบทให้เห็นบทที่ต้องเรียนต่อเสมอ ไม่งั้นคนที่เรียนถึงบท 80 เปิดมาเจอแต่บทที่จบไปแล้ว */
+  if(S.plimit < cur + 5) S.plimit = (Math.floor((cur + 5)/24) + 1) * 24;
+  const show = Math.min(ls.length, S.plimit);
+
+  const doneLv = lpath.doneCount(lv), pctLv = Math.round(doneLv*100/Math.max(1, ls.length));
+  const due = srs.due().length;
+  let doneAll = 0, totalAll = 0;
+  lvs.forEach(l=>{ doneAll += lpath.doneCount(l); totalAll += LESSONS[l].length; });
+
+  const tabs = lvs.map(l=>'<button class="lvtab" data-lv="' + l + '" aria-pressed="' + (l === lv) + '">' +
+    'ระดับ ' + lvLabel(l) + '<span class="pc">' + lpath.doneCount(l) + '/' + LESSONS[l].length + '</span></button>').join('');
+
+  let rows = '';
+  for(let n = 0; n < show; n++){
+    const id = lv + '-' + n;
+    const done = lpath.isDone(id), now = !done && n === cur;
+    const ws = ls[n];
+    rows += '<button class="plesson ' + (done ? 'done' : now ? 'now reach' : n < cur ? '' : 'ahead') +
+      '" data-l="' + id + '" style="--i:' + Math.min(n, 26) + '">' +
+      '<span class="pspine"><span class="pdot">' +
+        (done ? '<span class="tick">✓</span>' : String(n + 1)) + '</span></span>' +
+      '<span class="pbody">' +
+        '<span class="pt"><span class="pn">บทที่ ' + (n + 1) + '</span>' +
+          (now ? '<span class="pbadge">เรียนต่อที่นี่</span>' : '') +
+          '<span class="muted">' + ws.length + ' คำ</span></span>' +
+        '<span class="pw">' + esc(ws.map(i=>WORDS[i][W_S]).join(' ')) + '</span>' +
+      '</span></button>';
+  }
+
+  main.innerHTML = '<div class="card pad swap">' + homeBanner() +
+    '<div class="lvhead"><h4>เส้นทางการเรียน</h4>' +
+      '<span class="pc">จบแล้ว ' + doneAll.toLocaleString() + ' จาก ' + totalAll.toLocaleString() + ' บท</span></div>' +
+    '<p class="muted">เรียงจากคำที่ใช้บ่อยที่สุดในภาษาจริงไปหาคำที่ใช้น้อยลง บทละ ' + LESSON_SIZE +
+      ' คำ แตะบทไหนก็เริ่มได้ ไม่ต้องรอปลดล็อก</p>' +
+    (due ? '<div class="duebar"><span class="dt"><b>มี ' + due.toLocaleString() + ' คำถึงกำหนดทบทวน</b>' +
+      'ทบทวนก่อนเรียนบทใหม่ ระยะเวลาที่ทิ้งห่างคือตัวที่ทำให้จำได้นาน</span>' +
+      '<button class="btn primary" id="pdue">ทบทวนเลย</button></div>' : '') +
+    '<div class="lvtabs" role="group" aria-label="เลือกระดับ">' + tabs + '</div>' +
+    '<div class="bar"><span>ระดับ ' + lvLabel(lv) + ' · จบแล้ว <b>' + doneLv + '</b> จาก <b>' +
+      ls.length + '</b> บท</span><span class="num">' + pctLv + '%</span></div>' +
+    '<div class="pbar"><i style="width:' + pctLv + '%"></i></div>' +
+    '<div class="pathwrap stag">' + rows + '</div>' +
+    (ls.length > show ? '<div class="more"><button class="btn" id="pmore">แสดงอีก 24 บท · เหลือ ' +
+      (ls.length - show).toLocaleString() + ' บท</button></div>' : '') +
+    /* ไม่มีรหัสให้จด ไม่มีกล่องให้วาง ความคืบหน้าบันทึกเองทุกครั้งที่เรียน
+       ปุ่มเดียวที่ต้องมีคือย้ายไปเครื่องอื่น ซึ่งส่งเป็นลิงก์ผ่านเมนูแชร์ของโทรศัพท์ */
+    '<div class="bkbox" id="bkbox">' +
+      '<div class="bkhead"><b>ความคืบหน้าของคุณ</b>' +
+        '<span class="muted" id="bkstat">' + esc(storageNote()) + '</span></div>' +
+      '<div class="row"><button class="btn sm" id="bkshare">ส่งไปเครื่องอื่น</button>' +
+        '<button class="btn sm" id="bkinstall" hidden>ติดตั้งเป็นแอป</button></div>' +
+      '<p class="muted bkhint" id="bkhint" hidden></p>' +
+    '</div>' +
+    '</div>';
+
+  main.querySelectorAll('.lvtab').forEach(b=>b.onclick=()=>{
+    S.plv = +b.dataset.lv; S.plimit = 24; renderPath(main); settleStagger();
+  });
+  main.querySelectorAll('.plesson').forEach(b=>b.onclick=()=>openLesson(b.dataset.l));
+  const pm = document.getElementById('pmore');
+  if(pm) pm.onclick = ()=>{ S.plimit += 24; renderPath(main); settleStagger(); };
+  const pd = document.getElementById('pdue');
+  if(pd) pd.onclick = ()=>{ setMode('study'); };
+
+  document.getElementById('bkshare').onclick = shareProgress;
+  const mv = document.getElementById('hmove');
+  if(mv) mv.onclick = shareProgress;
+  wireInstall();
+}
+
+/* ป้ายด้านบนหน้าเส้นทาง บอกเฉพาะเรื่องที่ทำให้ความคืบหน้าหายได้จริง
+   ในกรอบของ claude.ai ชวนย้ายไปบ้านหลัก · ในเบราว์เซอร์ของแอปแชต บอกวิธีเปิดข้างนอก
+   ที่บ้านหลักและเบราว์เซอร์ปกติ ไม่ขึ้นอะไรเลย */
+function homeBanner(){
+  if(IN_APP_BROWSER){
+    return '<div class="hbanner warn"><b>กำลังเปิดในแอป ' + esc(IN_APP_BROWSER) + '</b>' +
+      '<span>ความคืบหน้าในนี้อาจหายเมื่อปิดแอป แตะปุ่ม ⋯ หรือ ⋮ มุมขวา ' +
+      'แล้วเลือก "เปิดในเบราว์เซอร์" (Safari หรือ Chrome)</span></div>';
+  }
+  if(IN_ARTIFACT){
+    return '<div class="hbanner"><b>แอปมีบ้านใหม่แล้ว ความคืบหน้าจะไม่หายอีก</b>' +
+      '<span>บ้านใหม่ติดตั้งลงหน้าจอได้เหมือนแอป ใช้ได้แม้ไม่มีเน็ต ' +
+      'กดปุ่มนี้เพื่อคัดลอกลิงก์ที่มีความคืบหน้าของคุณติดไปด้วย แล้ววางในเบราว์เซอร์</span>' +
+      '<button class="btn sm primary" id="hmove">ย้ายพร้อมความคืบหน้า</button></div>';
+  }
+  return '';
+}
+function storageNote(){
+  if(IN_ARTIFACT) return 'บันทึกไว้ในหน้านี้ แต่ถ้าเปิดจากแอปอื่นหรือเปลี่ยนเครื่องจะไม่เห็น ย้ายไปบ้านใหม่เพื่อให้ไม่หาย';
+  if(IS_STANDALONE) return 'บันทึกในแอปนี้อัตโนมัติทุกครั้งที่เรียน';
+  return 'บันทึกในเครื่องนี้อัตโนมัติทุกครั้งที่เรียน ติดตั้งเป็นแอปเพื่อให้เบราว์เซอร์เก็บไว้ถาวร';
+}
+
+/* ส่งความคืบหน้าไปเครื่องอื่น
+   มือถือ: เปิดเมนูแชร์ของเครื่อง (LINE Messenger AirDrop) ส่งให้ตัวเองแล้วแตะบนอีกเครื่อง
+   ในกรอบของ claude.ai เมนูแชร์ถูกปิด แต่คัดลอกลงคลิปบอร์ดได้ จึงถอยไปคัดลอกแทน */
+async function shareProgress(){
+  let url;
+  try{ url = await transferLink(); }catch(e){ toast('สร้างลิงก์ไม่สำเร็จ'); return; }
+  const nd = Object.keys((lpath.data || {}).done || {}).length;
+  const text = 'ความคืบหน้าเรียนจีน HSK ของฉัน (' + nd + ' บท) แตะเพื่อเรียนต่อ';
+  if(!IN_ARTIFACT && navigator.share){
+    try{ await navigator.share({title: 'คลังคำจีน HSK', text, url}); return; }
+    catch(e){ if(e && e.name === 'AbortError') return; }
+  }
+  const ok = await copyText(url);
+  toast(ok ? (IN_ARTIFACT ? 'คัดลอกลิงก์แล้ว วางในช่องที่อยู่ของ Safari หรือ Chrome'
+                          : 'คัดลอกลิงก์แล้ว ส่งให้ตัวเองแล้วเปิดในเครื่องอื่น')
+           : 'คัดลอกไม่ได้ ลองกดค้างที่ลิงก์แทน');
+  if(url.length > 4800) toast('ลิงก์ยาวมาก ถ้าส่งทาง LINE ไม่ได้ ให้ส่งทางอีเมลแทน');
+}
+async function copyText(s){
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(s); return true; } }
+  catch(e){}
+  /* clipboard API ถูกบล็อกได้ในบางกรอบ จึงถอยไปใช้ execCommand */
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = s; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  }catch(e){ return false; }
+}
+
+/* รับความคืบหน้าจากลิงก์ (#p=...) ตอนเปิดหน้า แล้วลบออกจากที่อยู่ทันที
+   ไม่งั้นรีโหลดหน้าแล้วจะรับซ้ำ และลิงก์ในประวัติเบราว์เซอร์จะพกข้อมูลไปด้วย */
+async function importFromHash(){
+  const m = /[#&]p=([A-Za-z0-9_\-+/=]+)/.exec(location.hash || '');
+  if(!m) return;
+  try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  try{
+    const r = await applyProgressCode(m[1]);
+    toast('รับความคืบหน้าแล้ว ' + r.totalLessons + ' บท · ' + r.totalWords + ' คำ');
+    askPersist();
+    if(S.mode === 'path') render();
+  }catch(e){
+    toast(e && e.message ? e.message : 'รับความคืบหน้าไม่สำเร็จ');
+  }
+}
+
+/* ขอให้เบราว์เซอร์เก็บข้อมูลไว้ถาวร ไม่ลบเองเมื่อพื้นที่เต็มหรือไม่ได้ใช้นาน
+   Chrome ให้อัตโนมัติกับเว็บที่ติดตั้งหรือใช้บ่อย Safari ให้กับเว็บที่เพิ่มลงหน้าจอโฮม
+   ขอหลังจากผู้ใช้เรียนจริงแล้ว ไม่ขอตอนเปิดหน้า เพราะ Firefox จะเด้งถามทันที */
+function askPersist(){
+  if(IN_ARTIFACT || askPersist._done) return;
+  askPersist._done = true;
+  try{
+    if(navigator.storage && navigator.storage.persist)
+      navigator.storage.persisted().then(p=>p || navigator.storage.persist()).catch(()=>{});
+  }catch(e){}
+}
+
+/* ติดตั้งเป็นแอป: Android/Chrome มีหน้าต่างติดตั้งให้เรียก · iOS ต้องทำเองจากเมนูแชร์ จึงบอกวิธี */
+let installEvt = null;
+addEventListener('beforeinstallprompt', e=>{
+  e.preventDefault();
+  installEvt = e;
+  const b = document.getElementById('bkinstall');
+  if(b) b.hidden = false;
+});
+function wireInstall(){
+  if(IN_ARTIFACT || IS_STANDALONE) return;
+  const b = document.getElementById('bkinstall');
+  const hint = document.getElementById('bkhint');
+  if(!b) return;
+  if(installEvt) b.hidden = false;
+  else if(IS_IOS && !IN_APP_BROWSER){
+    b.hidden = false;
+    b.onclick = ()=>{
+      hint.hidden = false;
+      hint.textContent = 'บน iPhone: กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรชี้ขึ้น) ด้านล่าง ' +
+        'แล้วเลือก "เพิ่มไปยังหน้าจอโฮม" แอปจะขึ้นเป็นไอคอนเหมือนแอปทั่วไป';
+    };
+    return;
+  }
+  b.onclick = async ()=>{
+    if(!installEvt) return;
+    installEvt.prompt();
+    try{
+      const r = await installEvt.userChoice;
+      if(r && r.outcome === 'accepted'){ toast('ติดตั้งแล้ว'); askPersist(); b.hidden = true; }
+    }catch(e){}
+    installEvt = null;
+  };
+}
+
+/* ── 6. แบบฝึกที่ตรวจคำตอบได้ ──────────────────────────────────────────
+   บัตรคำให้นักเรียนตัดสินเองว่าจำได้ไหม ซึ่งคนประเมินตัวเองสูงเกินจริงเสมอ
+   เปิดเฉลยแล้วรู้สึกว่า "อ๋อ ใช่ จำได้" ทั้งที่ถ้าไม่เปิดก็นึกไม่ออก
+   แบบฝึกที่ตรวจคำตอบได้บอกความจริง และผิดเมื่อไรก็รู้ทันทีว่าผิดตรงไหน
+
+   หัวใจอยู่ที่ "ตัวลวง" ถ้าตัวลวงมีความหมายใกล้คำตอบ ข้อนั้นจะมีคำตอบถูกเกินหนึ่ง
+   ซึ่งแย่กว่าไม่มีแบบฝึกเลย เพราะนักเรียนที่เข้าใจถูกจะถูกระบบบอกว่าผิด
+   จึงใช้กราฟความหมาย 127,510 เส้นที่สร้างไว้เป็น *ตัวกรองออก* ไม่ใช่ตัวเลือกเข้า
+   แล้วซ้อนตาข่ายอีกชั้นด้วยการเทียบถ้อยคำในคำแปลไทยตรง ๆ เผื่อกราฟพลาด */
+
+/* กราฟความหมายสองทาง สร้างครั้งเดียวตอนเรียกใช้ครั้งแรก
+   ต้องปิดทั้งสองทิศเพราะ a เป็นเพื่อนบ้านของ b ไม่ได้แปลว่า b อยู่ในรายการของ a */
+const EMPTY_SET = new Set();
+let SEMREV = null;
+function semNear(i){
+  if(!SEMREV){
+    SEMREV = new Map();
+    const adj = (SEM && SEM.adj) || {};
+    const add = (a, b)=>{ if(!SEMREV.has(a)) SEMREV.set(a, new Set()); SEMREV.get(a).add(b); };
+    for(const k in adj){
+      const a = +k;
+      for(const e of adj[k]){ add(a, e[0]); add(e[0], a); }
+    }
+  }
+  return SEMREV.get(i) || EMPTY_SET;
+}
+
+/* คำไทยที่ไม่ได้บอกความหมายของศัพท์ ตัดทิ้งก่อนเทียบ
+   ไม่งั้นคำอธิบายไวยากรณ์ทุกตัวจะชนกันหมดเพราะขึ้นต้นด้วย "คำช่วย" เหมือนกัน */
+const TH_STOP = new Set(['ที่','การ','ความ','ของ','และ','หรือ','ใน','เป็น','ได้','ให้','คำ','ไม่',
+  'มี','จะ','ก็','อย่าง','ด้วย','กับ','ว่า','นี้','นั้น','ซึ่ง','โดย','เพื่อ','จาก','มา','ไป','ทำ',
+  'ผู้','สิ่ง','ส่วน','ใช้','แบบ','ลักษณะ','ถึง','แล้ว','อยู่','มาก','ต่อ','ทาง','เช่น','อ่าน','ๆ']);
+function thTokens(s){
+  const raw = String(s == null ? '' : s)
+    .replace(/\([^)]*\)/g, ' ')                 /* ตัดวงเล็บอธิบาย เช่น (อ่าน jià) */
+    .split(/[\s,;/·]+/)
+    .map(x=>x.trim())
+    .filter(x=>x.length > 1);
+  const out = new Set(raw.filter(x=>!TH_STOP.has(x)));
+  /* รายการคำโครงสร้างมีไว้ลดน้ำหนักถ้อยคำในคำอธิบายยาว ๆ ไม่ใช่ไว้ลบความหมายทิ้ง
+     คำที่พบบ่อยที่สุดในภาษาจีนแปลไทยได้สั้นมากจนตรงกับรายการนั้นพอดี
+     不 = "ไม่" · 很 = "มาก" · 有 = "มี" · 去 = "ไป" · 做 = "ทำ" · 已经 = "แล้ว"
+     ถ้าตัดทิ้งหมดจะเหลือเซตว่าง แล้วตัวกรองจะปฏิเสธตัวลวงทุกตัว
+     วัดแล้วทำให้ 9 คำที่พบบ่อยที่สุดออกข้อสอบไม่ได้เลย จึงถอยไปใช้ถ้อยคำดิบเมื่อว่าง */
+  return out.size ? out : new Set(raw);
+}
+function glossOf(w){ return meaningOf(w).th || (w[W_M]||[])[0] || ''; }
+/* ตัวเลือกใช้ความหมายสองความหมายแรก เพราะคำบางคำมีคำแปลยาว 103 ตัวอักษร
+   ถ้าปล่อยยาวเต็ม ตัวเลือกที่ยาวผิดเพื่อนจะกลายเป็นคำใบ้ว่าตัวไหนคือคำตอบ
+   ตัดเท่ากันทุกตัวเลือก และการตรวจว่าตัวลวงใกล้คำตอบไปไหม ยังใช้ความหมายเต็มเสมอ */
+function shortGloss(w){
+  const parts = glossOf(w).split(/\s*,\s*/).filter(Boolean);
+  /* ตัดวงเล็บยกตัวอย่างออกจากตัวเลือก เช่น 戏 "ละคร/การแสดง (เช่น งิ้ว/ละครเวที)"
+     เหลือ "ละคร/การแสดง" ซึ่งพอให้เลือกถูก และยาวพอ ๆ กับตัวลวง
+     ความหมายเต็มยังอยู่ครบในหน้าเฉลยและในแผงรายละเอียด */
+  let s = (parts[0] || '').replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+  if(!s) s = (parts[0] || '').trim();
+  if(s.length > 30) s = s.slice(0, 28).trim() + '…';
+  else if(parts.length > 1) s += ' …';
+  return s;
+}
+/* ถ้อยคำซ้ำกันแม้คำเดียวก็ถือว่าใกล้เกินจะเป็นตัวลวง เพราะคำแปลไทยคั่นด้วยจุลภาค
+   ตัวที่ซ้ำจึงเป็นความหมายเต็มตัวหนึ่ง ไม่ใช่เศษคำ */
+function glossClash(a, b){
+  const A = thTokens(a), B = thTokens(b);
+  if(!A.size || !B.size) return true;           /* ไม่มีอะไรให้เทียบ = ไม่กล้าใช้ ตัดทิ้งไว้ก่อน */
+  for(const x of A) if(B.has(x)) return true;
+  return false;
+}
+
+function shuffle(a){
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+/* เลือกตัวลวง n ตัวสำหรับคำ t
+   opt.needTh  ต้องมีคำแปลไทย (ข้อที่ตัวเลือกเป็นภาษาไทย)
+   opt.shareOk ยอมให้ใช้อักษรร่วมกับคำตอบได้ (ข้อที่ให้เลือกตัวอักษร ความคล้ายทางรูปคือสิ่งที่ต้องฝึก)
+   opt.avoid   รหัสคำที่ห้ามใช้ เช่น คำที่โผล่อยู่ในประโยคโจทย์แล้ว
+   opt.sameLen ต้องมีจำนวนตัวอักษรเท่าคำตอบ (ข้อเติมคำ ไม่งั้นความยาวช่องว่างเป็นคำใบ้) */
+function pickDistractors(t, n, opt){
+  opt = opt || {};
+  const w = WORDS[t];
+  const lv = w[W_N], pos = (w[W_POS]||[])[0] || '';
+  const mine = glossOf(w);
+  const chars = new Set(w[W_S]);
+  const near = semNear(t);
+  const avoid = opt.avoid || EMPTY_SET;
+  /* คลังตัวลวงเริ่มจากระดับเดียวกัน ซึ่งเป็นคำที่นักเรียนน่าจะรู้จักพอ ๆ กัน
+     แต่คำที่พบบ่อยที่สุดอย่าง 不 有 很 ถูกกรองออกจนไม่เหลือตัวลวงพอ เพราะคำรอบตัวมัน
+     เป็นเพื่อนบ้านความหมายไปหมด จึงขยายไปอีกระดับข้างเคียงเมื่อจำเป็น
+     คำระดับถัดไปก็ยังเป็นคำที่พบบ่อย ใช้เป็นตัวลวงที่สมเหตุสมผลได้ */
+  const pool = [].concat((LVIDX && LVIDX[lv]) || [],
+                         (LVIDX && LVIDX[lv + 1]) || [],
+                         lv > 1 ? ((LVIDX && LVIDX[lv - 1]) || []) : []);
+  const wantLen = [...w[W_S]].length;
+  const same = [], other = [];
+  for(let k = 0; k < pool.length; k++){
+    const i = pool[k];
+    if(i === t || near.has(i) || avoid.has(i)) continue;
+    const u = WORDS[i];
+    if(opt.sameLen && [...u[W_S]].length !== wantLen) continue;
+    if(opt.needTh && !TH[u[W_S]]) continue;
+    /* คำที่มีอีกคำอยู่ข้างในเป็นตัวลวงไม่ได้ แม้จะยอมให้ใช้อักษรร่วมก็ตาม
+       เพราะ 真 กับ 真的 แปลว่า "จริง ๆ" เหมือนกัน และ 最 กับ 最好 ก็ซ้อนความหมายกัน
+       นักเรียนที่เข้าใจถูกจะถูกระบบบอกว่าผิด ซึ่งแย่กว่าข้อที่ง่ายเกินไป */
+    if(u[W_S].indexOf(w[W_S]) >= 0 || w[W_S].indexOf(u[W_S]) >= 0) continue;
+    if(!opt.shareOk){
+      let hit = false;
+      for(const c of u[W_S]) if(chars.has(c)){ hit = true; break; }
+      if(hit) continue;
+    }
+    if(glossClash(mine, glossOf(u))) continue;
+    ((u[W_POS]||[])[0] === pos ? same : other).push(i);
+  }
+  shuffle(same); shuffle(other);
+  return same.concat(other).slice(0, n);
+}
+
+/* ประโยคที่เหมาะเอามาเจาะช่อง: สั้นพอให้อ่านจบในจอเดียว และมีคำโจทย์อยู่จริง
+
+   ใช้เฉพาะคำตั้งแต่สองพยางค์ขึ้นไป เพราะอักษรเดี่ยวมักฝังอยู่กลางคำประสม
+   เคยได้โจทย์ 这是假＿。 ซึ่งเจาะ 发 ออกจาก 假发 (วิกผม) กลายเป็นเติมคำประสม
+   ไม่ใช่เติมคำในประโยค แถมเป็นคนละเสียงอ่านกับคำที่กำลังเรียนด้วย */
+function clozeSentence(word){
+  if([...word].length < 2) return -1;
+  const ids = examplesOf(word);
+  let best = -1, bestLen = 1e9;
+  for(const id of ids){
+    const s = (SENTS.s[id]||[])[0] || '';
+    if(s.indexOf(word) < 0) continue;
+    const len = [...s].length;
+    if(len < 5 || len > 24) continue;
+    if(len < bestLen){ bestLen = len; best = id; }
+  }
+  return best;
+}
+
+const QUIZ_N = 4;
+/* คัดให้ข้อความที่ "แสดงจริงบนปุ่ม" ไม่ซ้ำกัน
+   การตัดความหมายให้สั้นทำให้คำคนละคำกลายเป็นข้อความเดียวกันได้ เช่นเหลือ "ไป" ทั้งคู่
+   ถ้าปล่อยไว้ ข้อนั้นจะมีตัวเลือกที่ดูถูกต้องสองตัว ซึ่งเป็นข้อที่ไม่ยุติธรรม */
+function uniqueOpts(t, cand, textOf, n){
+  const out = [], seen = new Set([textOf(t)]);
+  for(const i of cand){
+    const s = textOf(i);
+    if(!s || seen.has(s)) continue;
+    seen.add(s); out.push(i);
+    if(out.length >= n) break;
+  }
+  return out;
+}
+/* สร้างโจทย์หนึ่งข้อ คืน null ถ้าข้อมูลไม่พอจะสร้างข้อที่ยุติธรรม
+   ผู้เรียกต้องรองรับ null เสมอ ดีกว่าออกข้อที่กำกวม */
+function makeQuiz(t){
+  const w = WORDS[t];
+  const hasTh = !!TH[w[W_S]];
+  const kinds = [];
+  if(glossOf(w)) kinds.push('zh2th');
+  if(hasTh) kinds.push('th2zh');
+  const cs = clozeSentence(w[W_S]);
+  if(cs >= 0) kinds.push('cloze');
+  if(!kinds.length) return null;
+
+  shuffle(kinds);
+  /* คำไวยากรณ์วัดด้วยความหมายเดี่ยวไม่ได้ผล เพราะคำแปลไทยของ 虽然 但是 可是 不过
+     อ่านแล้วใกล้กันหมดจนตัวลวงเกือบถูกพอกับคำตอบ ต้องวัดในประโยคที่มีบริบท */
+  if((w[W_POS]||[]).length && FUNC_POS.has(w[W_POS][0]) && cs >= 0){
+    kinds.splice(kinds.indexOf('cloze'), 1);
+    kinds.unshift('cloze');
+  }
+
+  for(const kind of kinds){
+    if(kind === 'zh2th'){
+      const d = uniqueOpts(t, pickDistractors(t, (QUIZ_N - 1) * 4, {needTh: hasTh}),
+                           i=>shortGloss(WORDS[i]), QUIZ_N - 1);
+      if(d.length < QUIZ_N - 1) continue;
+      return {kind, w: t, ask: 'คำนี้แปลว่าอะไร',
+        stem: '<div class="qzh">' + esc(w[W_S]) + '</div><div class="qpy">' + pyHTML(w[W_PY], true) + '</div>',
+        opts: shuffle([t].concat(d)).map(i=>({i, html: esc(shortGloss(WORDS[i])), ok: i === t})) };
+    }
+    if(kind === 'th2zh'){
+      /* ตัวลวงใช้อักษรร่วมได้ เพราะการแยกตัวอักษรที่หน้าตาใกล้กันคือทักษะที่ต้องฝึก */
+      const d = uniqueOpts(t, pickDistractors(t, (QUIZ_N - 1) * 4, {shareOk: true}),
+                           i=>WORDS[i][W_S], QUIZ_N - 1);
+      if(d.length < QUIZ_N - 1) continue;
+      /* โจทย์ใช้ความหมาย *เต็ม* ส่วนปุ่มตัวเลือกใช้แบบตัดสั้น
+         เพราะโจทย์มีที่พอ และความหมายเต็มคือสิ่งที่ตัดตัวเลือกที่ก้ำกึ่งออก
+         เช่น "เธอ" เฉย ๆ ตอบ 您 ก็ไม่ผิดนัก แต่ "เธอ, หล่อน, เขา (ผู้หญิง)" ชี้ชัดว่าคือ 她 */
+      return {kind, w: t, ask: 'ความหมายนี้ตรงกับคำไหน',
+        stem: '<div class="qth">' + esc(glossOf(w)) + '</div>',
+        opts: shuffle([t].concat(d)).map(i=>({i, ok: i === t,
+          html: '<span class="ozh">' + esc(WORDS[i][W_S]) + '</span>' +
+                '<span class="opy">' + esc(WORDS[i][W_PY]) + '</span>'})) };
+    }
+    /* เติมคำในประโยค: ตัวลวงต้องไม่โผล่อยู่ในประโยคนั้นแล้ว ไม่งั้นตัดออกได้ทันทีโดยไม่ต้องรู้ความหมาย */
+    const sen = (SENTS.s[cs]||[])[0] || '';
+    const inSen = new Set();
+    byWord.forEach((idx, word)=>{ if(word.length > 1 && sen.indexOf(word) >= 0) inSen.add(idx); });
+    /* ตัวลวงต้องยาวเท่าคำตอบ ไม่งั้นความยาวช่องว่างบอกคำตอบโดยไม่ต้องรู้ความหมาย
+       เคยได้ข้อที่ช่องว่างหนึ่งพยางค์ แต่ตัวลวงสามตัวเป็นคำสองพยางค์ทั้งหมด */
+    const d = uniqueOpts(t, pickDistractors(t, (QUIZ_N - 1) * 4,
+                            {shareOk: false, avoid: inSen, sameLen: true}),
+                         i=>WORDS[i][W_S], QUIZ_N - 1);
+    if(d.length < QUIZ_N - 1) continue;
+    /* พินอินของอักษรรอบ ๆ ช่วยอ่านประโยคได้ ส่วนช่องว่างไม่มีพินอิน จึงไม่ใบ้คำตอบ */
+    const blank = sentRuby(sen, w[W_S], true);
+    /* ช่องว่างในประโยคเปล่า ๆ มีคำตอบถูกได้หลายคำ วัดเองแล้วเจอ 跟＿＿人走。
+       ซึ่งทั้ง 这些 (คนเหล่านี้) และ 别的 (คนอื่น) ถูกทั้งคู่ นักเรียนที่เข้าใจจะโดนบอกว่าผิด
+       จึงบอกความหมายของประโยคกำกับไว้ ให้มีคำตอบที่ถูกเพียงคำเดียวจริง ๆ
+       ถ้าประโยคไหนไม่มีคำแปล ก็ไม่ออกเป็นข้อเติมคำ */
+    const tr = (SENTS.s[cs]||[])[1] || '';
+    if(!tr) continue;
+    return {kind: 'cloze', w: t, sent: cs, ask: 'เติมคำที่หายไปในประโยค',
+      stem: '<div class="qsent rb">' + blank + '</div>' +
+            '<div class="qtr">ความหมายของประโยค · ' + esc(tr) + '</div>',
+      opts: shuffle([t].concat(d)).map(i=>({i, ok: i === t,
+        html: '<span class="ozh">' + esc(WORDS[i][W_S]) + '</span>' +
+              '<span class="opy">' + esc(WORDS[i][W_PY]) + '</span>'})) };
+  }
+  return null;
+}
+
+/* ── 7. ตัวเดินคาบเรียน ────────────────────────────────────────────────── */
+
+function lessonHead(){
+  const pct = S.steps.length ? Math.round(S.stepAt * 100 / S.steps.length) : 0;
+  return '<div class="qhead">' +
+    '<button class="qx" id="qquit" aria-label="ออกจากบทเรียน" title="ออกจากบทเรียน">' +
+      '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.1 3.04 8 6.94l3.9-3.9 1.06 1.06L9.06 8l3.9 3.9-1.06 1.06L8 9.06l-3.9 3.9L3.04 11.9 6.94 8 3.04 4.1Z"/></svg>' +
+    '</button>' +
+    '<div class="qbar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100">' +
+      '<i style="width:' + pct + '%"></i></div>' +
+    '<span class="qn num">' + Math.min(S.stepAt + 1, S.steps.length) + '/' + S.steps.length + '</span>' +
+    /* ข้ามไปบทถัดไปโดยไม่ติ๊กว่าจบ เพราะยังไม่ได้เรียน
+       ครูที่สอนบทที่ 5 วันนี้จะได้พาทั้งห้องข้ามไปได้ และนักเรียนกลับมาเรียนบทที่ข้ามได้เสมอ */
+    (lessonNext(S.lesson)
+      ? '<button class="qskip" id="qskip" title="ข้ามไปบทถัดไป">ข้ามบท</button>' : '') +
+    '</div>';
+}
+/* รหัสบทถัดไปในระดับเดียวกัน คืน null ถ้าเป็นบทสุดท้าย */
+function lessonNext(id){
+  const p = String(id || '').split('-');
+  const lv = +p[0], n = +p[1];
+  const ls = (LESSONS || {})[lv] || [];
+  return n + 1 < ls.length ? lv + '-' + (n + 1) : null;
+}
+
+function answerQuiz(k){
+  if(S.pick != null || !S.quiz) return;           /* ข้อนี้ตอบไปแล้ว */
+  S.pick = k;
+  const ok = S.quiz.opts[k].ok, word = WORDS[S.quiz.w][W_S];
+  if(ok){ srs.grade(word, 2); S.score.right++; }
+  else{
+    srs.grade(word, 0); S.score.wrong++;
+    const n = (S.tries[word] || 0) + 1;
+    S.tries[word] = n;
+    /* ตอบผิดครั้งแรก คำกลับมาถามอีกครั้งท้ายคาบ ให้แก้ตัวในคาบเดียวกัน
+       ครั้งที่สองไม่ต่อคิวแล้ว ไม่งั้นคาบจะไม่มีวันจบถ้ายังตอบไม่ได้ */
+    if(n === 1) S.steps.push({kind:'quiz', w:S.quiz.w});
+  }
+  renderStudy(document.getElementById('main'));
+}
+function nextStep(){
+  S.stepAt++; S.pick = null; S.qAt = -1; S.quiz = null;
+  scrollTo({top:0, behavior:'auto'});
+  renderStudy(document.getElementById('main'));
+}
+
+/* หน้ารู้จักคำ ไม่มีการให้คะแนน มีแค่ดูแล้วไปต่อ */
+function renderIntro(main, i){
+  const w = WORDS[i];
+  const ex = examplesOf(w[W_S])[0];
+  const mn = meaningOf(w);
+  main.innerHTML = '<div class="card pad swap">' + lessonHead() +
+    '<div class="qbody"><div class="qcard intro">' +
+      '<span class="qlabel">คำใหม่</span>' +
+      '<div class="qzh big">' + esc(w[W_S]) + '</div>' +
+      '<div class="qpy">' + pyHTML(w[W_PY], true) + '</div>' +
+      '<div class="qmn">' + esc(mn.th || (w[W_M]||[]).slice(0,2).join('; ')) + '</div>' +
+      (mn.th ? '<div class="qen">' + esc(mn.en.slice(0,2).join('; ')) + '</div>' : '') +
+      (ex != null ? '<div class="qex rb">' + sentRuby(SENTS.s[ex][0], w[W_S]) +
+        sayBtn(SENTS.s[ex][0], 'ฟังเสียงทั้งประโยค') + exMeaning(ex) + '</div>' : '') +
+    '</div></div>' +
+    '<div class="qfoot"><button class="btn primary big" id="qnext">ถัดไป</button>' +
+      '<button class="btn sm" id="qsay">ฟังเสียงคำ</button></div></div>';
+  document.getElementById('qnext').onclick = nextStep;
+  document.getElementById('qsay').onclick = ()=>speak(w[W_S]);
+  document.getElementById('qquit').onclick = quitLesson;
+  const sk2 = document.getElementById('qskip');
+  if(sk2) sk2.onclick = ()=>{ const nx = lessonNext(S.lesson); if(nx) openLesson(nx); };
+}
+
+function quitLesson(){
+  S.plv = +String(S.lesson || '1-0').split('-')[0] || 1;
+  setMode('path');
+}
+
+function renderLessonStep(main){
+  if(!S.steps || S.stepAt >= S.steps.length) return renderLessonDone(main);
+  const step = S.steps[S.stepAt];
+  if(step.kind === 'intro') return renderIntro(main, step.w);
+
+  if(S.qAt !== S.stepAt){ S.quiz = makeQuiz(step.w); S.qAt = S.stepAt; S.pick = null; }
+  /* คำบางคำสร้างข้อที่ยุติธรรมไม่ได้ เพราะทุกคำในระดับเดียวกันใกล้เคียงกันไปหมด
+     (วัดแล้ว 9 คำจาก 784 เช่น 不 有 很) กรณีนี้ให้ดูคำแทน ดีกว่าออกข้อที่กำกวม */
+  if(!S.quiz) return renderIntro(main, step.w);
+
+  const q = S.quiz, w = WORDS[q.w];
+  const answered = S.pick != null;
+  const right = answered && q.opts[S.pick].ok;
+
+  const opts = q.opts.map((o, k)=>{
+    let cls = 'qopt';
+    if(answered){
+      if(o.ok) cls += ' right';
+      else if(k === S.pick) cls += ' wrong';
+      else cls += ' dim';
+    }
+    return '<button class="' + cls + '" data-k="' + k + '"' + (answered ? ' disabled' : '') + '>' +
+      '<span class="qkey num">' + (k + 1) + '</span><span class="qtxt">' + o.html + '</span></button>';
+  }).join('');
+
+  let fb = '';
+  if(answered){
+    const ex = examplesOf(w[W_S])[0];
+    fb = '<div class="qfb ' + (right ? 'ok' : 'no') + '">' +
+      '<div class="qfbh">' + (right ? 'ถูกต้อง' : 'ยังไม่ใช่ · คำตอบคือ') + '</div>' +
+      '<div class="qfbw"><b class="cn">' + esc(w[W_S]) + '</b>' +
+        '<span class="qpy">' + pyHTML(w[W_PY], true) + '</span></div>' +
+      '<div class="qfbm">' + esc(glossOf(w)) + '</div>' +
+      (!right && ex != null ? '<div class="qex rb">' + sentRuby(SENTS.s[ex][0], w[W_S]) +
+        sayBtn(SENTS.s[ex][0], 'ฟังเสียงทั้งประโยค') + exMeaning(ex) + '</div>' : '') +
+      '</div>';
+  }
+
+  main.innerHTML = '<div class="card pad swap">' + lessonHead() +
+    '<div class="qbody">' +
+      '<div class="qask">' + esc(q.ask) + '</div>' +
+      '<div class="qstem">' + q.stem + '</div>' +
+      '<div class="qopts">' + opts + '</div>' +
+      fb +
+    '</div>' +
+    '<div class="qfoot">' +
+      (answered
+        ? '<button class="btn primary big" id="qnext">ถัดไป</button>' +
+          '<button class="btn sm" id="qsay">ฟังเสียง</button>'
+        : '<span class="muted qhint">เลือกคำตอบ หรือกดเลข <span class="kbd">1</span>–<span class="kbd">4</span></span>') +
+    '</div></div>';
+
+  main.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>answerQuiz(+b.dataset.k));
+  const nx = document.getElementById('qnext');
+  if(nx) nx.onclick = nextStep;
+  const sy = document.getElementById('qsay');
+  if(sy) sy.onclick = ()=>speak(w[W_S]);
+  document.getElementById('qquit').onclick = quitLesson;
+  const sk2 = document.getElementById('qskip');
+  if(sk2) sk2.onclick = ()=>{ const nx = lessonNext(S.lesson); if(nx) openLesson(nx); };
+}
+
+/* ── 8. ท่องจำ ────────────────────────────────────────────────────────── */
+
+/* คำที่ท่องเป็นบัตรคำแล้วได้ผลจริง
+   คำช่วยและคำลงท้ายอย่าง 的 了 吗 呢 吧 着 ท่องเดี่ยว ๆ ไม่ได้ ต้องเจอในประโยคถึงจะเข้าใจหน้าที่
+   แต่มันคือคำที่ความถี่สูงที่สุดในภาษา ปุ่มเติมอัตโนมัติจึงเคยหยิบมาเป็นใบแรกทั้งกอง
+
+   เกณฑ์: ดู *ชนิดคำตัวแรก* ซึ่งเป็นความหมายหลัก ไม่ใช่ดูทุกตัว
+   ตรวจกับข้อมูลจริงแล้ว 的 ติด [u,n] และ 了 ติด [y,u,v] ถ้าดูทุกตัวมันจะรอดมาเพราะมี n กับ v ปน
+   ส่วนคำที่ท่องได้ดีอย่าง 我 你 很 在 是 好 个 ไม่มีตัวไหนขึ้นต้นด้วย u หรือ y เลย
+   ทั้งคลังเข้าข่ายแค่ 29 คำ จึงเป็นการตัดที่แคบและแม่น ไม่ไปโดนคำที่ควรเรียน */
+function isTeachable(w){
+  const pos = w[W_POS] || [];
+  if(!pos.length) return true;
+  return pos[0] !== 'u' && pos[0] !== 'y';
+}
+/* คำที่ยังไม่อยู่ในกอง เรียงตามความถี่ และท่องได้ผล */
+function deckCandidates(){
+  return filtered().filter(i => isTeachable(WORDS[i]) && !srs.get(WORDS[i][W_S]));
+}
+
+const srs = {
+  key:'hskdeck_v1',
+  data:(function(){ try{ return JSON.parse(localStorage.getItem('hskdeck_v1')||'{}'); }catch(e){ return {}; } })(),
+  save(){ try{ localStorage.setItem(this.key, JSON.stringify(this.data)); }catch(e){} },
+  get(w){ return this.data[w]; },
+  add(w){ this.data[w] = {due:Date.now(), iv:0, ease:2.5, reps:0}; this.save(); },
+  remove(w){ delete this.data[w]; this.save(); },
+  /* คืนสภาพใบล่าสุดที่ให้คะแนนไป ใช้ได้ครั้งเดียวต่อการให้คะแนนหนึ่งครั้ง */
+  undo(){
+    const s = this.undoSnap;
+    if(!s || !this.data[s.w]) return null;
+    this.data[s.w] = s.prev;
+    this.undoSnap = null;
+    this.save();
+    return s.w;
+  },
+  due(){ const n = Date.now(); return Object.keys(this.data).filter(w=>this.data[w].due <= n); },
+  grade(w, g){
+    const c = this.data[w]; if(!c) return;
+    /* เก็บสภาพก่อนให้คะแนนไว้หนึ่งขั้น เผื่อกดพลาด ซึ่งเกิดบ่อยบนมือถือเพราะปุ่มอยู่ติดกัน */
+    this.undoSnap = { w, prev: JSON.parse(JSON.stringify(c)) };
+    if(g === 0){ c.iv = 0; c.ease = Math.max(1.3, c.ease - .2); }
+    else{
+      if(c.iv === 0) c.iv = g === 3 ? 3 : 1;
+      else c.iv = Math.round(c.iv * (g === 1 ? 1.2 : c.ease) * (g === 3 ? 1.3 : 1));
+      c.ease = Math.max(1.3, c.ease + (g === 3 ? .15 : g === 1 ? -.15 : 0));
+    }
+    c.reps++;
+    c.due = Date.now() + Math.max(1/1440, c.iv) * 86400000;
+    this.save();
+  }
+};
+function nextIv(w,g){
+  const c = srs.data[w]; if(!c) return '';
+  const iv = c.iv === 0 ? (g===3?3:1) : Math.round(c.iv * c.ease * (g===3?1.3:1));
+  return (iv < 1 ? 1 : iv) + ' วัน';
+}
+/* ให้คะแนนหนึ่งใบในหน้าทบทวนตามกำหนด */
+function gradeCard(g, main){
+  if(!S.card) return;
+  srs.grade(S.card, g);
+  S.card = null; S.revealed = false;
+  renderStudy(main);
+}
+
+/* จบบท: บันทึกว่าจบ แล้วเสนอบทถัดไปทันที ไม่ต้องกลับไปหาเองในเส้นทาง */
+function renderLessonDone(main){
+  const id = S.lesson, ws = lpath.words(id);
+  const sc0 = S.score || {right:0, wrong:0};
+  const tried = sc0.right + sc0.wrong;
+  const score = tried ? Math.round(sc0.right * 100 / tried) : 100;
+  /* ติ๊กว่าจบบทเฉพาะเมื่อตอบถูกอย่างน้อย 60%
+     ถ้าติ๊กให้ทุกครั้งที่เดินจนจบ ความคืบหน้าบนเส้นทางจะบอกครูว่าเรียนแล้ว
+     ทั้งที่นักเรียนตอบผิดทุกข้อ ซึ่งทำให้ตัวเลขทั้งหน้าไม่มีความหมาย
+     เวลาที่จบครั้งแรกเก็บไว้ ไม่ทับด้วยเวลาทบทวนรอบหลัง */
+  const passed = score >= 60;
+  if(passed && !lpath.isDone(id)) lpath.markDone(id);
+  /* เรียนจบบทแรกแล้วถือว่าผู้ใช้ตั้งใจใช้จริง ขอให้เบราว์เซอร์เก็บไว้ถาวร */
+  if(passed) askPersist();
+  const p = String(id).split('-');
+  const lv = +p[0], n = +p[1];
+  const ls = (LESSONS||{})[lv] || [];
+  const nextId = n + 1 < ls.length ? lv + '-' + (n + 1) : null;
+  const doneLv = lpath.doneCount(lv);
+  const missed = Object.keys(S.tries || {});   /* คำที่ตอบผิดในคาบนี้ ให้เห็นชัด ๆ ว่าต้องกลับมาดูคำไหน */
+
+  main.innerHTML = '<div class="card pad swap"><div class="study">' +
+    '<div class="loadch">' + (!passed ? '再' : nextId ? '成' : '終') + '</div>' +
+    '<h4>' + (!passed ? 'ยังไม่ผ่านบทที่ ' + (n + 1)
+              : nextId ? 'จบบทที่ ' + (n + 1) + ' แล้ว'
+              : 'จบระดับ ' + lvLabel(lv) + ' ทั้งหมดแล้ว') + '</h4>' +
+    (tried
+      ? '<div class="st"><span><b class="num">' + score + '%</b>ตอบถูกในคาบนี้</span>' +
+        '<span><b class="num">' + sc0.right + '/' + tried + '</b>ข้อที่ตอบถูก</span>' +
+        '<span><b class="num">' + doneLv + '/' + ls.length + '</b>บทที่จบในระดับ ' + lvLabel(lv) + '</span></div>'
+      : '<div class="st"><span><b class="num">' + doneLv + '/' + ls.length + '</b>บทที่จบในระดับ ' +
+        lvLabel(lv) + '</span><span><b class="num">' + Object.keys(srs.data).length + '</b>คำในกอง</span></div>') +
+    '<p class="muted" style="max-width:46ch;text-align:center">' +
+      esc(ws.map(i=>WORDS[i][W_S]).join('  ')) + '</p>' +
+    (!passed
+      ? '<p class="muted" style="max-width:46ch;text-align:center">ต้องตอบถูกอย่างน้อย 60% บทถึงจะนับว่าผ่าน ' +
+        'ลองอีกครั้งได้เลย คำที่ตอบผิดจะถูกถามถี่ขึ้นเอง</p>'
+      : missed.length
+      ? '<p class="muted" style="max-width:46ch;text-align:center">คำที่ตอบผิดในคาบนี้ ' +
+        '<b class="cn">' + esc(missed.join(' ')) + '</b> — ระบบจะเอากลับมาถามเร็วกว่าคำอื่น</p>'
+      : '<p class="muted" style="max-width:46ch;text-align:center">คำทั้งบทเข้ากองทบทวนแล้ว ' +
+        'ระบบจะเอากลับมาถามเองเมื่อถึงเวลาที่ควรทบทวน</p>') +
+    '<div class="row" style="justify-content:center">' +
+      (!passed ? '<button class="btn primary" id="lagain">เรียนบทนี้อีกครั้ง</button>'
+       : nextId ? '<button class="btn primary" id="lnext">เรียนบทที่ ' + (n + 2) + ' ต่อ</button>' : '') +
+      (passed ? '' : '<button class="btn" id="lskip">ข้ามไปบทถัดไป</button>') +
+      '<button class="btn" id="lback">กลับไปเส้นทาง</button></div>' +
+    '</div></div>';
+
+  const nx = document.getElementById('lnext');
+  if(nx) nx.onclick = ()=>openLesson(nextId);
+  const ag = document.getElementById('lagain');
+  if(ag) ag.onclick = ()=>openLesson(id);
+  /* ข้ามได้เสมอ บทไม่ล็อก ครูอาจอยากพาทั้งห้องไปบทถัดไปพร้อมกัน */
+  const sk = document.getElementById('lskip');
+  if(sk) sk.onclick = ()=>{ if(nextId) openLesson(nextId); else { S.plv = lv; setMode('path'); } };
+  document.getElementById('lback').onclick = ()=>{ S.plv = lv; setMode('path'); };
+}
+
+function renderStudy(main){
+  /* ในคาบเรียนใช้ตัวเดินคาบ ซึ่งเป็นแบบฝึกที่ตรวจคำตอบได้
+     หน้าบัตรคำให้คะแนนตัวเองข้างล่างนี้ใช้กับการทบทวนตามกำหนดเท่านั้น
+     ซึ่งเป็นการนึกย้อนคำที่เคยเรียนแล้ว คนละเรื่องกับการเจอคำใหม่ */
+  if(S.lesson) return renderLessonStep(main);
+
+  const all = Object.keys(srs.data);
+  const due = srs.due();
+
+  if(!all.length){
+    main.innerHTML = '<div class="card pad swap"><div class="study">' +
+      '<div class="loadch">卡</div><h4>กองท่องจำยังว่าง</h4>' +
+      '<p class="muted" style="max-width:44ch;text-align:center">เลือกคำจากคลังคำแล้วกดปุ่มเครื่องหมายบวก ' +
+      'หรือกดข้างล่างเพื่อหยิบคำที่ใช้บ่อยที่สุดตามตัวกรองที่ตั้งไว้ตอนนี้</p>' +
+      '<div class="row" style="justify-content:center">' +
+        '<button class="btn primary" id="s20">เติม 20 คำแรก</button>' +
+        '<button class="btn" id="s50">เติม 50 คำ</button></div></div></div>';
+    const seed = n=>()=>{
+      const got = deckCandidates().slice(0,n);
+      got.forEach(i=>srs.add(WORDS[i][W_S]));
+      toast('เติม ' + got.length + ' คำแล้ว');
+      renderStudy(main);
+    };
+    document.getElementById('s20').onclick = seed(20);
+    document.getElementById('s50').onclick = seed(50);
+    return;
+  }
+  if(!due.length){
+    const next = Math.min(...all.map(w=>srs.data[w].due));
+    const mins = Math.max(1, Math.round((next - Date.now())/60000));
+    main.innerHTML = '<div class="card pad swap"><div class="study">' +
+      '<div class="loadch">休</div><h4>ทบทวนครบแล้วสำหรับตอนนี้</h4>' +
+      '<div class="st"><span><b class="num">' + all.length + '</b>คำในกอง</span>' +
+      '<span><b class="num">' + (mins < 60 ? mins + ' นาที' : Math.round(mins/60) + ' ชม.') + '</b>ใบถัดไป</span></div>' +
+      '<p class="muted" style="max-width:46ch;text-align:center">กลับไปเส้นทางเพื่อเรียนบทใหม่ ' +
+      'คำที่เพิ่งทบทวนจะกลับมาถามเองเมื่อถึงเวลา · ล้างกองไม่ลบบทที่เรียนจบไปแล้ว</p>' +
+      '<div class="row" style="justify-content:center">' +
+        '<button class="btn primary" id="toPath">กลับไปเส้นทาง</button>' +
+        '<button class="btn" id="m20">เติมอีก 20 คำ</button>' +
+        '<button class="btn" id="clr">ล้างกองทั้งหมด</button></div></div></div>';
+    document.getElementById('toPath').onclick = ()=>setMode('path');
+    document.getElementById('m20').onclick = ()=>{
+      const got = deckCandidates().slice(0,20);
+      got.forEach(i=>srs.add(WORDS[i][W_S]));
+      toast('เติมอีก ' + got.length + ' คำแล้ว'); renderStudy(main);
+    };
+    document.getElementById('clr').onclick = ()=>{ srs.data = {}; srs.save(); toast('ล้างกองแล้ว'); renderStudy(main); };
+    return;
+  }
+
+  if(!S.card || !due.includes(S.card)) S.card = due[0];
+  const idx = byWord.get(S.card);
+  if(idx == null){ srs.remove(S.card); S.card = null; return renderStudy(main); }
+  const w = WORDS[idx];
+  const ex = examplesOf(w[W_S])[0];
+  const done = all.length - due.length;
+  const pct  = all.length ? done/all.length : 0;
+  const C = 2 * Math.PI * 22;
+
+  main.innerHTML = '<div class="card pad swap"><div class="study">' +
+    '<div class="prog">' +
+      '<div class="ringwrap"><svg class="ring" viewBox="0 0 54 54">' +
+        '<circle class="tr" cx="27" cy="27" r="22"></circle>' +
+        '<circle class="vl" cx="27" cy="27" r="22" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C*(1-pct)) + '"></circle>' +
+      '</svg><span class="num">' + Math.round(pct*100) + '%</span></div>' +
+      '<div class="st"><span><b class="num">' + due.length + '</b>ถึงกำหนด</span>' +
+      '<span><b class="num">' + all.length + '</b>ในกอง</span>' +
+      '<span><b class="num">' + srs.data[S.card].reps + '</b>ทบทวนแล้ว</span></div>' +
+    '</div>' +
+    '<div class="flip' + (S.revealed ? ' on' : '') + '" id="flip"><div class="flipin">' +
+      '<div class="face"><span class="zh">' + esc(w[W_S]) + '</span>' +
+        '<span class="hintk">นึกพินอินกับความหมายในใจ แล้วกดเปิด <span class="kbd">space</span></span></div>' +
+      '<div class="face back">' +
+        '<span class="zhs">' + esc(w[W_S]) + '</span>' +
+        '<span class="py">' + pyHTML(w[W_PY], true) + '</span>' +
+        '<span class="mn">' + esc(meaningOf(w).th || (w[W_M]||[]).slice(0,2).join('; ')) + '</span>' +
+        (ex != null ? '<span class="sx rb">' + sentRuby(SENTS.s[ex][0], w[W_S]) +
+          sayBtn(SENTS.s[ex][0], 'ฟังเสียงทั้งประโยค') + exMeaning(ex) + '</span>' : '') +
+      '</div></div></div>' +
+    (S.revealed
+      ? '<div class="grades">' +
+          '<button class="gr" data-g="0" style="--gc:var(--n1)"><span class="g">ลืม</span><span class="d">1 นาที</span><span class="k">1</span></button>' +
+          '<button class="gr" data-g="1" style="--gc:var(--l6)"><span class="g">ยาก</span><span class="d">' + nextIv(S.card,1) + '</span><span class="k">2</span></button>' +
+          '<button class="gr" data-g="2" style="--gc:var(--l2)"><span class="g">ได้</span><span class="d">' + nextIv(S.card,2) + '</span><span class="k">3</span></button>' +
+          '<button class="gr" data-g="3" style="--gc:var(--n2)"><span class="g">ง่าย</span><span class="d">' + nextIv(S.card,3) + '</span><span class="k">4</span></button>' +
+        '</div>'
+      : '<button class="btn primary" id="rev" style="max-width:450px;width:100%">เปิดคำตอบ</button>') +
+    '<div class="row" style="justify-content:center">' +
+      '<button class="btn sm" id="sayc">ฟังเสียง</button>' +
+      '<button class="btn sm" id="skip">ข้าม</button>' +
+      (srs.undoSnap ? '<button class="btn sm" id="undo">ย้อนใบที่แล้ว</button>' : '') +
+      '</div></div></div>';
+
+  const reveal = ()=>{ S.revealed = true; renderStudy(main); };
+  const rev = document.getElementById('rev');
+  if(rev) rev.onclick = reveal;
+  /* แตะที่ตัวบัตรก็พลิกได้ เป็นท่าที่คนคุ้นจากแอปบัตรคำทั่วไป
+     ไม่ต้องเล็งปุ่ม ซึ่งสำคัญบนมือถือที่ถือมือเดียว */
+  const flipEl = document.getElementById('flip');
+  if(flipEl && !S.revealed) flipEl.onclick = reveal;
+  const un = document.getElementById('undo');
+  if(un) un.onclick = ()=>{
+    const w = srs.undo();
+    if(w){ S.card = w; S.revealed = true; toast('ย้อน ' + w + ' กลับมาแล้ว'); renderStudy(main); }
+  };
+  main.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>gradeCard(+b.dataset.g, main));
+  document.getElementById('sayc').onclick = ()=>speak(w[W_S]);
+  document.getElementById('skip').onclick = ()=>{
+    const d = srs.due().filter(x=>x!==S.card);
+    S.card = d[0] || null; S.revealed = false; renderStudy(main);
+  };
+}
+
+/* ── 6. ที่มา ─────────────────────────────────────────────────────────── */
+function countUp(el, to){
+  if(REDUCED){ el.textContent = to.toLocaleString(); return; }
+  const t0 = performance.now(), dur = 900;
+  const step = now=>{
+    const k = Math.min(1, (now - t0)/dur);
+    const e = 1 - Math.pow(1 - k, 3);
+    el.textContent = Math.round(to * e).toLocaleString();
+    if(k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+/* ตารางที่มาของคำแปลไทย แยกตามระดับ คำนวณสดจากข้อมูลทุกครั้งที่เปิดหน้า
+   ไม่พิมพ์ตัวเลขค้างไว้ เพราะพอข้อมูลขยับตัวเลขที่พิมพ์ไว้จะกลายเป็นคำโกหกทันที
+   ประเด็นที่ครูต้องเห็น: สัดส่วนคำที่โมเดลแปลเองสูงขึ้นตามระดับ */
+function thProvenanceTable(){
+  if(!Object.keys(TH).length) return '';
+  const byLv = {};
+  WORDS.forEach(w=>{
+    const t = TH[w[W_S]], lv = w[W_N];
+    if(!t || !lv) return;
+    byLv[lv] = byLv[lv] || {wikt:0, wd:0, mt:0, mix:0, ok:0, n:0};
+    byLv[lv][t[1]] = (byLv[lv][t[1]] || 0) + 1;
+    if(t[2]) byLv[lv].ok++;
+    byLv[lv].n++;
+  });
+  const rows = Object.keys(byLv).sort((a,b)=>a-b).filter(l=>byLv[l].n >= 20).map(l=>{
+    const c = byLv[l], model = c.mt + c.mix, pct = Math.round(model*100/c.n);
+    return '<tr><td>ระดับ ' + lvLabel(+l) + '</td>' +
+      '<td class="num">' + c.n.toLocaleString() + '</td>' +
+      '<td class="num">' + (c.wikt + c.wd).toLocaleString() + '</td>' +
+      '<td class="num"><b>' + pct + '%</b></td>' +
+      '<td class="num">' + Math.round(c.ok*100/c.n) + '%</td></tr>';
+  }).join('');
+  if(!rows) return '';
+  return '<div class="tw"><table class="t"><thead><tr><th>ระดับ HSK 3.0</th>' +
+    '<th style="text-align:right">มีคำแปลไทย</th>' +
+    '<th style="text-align:right">มีหลักฐานรองรับ</th>' +
+    '<th style="text-align:right">โมเดลแปลเอง</th>' +
+    '<th style="text-align:right">ยืนยันจากแหล่งอิสระ</th></tr></thead><tbody>' + rows +
+    '</tbody></table></div>' +
+    '<p class="muted">ยิ่งระดับสูง ยิ่งหาหลักฐานจากชุดข้อมูลเปิดได้ยาก สัดส่วนคำที่โมเดลแปลเองจึงสูงขึ้นตาม ' +
+    'ครูที่สอนระดับสูงควรตรวจทานหนักกว่าระดับต้น</p>' +
+    '<p class="muted"><b>ยืนยันจากแหล่งอิสระ</b> คือคำที่พจนานุกรมอื่น (PanLex หรือ Open Multilingual WordNet) ' +
+    'ให้คำไทยตรงกับคำแปลของเรา สองแหล่งนั้นไม่ได้ถูกใช้ตอนแปล จึงถือเป็นการตรวจทานจากคนละทาง ' +
+    'คำที่ไม่มีตราประทับนี้ ไม่ได้แปลว่าผิด แต่แปลว่ายังไม่มีใครมายืนยัน</p>';
+}
+
+function renderSrc(main){
+  const c = META.counts || {};
+  const total = c.words || WORDS.length, withEx = c.wordsWithExample || 0;
+  const boxes = [
+    [c.words||0,'คำศัพท์'], [c.chars||0,'ตัวอักษร'], [c.comps||0,'ส่วนประกอบ'],
+    [c.sentences||0,'ประโยคตัวอย่าง'], [Math.round(withEx*100/total),'% คำที่มีตัวอย่าง']
+  ];
+  main.innerHTML = '<div class="card pad swap"><div class="prose">' +
+    '<h4>ข้อมูลในเครื่องมือนี้มาจากไหน</h4>' +
+    '<p class="muted">คำศัพท์ พินอิน ความหมายอังกฤษ การแยกตัวอักษร และประโยคตัวอย่าง ' +
+    'มาจากชุดข้อมูลเปิดทั้งหมด ไม่ได้พิมพ์เองและไม่ได้แต่งขึ้น ' +
+    '<b>ยกเว้นความหมายภาษาไทย</b> ซึ่งบางส่วนเป็นคำแปลของโมเดลภาษา ดูรายละเอียดในหัวข้อคำแปลไทยด้านล่าง ' +
+    'ตัวเลขข้างล่างคือจำนวนจริงหลังรวมข้อมูลเสร็จ</p>' +
+    '<div class="sgrid stag">' + boxes.map(([v,k],i)=>
+      '<div class="sbox" style="--i:' + i + '"><div class="v num" data-to="' + v + '">0</div>' +
+      '<div class="k">' + k + '</div></div>').join('') + '</div>' +
+
+    '<div class="tw"><table class="t"><thead><tr><th>แหล่ง</th><th>ให้อะไร</th><th>สัญญาอนุญาต</th></tr></thead><tbody>' +
+      '<tr><td><a href="https://github.com/drkameleon/complete-hsk-vocabulary" target="_blank" rel="noopener">Complete HSK Vocabulary</a></td>' +
+      '<td>คำศัพท์ HSK 2.0 และ 3.0 ครบทุกระดับ พร้อมพินอิน ความหมาย ชนิดคำ ราก ลักษณนาม และอันดับความถี่</td><td>MIT</td></tr>' +
+      '<tr><td><a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noopener">Make Me a Hanzi</a></td>' +
+      '<td>การแยกตัวอักษรเป็นส่วนประกอบแบบ IDS รากของแต่ละตัว และที่มาของรูปอักษร</td>' +
+      '<td>ข้อมูลพจนานุกรมสืบทอดจาก CC-CEDICT (CC BY-SA) และ Unihan</td></tr>' +
+      '<tr><td><a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a></td>' +
+      '<td>ประโยคตัวอย่างจีน-อังกฤษ ที่อาสาสมัครเขียนและตรวจกันเอง</td><td>CC BY 2.0 FR</td></tr>' +
+      '<tr><td><a href="https://www.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> ' +
+      '(ผ่าน <a href="https://kaikki.org" target="_blank" rel="noopener">kaikki.org</a>)</td>' +
+      '<td>หลักฐานประกอบคำแปลภาษาไทย</td><td>CC BY-SA 4.0 และ GFDL</td></tr>' +
+      '<tr><td><a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a></td>' +
+      '<td>ป้ายชื่อจีน-ไทยของคำนามบางคำ</td><td>CC0</td></tr>' +
+      '<tr><td><a href="https://omwn.org" target="_blank" rel="noopener">Open Multilingual WordNet</a></td>' +
+      '<td>คำไทยที่เชื่อกับคำจีนผ่านดัชนีความหมายกลาง (CILI) ใช้ตรวจทานคำแปล</td>' +
+      '<td>CC BY 4.0</td></tr>' +
+      '<tr><td><a href="https://panlex.org" target="_blank" rel="noopener">PanLex</a></td>' +
+      '<td>คู่คำจีน-ไทยจากพจนานุกรมหลายเล่มรวมกัน ใช้ตรวจทานคำแปล</td>' +
+      '<td><b>CC BY-NC-SA 4.0</b> ใช้ได้เฉพาะงานที่ไม่ใช่เชิงพาณิชย์</td></tr>' +
+    '</tbody></table></div>' +
+    '<p class="muted">PanLex materials are a part of the PanLex project of The Long Now Foundation ' +
+    '(<a href="https://panlex.org/license/" target="_blank" rel="noopener">panlex.org/license</a>). ' +
+    'Open Multilingual Wordnet: Bond &amp; Foster (2013). ' +
+    '<b>เครื่องมือนี้ใช้เพื่อการเรียนการสอนในห้องเรียนเท่านั้น ไม่ใช่งานเชิงพาณิชย์</b> ' +
+    'เพราะ PanLex ใช้สัญญาอนุญาตแบบห้ามใช้เชิงพาณิชย์ และมีเงื่อนไขเผยแพร่ต่อด้วยสัญญาเดียวกัน</p>' +
+
+    '<h4>คำแปลภาษาไทย อ่านก่อนใช้สอน</h4>' +
+    '<p>ยังไม่มีชุดข้อมูลเปิดจีน-ไทยที่ครอบคลุมระดับ HSK ได้ ชุดที่ดีที่สุดที่หาได้คือ Wiktionary ' +
+    'ซึ่งครอบคลุมคำระดับ 1 ถึง 3 ได้เพียงราวหนึ่งในสี่ ส่วนที่เหลือจึงเป็นคำแปลของโมเดลภาษา ' +
+    'ผ่านการแปลอิสระสองชุดแล้วเทียบกัน และให้ผู้ตรวจอิสระอ่านซ้ำทุกคำ ' +
+    '<b>แต่ไม่มีเจ้าของภาษาตรวจ</b></p>' +
+    thProvenanceTable() +
+    '<p class="muted">แต่ละคำมีป้ายบอกที่มาของคำแปลอยู่ในแผงรายละเอียด — ' +
+    '<b>wikt</b> มีหลักฐานจาก Wiktionary · <b>wd</b> จาก Wikidata · ' +
+    '<b>mt</b> โมเดลแปลเอง · <b>mix</b> ผสมทั้งสองแบบ ' +
+    'คำที่ติด mt และ mix คือกลุ่มที่ครูควรตรวจทานก่อนนำไปสอน โดยเฉพาะคำเกี่ยวกับวัฒนธรรม ' +
+    'ชื่อเฉพาะ และศัพท์เครือญาติ</p>' +
+    '<p class="muted">คำที่มีป้าย <b>ยืนยันจากแหล่งอิสระ</b> คือคำที่ PanLex หรือ Open Multilingual WordNet ' +
+    'ให้คำไทยตรงกับคำแปลของเรา ทั้งสองแหล่งไม่ได้ถูกใช้ตอนแปล จึงเป็นการตรวจทานจากคนละทาง ' +
+    'ตอนตรวจพบว่าที่ขัดกันส่วนใหญ่เป็นความคลาดเคลื่อนของแหล่งนั้นเอง ' +
+    '(เช่น 爱心 ที่แปลว่าความเมตตา PanLex ให้ว่า "หัวใจสีแดง") จึงไม่ได้เอาไปแทนคำแปล ใช้เป็นการยืนยันอย่างเดียว</p>' +
+    '<p class="muted">คำแปลที่อ้างอิง Wiktionary เป็นงานดัดแปลงภายใต้ CC BY-SA 4.0 ' +
+    'หากนำไปเผยแพร่ต่อต้องให้เครดิตและใช้สัญญาอนุญาตเดียวกัน</p>' +
+
+    '<h4>สิ่งที่ทำกับข้อมูลก่อนเอามาแสดง</h4>' +
+    '<div class="tw"><table class="t"><thead><tr><th>ปัญหาที่เจอ</th><th>วิธีจัดการ</th></tr></thead><tbody>' +
+      '<tr><td>ความหมายของบางคำเป็นแค่ “variant of …” ซึ่งอธิบายอะไรไม่ได้ เช่น 老板 ได้ความหมายว่า “variant of 老板”</td>' +
+      '<td>ให้คะแนนทุกรูปของคำ แล้วเลือกรูปที่ความหมายใช้สอนได้จริง ไม่ใช่หยิบรูปแรกดื้อ ๆ — เปลี่ยนไป <b>580 คำ</b></td></tr>' +
+      '<tr><td>คลังประโยค Tatoeba ปนอักษรตัวเต็มกับตัวย่อ ผู้เรียน HSK อ่านตัวย่อ</td>' +
+      '<td>สร้างบัญชีอักษรตัวเต็ม 1,446 ตัวจากข้อมูล HSK เอง แล้วคัดประโยคที่มีตัวเหล่านั้นออก — ตัดทิ้ง <b>13,932 ประโยค</b></td></tr>' +
+      '<tr><td>ถ้าแยกส่วนประกอบลึกเรื่อย ๆ ทุกตัวอักษรจะจบที่เส้นขีดเหมือนกันหมด จนไม่เหลือความหมาย</td>' +
+      '<td>แยกแค่สองชั้น และตัดเส้นขีดพื้นฐานอย่าง 一 丨 丿 ออก เหลือเฉพาะส่วนประกอบที่มีเสียงหรือความหมายกำกับ</td></tr>' +
+      '<tr><td>ชุดข้อมูลมีรหัสระดับสามชุด แต่เอกสารอธิบายแค่สองชุด</td>' +
+      '<td>ใช้เฉพาะสองชุดที่มีเอกสารยืนยัน คือ HSK 2.0 และ HSK 3.0 ไม่เอาชุดที่ไม่รู้ที่มาขึ้นมาแสดงเป็นระดับ</td></tr>' +
+    '</tbody></table></div>' +
+
+    '<h4>ปุ่มลัด</h4>' +
+    '<div class="tw"><table class="t"><tbody>' +
+      '<tr><td><span class="kbd">/</span></td><td>ไปที่ช่องค้นหา</td></tr>' +
+      '<tr><td><span class="kbd">J</span> <span class="kbd">K</span> หรือลูกศรขึ้นลง</td><td>เลื่อนไปคำก่อนหน้า/ถัดไป</td></tr>' +
+      '<tr><td><span class="kbd">A</span></td><td>เพิ่มคำที่เลือกเข้ากองท่องจำ</td></tr>' +
+      '<tr><td><span class="kbd">P</span></td><td>ฟังเสียงคำที่เลือก</td></tr>' +
+      '<tr><td><span class="kbd">space</span></td><td>เปิดคำตอบในโหมดท่องจำ</td></tr>' +
+      '<tr><td><span class="kbd">1</span>–<span class="kbd">4</span></td><td>ให้คะแนนใบคำ: ลืม ยาก ได้ ง่าย</td></tr>' +
+    '</tbody></table></div>' +
+
+    '<h4>ข้อจำกัดที่ควรรู้</h4>' +
+    '<p>ความหมายเป็น<b>ภาษาอังกฤษ</b> เพราะยังไม่มีชุดข้อมูลเปิดจีน-ไทยที่ครอบคลุมระดับนี้ ' +
+    'คำ <b class="num">' + (total-withEx).toLocaleString() + ' คำ</b> จาก ' + total.toLocaleString() +
+    ' คำยังไม่มีประโยคตัวอย่าง เพราะ Tatoeba เน้นประโยคที่คนใช้จริงในชีวิตประจำวัน คำวิชาการหรือคำระดับ 7-9 จึงมักไม่มี ' +
+    'ส่วนเสียงอ่านใช้เสียงสังเคราะห์ของเครื่องคุณเอง ถ้าเครื่องไม่มีเสียงภาษาจีนติดตั้งไว้ ปุ่มฟังเสียงจะเงียบ</p>' +
+    '<p class="muted">ข้อมูลที่นำมาใช้ยังอยู่ภายใต้สัญญาอนุญาตเดิมของแต่ละแหล่ง — ส่วนที่สืบทอดจาก CC-CEDICT ' +
+    'เป็นแบบแบ่งปันแบบเดียวกัน (share-alike) ถ้าเอาไปใช้ต่อควรให้เครดิตตามตารางข้างบน</p>' +
+    '</div></div>';
+  main.querySelectorAll('.sbox .v').forEach(el=>countUp(el, +el.dataset.to));
+}
+
+/* ── ปุ่มลัด ──────────────────────────────────────────────────────────── */
+addEventListener('keydown', e=>{
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||'');
+  if(e.key === '/' && !typing){ e.preventDefault(); const q = document.getElementById('q'); if(q) q.focus(); return; }
+  if(e.key === 'Escape' && typing){ e.target.blur(); return; }
+  if(typing || e.metaKey || e.ctrlKey || e.altKey) return;
+  if(e.key === 'Escape' && S.mode === 'cloud' && window.WordGraph){ WordGraph.back(); return; }
+
+  if(S.mode === 'study'){
+    if(e.key === 'Escape'){ setMode('path'); return; }
+    /* คาบเรียน: 1-4 เลือกคำตอบ · เว้นวรรคหรือ Enter ไปขั้นถัดไป
+       กดผ่านปุ่มจริงบนหน้าจอ จะได้เดินทางเดียวกับการแตะเสมอ */
+    if(S.lesson){
+      if(e.key === ' ' || e.key === 'Enter'){
+        const nx = document.getElementById('qnext');
+        if(nx){ e.preventDefault(); nx.click(); }
+        return;
+      }
+      if(S.pick == null && ['1','2','3','4'].includes(e.key)){
+        const b = document.querySelector('.qopt[data-k="' + (+e.key - 1) + '"]');
+        if(b){ e.preventDefault(); b.click(); }
+      }
+      return;
+    }
+    if(e.key === ' '){ e.preventDefault(); if(!S.revealed){ S.revealed = true; renderStudy(document.getElementById('main')); } return; }
+    if(S.revealed && ['1','2','3','4'].includes(e.key)){
+      e.preventDefault();
+      gradeCard(+e.key - 1, document.getElementById('main'));
+    }
+    return;
+  }
+  if(S.mode !== 'list') return;
+  const list = S.view || [];
+  if(!list.length) return;
+  const at = list.indexOf(S.sel);
+  if(e.key === 'j' || e.key === 'ArrowDown'){ e.preventDefault(); select(list[Math.min(list.length-1, at+1)] ?? list[0], true); }
+  else if(e.key === 'k' || e.key === 'ArrowUp'){ e.preventDefault(); select(list[Math.max(0, at-1)] ?? list[0], true); }
+  else if(e.key === 'a' && S.sel != null){
+    const s = WORDS[S.sel][W_S];
+    if(srs.get(s)){ srs.remove(s); toast('เอา ' + s + ' ออกจากกองแล้ว'); }
+    else { srs.add(s); toast('เพิ่ม ' + s + ' เข้ากองท่องจำแล้ว'); }
+    renderRail();
+  }
+  else if(e.key === 'p' && S.sel != null) speak(WORDS[S.sel][W_S]);
+});
+
+/* ── เริ่ม ────────────────────────────────────────────────────────────── */
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+let rz;
+addEventListener('resize', ()=>{
+  movePill();
+  clearTimeout(rz);
+  rz = setTimeout(()=>{
+    if(S.mode === 'cloud'){
+      if(window.WordGraph && WORDS.length) WordGraph.resize();
+      else renderCloud(document.getElementById('main'));
+    }
+    else if(S.mode === 'comp') drawRing();
+  }, 200);
+});
+if(window.speechSynthesis) speechSynthesis.getVoices();
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+/* service worker เฉพาะที่บ้านหลัก ทำให้ติดตั้งเป็นแอปได้และเปิดได้แม้ไม่มีเน็ต
+   ในกรอบของ claude.ai ไม่ลง เพราะกรอบนั้นไม่ใช่ที่อยู่ถาวรของแอป */
+if(!IN_ARTIFACT && 'serviceWorker' in navigator && location.protocol !== 'file:'){
+  addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+}
+boot();
+</script>
+</body></html>
