@@ -400,7 +400,7 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
 <!-- เลขรุ่นต่อท้ายชื่อไฟล์: ต้องเปลี่ยนทุกครั้งที่ theme.css หรือ graph.js เปลี่ยน
      กับดักเดียวกับ DATA_V คือถ้าลืม คนที่เปิดแอปค้างไว้จะได้ HTML ใหม่กับ CSS เก่า
      หน้าใหม่จะไม่มีสไตล์เลย และไม่มี error ให้เห็นว่าเกิดอะไรขึ้น -->
-<link rel="stylesheet" href="theme.css?v=20261106b">
+<link rel="stylesheet" href="theme.css?v=20261106c">
 
 <style>
 /* ──────────────────────────────────────────────────────────────────────────
@@ -1664,7 +1664,9 @@ function lessonNo(id){ return (+String(id||'').split('-')[1] || 0) + 1; }
    และฐานข้อมูลของแพลตฟอร์มให้คนเปิดลิงก์สาธารณะเขียนไม่ได้
 
    ทางแก้คือแอปมีบ้านของตัวเอง (HOME_URL) ที่เก็บเป็นของแอปเองจริง ๆ ติดตั้งลงหน้าจอได้
-   ขอให้เบราว์เซอร์เก็บไว้ถาวรได้ และย้ายเครื่องด้วยลิงก์แทนการจดรหัส */
+   และขอให้เบราว์เซอร์เก็บไว้ถาวรได้
+   ปุ่มสร้างลิงก์ย้ายเครื่องเอาออกแล้วตามที่เจ้าของสั่ง (6 พ.ย. 2026) แต่ยังรับลิงก์ #p= ที่เคยส่งไปได้
+   transferLink/encodeProgress เหลือไว้คู่กับตัวรับ ให้ชุดทดสอบสร้างลิงก์มาตรวจตัวรับได้ */
 const HOME_URL = 'https://paamzuza77.github.io/hsk-thai/';
 const IN_ARTIFACT = /\.claudeusercontent\.com$/.test(location.hostname);
 /* เบราว์เซอร์ในแอปแชต ที่เก็บแยกจากเบราว์เซอร์หลักของเครื่อง และมักถูกล้างเมื่อปิดแอป */
@@ -1676,10 +1678,6 @@ const IN_APP_BROWSER = (()=>{
   if(/Messenger/i.test(u)) return 'Messenger';
   return '';
 })();
-const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent || '') ||
-  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const IS_STANDALONE = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) ||
-  navigator.standalone === true;
 /* อัดเป็นไบต์แล้วค่อย base64 ไม่ใช่ JSON ตรง ๆ
    แบบ JSON ใช้คำจีนเป็นกุญแจ ซึ่งกินสามไบต์ต่อตัวแล้ว base64 ขยายอีก 1.33 เท่า
    วัดแล้วเรียนจบระดับเดียว (63 บท 497 คำ) ได้รหัส 18,472 ตัวอักษร ยาวเกินกว่าจะวางในโน้ตหรือแชต
@@ -1784,27 +1782,6 @@ async function decodeProgress(code){
 async function transferLink(){
   return HOME_URL + '?openExternalBrowser=1#p=' + (await encodeProgress());
 }
-/* ลิงก์ที่เตรียมไว้ก่อนกดปุ่ม
-   Safari ยอมให้เปิดเมนูแชร์หรือคัดลอกเฉพาะตอนที่ยังอยู่ในจังหวะกดปุ่ม
-   ถ้ารอบีบอัดข้อมูล (await) ก่อน จังหวะกดหมดไปแล้ว Safari ปฏิเสธเงียบ ๆ ปุ่มจึงดูเหมือนไม่ทำอะไร
-   จึงบีบอัดไว้ล่วงหน้าตั้งแต่วาดหน้า แล้วตอนกดหยิบใช้ได้ทันทีโดยไม่ต้องรอ
-   READY.raw คือความคืบหน้าดิบตอนเตรียม ถ้าตอนกดไม่ตรงแล้ว (เพิ่งเรียนเพิ่ม)
-   ใช้ลิงก์แบบไม่บีบอัดซึ่งสร้างได้ทันที ยาวกว่าราว 1.7 เท่า แต่ถูกต้องเสมอ */
-let READY = {raw: '', link: ''};
-async function prepLink(){
-  const bytes = packProgress(), raw = b64url(bytes);
-  if(READY.raw === raw && READY.link) return;
-  let code = 'r' + raw;
-  if(typeof CompressionStream === 'function'){
-    try{ code = 'z' + b64url(await zipBytes(bytes, 'out')); }catch(e){}
-  }
-  READY = {raw, link: HOME_URL + '?openExternalBrowser=1#p=' + code};
-}
-function linkNow(){
-  const raw = b64url(packProgress());
-  if(READY.raw === raw && READY.link) return READY.link;
-  return HOME_URL + '?openExternalBrowser=1#p=r' + raw;
-}
 
 async function applyProgressCode(code){
   /* ข้อความผิดพลาดของเบราว์เซอร์เป็นภาษาอังกฤษเชิงเทคนิค (atob … Latin1 range)
@@ -1902,16 +1879,8 @@ function renderPath(main){
     '<div class="pathwrap stag">' + rows + '</div>' +
     (ls.length > show ? '<div class="more"><button class="btn" id="pmore">แสดงอีก 24 บท · เหลือ ' +
       (ls.length - show).toLocaleString() + ' บท</button></div>' : '') +
-    /* ไม่มีรหัสให้จด ไม่มีกล่องให้วาง ความคืบหน้าบันทึกเองทุกครั้งที่เรียน
-       ปุ่มเดียวที่ต้องมีคือย้ายไปเครื่องอื่น ซึ่งส่งเป็นลิงก์ผ่านเมนูแชร์ของโทรศัพท์ */
-    '<div class="bkbox" id="bkbox">' +
-      '<div class="bkhead"><b>ความคืบหน้าของคุณ</b>' +
-        '<span class="muted" id="bkstat">' + esc(storageNote()) + '</span></div>' +
-      '<div class="row"><button class="btn sm" id="bkshare">ส่งไปเครื่องอื่น</button>' +
-        '<button class="btn sm" id="bkinstall" hidden>ติดตั้งเป็นแอป</button></div>' +
-      '<div class="lnk" id="bklink" hidden></div>' +
-      '<p class="muted bkhint" id="bkhint" hidden></p>' +
-    '</div>' +
+    /* ความคืบหน้าบันทึกเองทุกครั้งที่เรียน ไม่มีกล่องหรือปุ่มเกี่ยวกับการบันทึก
+       เจ้าของสั่งเอากล่อง "ความคืบหน้าของคุณ" ออก (6 พ.ย. 2026) */
     '</div>';
 
   main.querySelectorAll('.lvtab').forEach(b=>b.onclick=()=>{
@@ -1922,105 +1891,18 @@ function renderPath(main){
   if(pm) pm.onclick = ()=>{ S.plimit += 24; renderPath(main); settleStagger(); };
   const pd = document.getElementById('pdue');
   if(pd) pd.onclick = ()=>{ setMode('study'); };
-
-  document.getElementById('bkshare').onclick = ()=>shareProgress('bklink');
-  const mv = document.getElementById('hmove');
-  if(mv) mv.onclick = ()=>shareProgress('hlink');
-  prepLink();
-  wireInstall();
 }
 
-/* ป้ายด้านบนหน้าเส้นทาง บอกเฉพาะเรื่องที่ทำให้ความคืบหน้าหายได้จริง
-   ในกรอบของ claude.ai ชวนย้ายไปบ้านหลัก · ในเบราว์เซอร์ของแอปแชต บอกวิธีเปิดข้างนอก
-   ที่บ้านหลักและเบราว์เซอร์ปกติ ไม่ขึ้นอะไรเลย */
+/* ป้ายด้านบนหน้าเส้นทาง: ขึ้นเฉพาะตอนเปิดในเบราว์เซอร์ของแอปแชต บอกวิธีเปิดข้างนอก
+   เพราะที่เก็บในนั้นแยกจากเบราว์เซอร์หลักและมักถูกล้างเมื่อปิดแอป
+   (ป้าย "แอปมีบ้านใหม่" ใน artifact เจ้าของสั่งเอาออก 6 พ.ย. 2026 จะแจกลิงก์เอง) */
 function homeBanner(){
   if(IN_APP_BROWSER){
     return '<div class="hbanner warn"><b>กำลังเปิดในแอป ' + esc(IN_APP_BROWSER) + '</b>' +
       '<span>ความคืบหน้าในนี้อาจหายเมื่อปิดแอป แตะปุ่ม ⋯ หรือ ⋮ มุมขวา ' +
       'แล้วเลือก "เปิดในเบราว์เซอร์" (Safari หรือ Chrome)</span></div>';
   }
-  if(IN_ARTIFACT){
-    return '<div class="hbanner"><b>แอปมีบ้านใหม่แล้ว ความคืบหน้าจะไม่หายอีก</b>' +
-      '<span>บ้านใหม่ติดตั้งลงหน้าจอได้เหมือนแอป ใช้ได้แม้ไม่มีเน็ต ' +
-      'กดปุ่มนี้เพื่อคัดลอกลิงก์ที่มีความคืบหน้าของคุณติดไปด้วย แล้ววางในเบราว์เซอร์</span>' +
-      '<button class="btn sm primary" id="hmove">ย้ายพร้อมความคืบหน้า</button>' +
-      '<div class="lnk" id="hlink" hidden></div></div>';
-  }
   return '';
-}
-function storageNote(){
-  if(IN_ARTIFACT) return 'บันทึกไว้ในหน้านี้ แต่ถ้าเปิดจากแอปอื่นหรือเปลี่ยนเครื่องจะไม่เห็น ย้ายไปบ้านใหม่เพื่อให้ไม่หาย';
-  if(IS_STANDALONE) return 'บันทึกในแอปนี้อัตโนมัติทุกครั้งที่เรียน';
-  return 'บันทึกในเครื่องนี้อัตโนมัติทุกครั้งที่เรียน ติดตั้งเป็นแอปเพื่อให้เบราว์เซอร์เก็บไว้ถาวร';
-}
-
-/* ส่งความคืบหน้าไปเครื่องอื่น
-   มือถือ: เปิดเมนูแชร์ของเครื่อง (LINE Messenger AirDrop) ส่งให้ตัวเองแล้วแตะบนอีกเครื่อง
-   ในกรอบของ claude.ai เมนูแชร์ถูกปิด แต่คัดลอกลงคลิปบอร์ดได้ จึงถอยไปคัดลอกแทน
-   ห้ามมี await ก่อนเรียกแชร์หรือคัดลอก (เหตุผลอยู่ที่ READY) และแสดงลิงก์ในกล่องทุกครั้ง
-   เพราะการคัดลอกอัตโนมัติล้มได้เงียบ ๆ ในบางกรอบ กล่องนี้คือทางที่ใช้ได้เสมอ */
-function shareProgress(boxId){
-  const url = linkNow();
-  const nd = Object.keys((lpath.data || {}).done || {}).length;
-  const text = 'ความคืบหน้าเรียนจีน HSK ของฉัน (' + nd + ' บท) แตะเพื่อเรียนต่อ';
-  if(!IN_ARTIFACT && navigator.share){
-    navigator.share({title: 'คลังคำจีน HSK', text, url})
-      .catch(e=>{ if(!(e && e.name === 'AbortError')) copyAndShow(url, boxId); });
-    return;
-  }
-  copyAndShow(url, boxId);
-}
-function copyAndShow(url, boxId){
-  const copying = copyText(url);          /* เรียกก่อนแตะหน้าจอ ให้อยู่ในจังหวะกดแน่นอน */
-  showLink(boxId, url, null);
-  copying.then(ok=>{
-    showLink(boxId, url, ok);
-    toast(ok ? 'คัดลอกลิงก์แล้ว' : 'คัดลอกเองไม่ได้ กดค้างที่ลิงก์ในกล่องแล้วเลือกคัดลอก');
-  });
-}
-function showLink(boxId, url, ok){
-  const box = document.getElementById(boxId);
-  if(!box) return;
-  const msg = ok === null ? 'กำลังคัดลอก…'
-    : ok ? (IN_ARTIFACT ? 'คัดลอกลิงก์ให้แล้ว เปิด Safari หรือ Chrome แล้ววางในช่องที่อยู่'
-                        : 'คัดลอกลิงก์ให้แล้ว ส่งให้ตัวเองทาง LINE หรืออีเมล แล้วแตะลิงก์บนอีกเครื่อง')
-    : 'คัดลอกเองไม่ได้ แตะในกล่องด้านล่างค้างไว้ แล้วเลือก "คัดลอก"';
-  const long = url.length > 4800 ? ' ลิงก์นี้ยาวเกินที่ LINE รับได้ ให้ส่งทางอีเมลแทน' : '';
-  let ta = box.querySelector('textarea');
-  if(!ta || ta.value !== url){
-    box.innerHTML = '<p class="lnkmsg"></p><textarea class="bkta" readonly rows="3" ' +
-      'aria-label="ลิงก์ความคืบหน้าของคุณ"></textarea>';
-    ta = box.querySelector('textarea');
-    ta.value = url;
-    ta.onfocus = ta.onclick = ()=>{ try{ ta.setSelectionRange(0, ta.value.length); }catch(e){ ta.select(); } };
-  }
-  box.querySelector('.lnkmsg').textContent = msg + long;
-  box.hidden = false;
-}
-/* คัดลอกโดยไม่ค้าง: clipboard API ก่อน ถ้าไม่ตอบภายใน 1.5 วินาทีถือว่าไม่ได้
-   (ในกรอบของ claude.ai บางเบราว์เซอร์ไม่ตอบเลย ไม่สำเร็จและไม่ล้มเหลว)
-   แล้วถอยไปใช้ execCommand ซึ่งก็อาจไม่ได้ถ้าจังหวะกดหมดแล้ว กล่องลิงก์จึงต้องมีเสมอ */
-async function copyText(s){
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    let ok = false;
-    try{
-      ok = await Promise.race([
-        navigator.clipboard.writeText(s).then(()=>true, ()=>false),
-        new Promise(r=>setTimeout(()=>r(false), 1500))
-      ]);
-    }catch(e){}
-    if(ok) return true;
-  }
-  /* clipboard API ถูกบล็อกได้ในบางกรอบ จึงถอยไปใช้ execCommand */
-  try{
-    const ta = document.createElement('textarea');
-    ta.value = s; ta.setAttribute('readonly', '');
-    ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
-    document.body.appendChild(ta); ta.select();
-    const ok = document.execCommand('copy');
-    ta.remove();
-    return ok;
-  }catch(e){ return false; }
 }
 
 /* รับความคืบหน้าจากลิงก์ (#p=...) ตอนเปิดหน้า แล้วลบออกจากที่อยู่ทันที
@@ -2051,39 +1933,9 @@ function askPersist(){
   }catch(e){}
 }
 
-/* ติดตั้งเป็นแอป: Android/Chrome มีหน้าต่างติดตั้งให้เรียก · iOS ต้องทำเองจากเมนูแชร์ จึงบอกวิธี */
-let installEvt = null;
-addEventListener('beforeinstallprompt', e=>{
-  e.preventDefault();
-  installEvt = e;
-  const b = document.getElementById('bkinstall');
-  if(b) b.hidden = false;
-});
-function wireInstall(){
-  if(IN_ARTIFACT || IS_STANDALONE) return;
-  const b = document.getElementById('bkinstall');
-  const hint = document.getElementById('bkhint');
-  if(!b) return;
-  if(installEvt) b.hidden = false;
-  else if(IS_IOS && !IN_APP_BROWSER){
-    b.hidden = false;
-    b.onclick = ()=>{
-      hint.hidden = false;
-      hint.textContent = 'บน iPhone: กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรชี้ขึ้น) ด้านล่าง ' +
-        'แล้วเลือก "เพิ่มไปยังหน้าจอโฮม" แอปจะขึ้นเป็นไอคอนเหมือนแอปทั่วไป';
-    };
-    return;
-  }
-  b.onclick = async ()=>{
-    if(!installEvt) return;
-    installEvt.prompt();
-    try{
-      const r = await installEvt.userChoice;
-      if(r && r.outcome === 'accepted'){ toast('ติดตั้งแล้ว'); askPersist(); b.hidden = true; }
-    }catch(e){}
-    installEvt = null;
-  };
-}
+/* ติดตั้งเป็นแอป: ไม่มีปุ่มในหน้า (เจ้าของสั่งเอาออก 6 พ.ย. 2026 จะบอกวิธีนักเรียนเอง)
+   และต้องไม่ดัก beforeinstallprompt ด้วย preventDefault เพราะจะกันแถบ "ติดตั้งแอป"
+   ที่ Chrome บน Android ขึ้นให้เอง ปล่อยให้เบราว์เซอร์จัดการตามปกติ */
 
 /* ── 6. แบบฝึกที่ตรวจคำตอบได้ ──────────────────────────────────────────
    บัตรคำให้นักเรียนตัดสินเองว่าจำได้ไหม ซึ่งคนประเมินตัวเองสูงเกินจริงเสมอ

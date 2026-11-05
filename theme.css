@@ -334,17 +334,7 @@ header::after{
 @media (hover:hover){ .qskip:hover{color:var(--accent);border-color:var(--accent)} }
 .qskip:active{transform:scale(.96)}
 
-/* ── กล่องสำรองความคืบหน้า ─────────────────────────────────────────────── */
-.bkbox{
-  margin-top:26px;padding:16px;border:1px dashed var(--line-2);border-radius:var(--r-m);
-  background:var(--surface-2);display:flex;flex-direction:column;gap:11px;
-}
-.bkhead{display:flex;flex-direction:column;gap:5px}
-.bkhead b{font-size:14.5px}
-.bkhead .muted{font-size:12.5px;line-height:1.6}
-.bkhint{margin:0;font-size:13px;line-height:1.6}
-
-/* ป้ายด้านบนหน้าเส้นทาง: ชวนย้ายบ้าน หรือเตือนว่าเปิดในเบราว์เซอร์ของแอปแชต */
+/* ป้ายด้านบนหน้าเส้นทาง: เตือนว่าเปิดในเบราว์เซอร์ของแอปแชต */
 .hbanner{
   display:flex;flex-direction:column;gap:8px;margin:0 0 18px;padding:14px 16px;
   border:1px solid var(--accent);border-radius:var(--r-m);background:var(--accent-wash);
@@ -353,20 +343,6 @@ header::after{
 .hbanner span{font-size:13px;line-height:1.6;color:var(--ink-2)}
 .hbanner .btn{align-self:flex-start}
 .hbanner.warn{border-color:var(--n4);background:color-mix(in srgb,var(--n4) 12%,var(--surface))}
-
-.bkta{
-  width:100%;box-sizing:border-box;margin-top:9px;padding:10px 12px;
-  border:1px solid var(--line-2);border-radius:var(--r-s);
-  background:var(--surface);color:var(--ink-2);
-  font-family:var(--num);font-size:12px;line-height:1.5;resize:vertical;
-  word-break:break-all;
-}
-.bkta:focus{outline:2px solid var(--accent);outline-offset:1px}
-/* กล่องลิงก์ที่ขึ้นหลังกดส่ง: ทางสำรองที่ใช้ได้เสมอเมื่อการคัดลอกอัตโนมัติล้ม */
-.lnk{display:flex;flex-direction:column;gap:6px}
-.lnk .bkta{margin-top:0;font-size:11.5px}
-.lnkmsg{margin:0;font-size:13px;line-height:1.6;color:var(--ink)}
-#bkpanel .row{margin-top:9px}
 
 .qbody{display:flex;flex-direction:column;gap:16px}
 .qask{font-size:15px;font-weight:700;color:var(--ink-2)}
