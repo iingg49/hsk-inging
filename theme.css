@@ -1262,3 +1262,12 @@ header{background:linear-gradient(160deg,#7d0a22,#650619 55%,#47030f);box-shadow
 :root[data-theme="dark"] header{background:linear-gradient(160deg,#5a0718,#3d0410 60%,#2a020a)}
 @media (max-width:620px){.modes{background:#ffffffc2;border-color:#d8b56a}:root[data-theme="dark"] .modes{background:#10261ee0}}
 :root{--accent:#7d0a22;--accent-2:#5a0618;--accent-hi:#96102c;--accent-wash:#7d0a221a;--accent-ring:#7d0a2259}
+/* โหมดสว่าง: แบนเนอร์มินิมอล ครีมพีชม่วงอ่อน กับลายเส้นผู่ตง (โหมดมืดยังเป็นรูปถ่าย) */
+:root:not([data-theme="dark"]) .lvhero{min-height:320px;border-bottom:1px solid #d9b36666;
+  background:url("skyline-line.svg?v=1") right 16px bottom 58px/min(92%,520px) auto no-repeat,
+  radial-gradient(70% 90% at 100% 0,#ffd9cccc,transparent 70%),
+  radial-gradient(60% 80% at 0 100%,#e4dbffcc,transparent 70%),#fffaf4}
+:root:not([data-theme="dark"]) .lvhero .lvhead h4{color:#650619;letter-spacing:-.02em}
+:root:not([data-theme="dark"]) .lvhero .lvhead .pc{color:#a07c35}
+:root:not([data-theme="dark"]) .lvhero p{color:#6b5a5e;font-weight:500;max-width:46em}
+@media (max-width:620px){:root:not([data-theme="dark"]) .lvhero{min-height:300px}}
