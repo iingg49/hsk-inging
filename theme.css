@@ -1254,3 +1254,11 @@ header{
 /* ฉากจางหลังตัวหนังสือ ให้อ่านออกเมื่อซ้อนบนตึก */
 .lvhero{background-image:linear-gradient(#ffffffeb,#ffffffd1 40%,#ffffff00 68%),url("bg-day.jpg?v=1")}
 :root[data-theme="dark"] .lvhero{background-image:linear-gradient(#000000d1,#000000a6 40%,#00000000 68%),url("bg-night.jpg?v=1")}
+/* หัวแอพแดงไวน์เข้ม ขอบทอง ให้ดูหรู (ไม่อมส้ม) */
+header{background:linear-gradient(160deg,#7d0a22,#650619 55%,#47030f);box-shadow:inset 0 -1px 0 #ffffff33,0 10px 30px #3a000d40;border-bottom-color:#c9a45c}
+.modes{background:linear-gradient(#ffffff14,#ffffff05);border:1px solid #d8b56a99;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:inset 0 1px 0 #ffffff33,0 8px 22px #1e000766}
+.mode-pill,.mode[aria-selected="true"] .x{background:linear-gradient(160deg,#f6e3ac,#d9b366 60%,#c49a4a)}
+.seal{background:linear-gradient(160deg,#f6e3ac,#cfa655)!important;color:#650619!important}
+:root[data-theme="dark"] header{background:linear-gradient(160deg,#5a0718,#3d0410 60%,#2a020a)}
+@media (max-width:620px){.modes{background:#ffffffc2;border-color:#d8b56a}:root[data-theme="dark"] .modes{background:#10261ee0}}
+:root{--accent:#7d0a22;--accent-2:#5a0618;--accent-hi:#96102c;--accent-wash:#7d0a221a;--accent-ring:#7d0a2259}
