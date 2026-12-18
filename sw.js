@@ -8,7 +8,7 @@
                                       อัปเดตถึงผู้ใช้ทันทีที่ออนไลน์
      ไฟล์ที่มีเลขรุ่นใน URL (?v=)     แคชก่อน เพราะเนื้อหาไม่มีวันเปลี่ยน
      และ d3 จาก cdnjs                 เปลี่ยนเมื่อไรก็เปลี่ยน URL ของใหม่จึงไม่ชนแคชเก่า */
-const CACHE = 'hsk-thai-1';
+const CACHE = 'i-love-hsk-2';
 
 self.addEventListener('install', () => self.skipWaiting());
 

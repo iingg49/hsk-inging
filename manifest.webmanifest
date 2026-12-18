@@ -1,6 +1,6 @@
 {
-  "name": "คลังคำจีน HSK",
-  "short_name": "คำจีน HSK",
+  "name": "I <3 HSK",
+  "short_name": "I <3 HSK",
   "description": "เรียนคำศัพท์จีน HSK ครบ 11,470 คำ มีคำแปลไทย เส้นทางการเรียน แบบฝึก และพินอินทั้งประโยค",
   "lang": "th",
   "start_url": "./",
@@ -8,7 +8,7 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#edf7f4",
-  "theme_color": "#04745e",
+  "theme_color": "#9f1218",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},

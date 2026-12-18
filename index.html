@@ -1,8 +1,9 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#04745e"><meta name="description" content="เรียนคำศัพท์จีน HSK ครบ 11,470 คำ มีคำแปลไทย เส้นทางการเรียน แบบฝึก และพินอินทั้งประโยค"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="คำจีน HSK"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>html{color-scheme:light dark}:root{padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>คลังคำจีน HSK</title>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#9f1218"><meta name="description" content="เรียนคำศัพท์จีน HSK ครบ 11,470 คำ มีคำแปลไทย เส้นทางการเรียน แบบฝึก และพินอินทั้งประโยค"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="I &lt;3 HSK"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>html{color-scheme:light dark}:root{padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>I &lt;3 HSK</title>
 <meta charset="utf-8">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaigbscreen.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
 <style>
 /* ──────────────────────────────────────────────────────────────────────────
@@ -400,7 +401,7 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
 <!-- เลขรุ่นต่อท้ายชื่อไฟล์: ต้องเปลี่ยนทุกครั้งที่ theme.css หรือ graph.js เปลี่ยน
      กับดักเดียวกับ DATA_V คือถ้าลืม คนที่เปิดแอปค้างไว้จะได้ HTML ใหม่กับ CSS เก่า
      หน้าใหม่จะไม่มีสไตล์เลย และไม่มี error ให้เห็นว่าเกิดอะไรขึ้น -->
-<link rel="stylesheet" href="theme.css?v=20261106c">
+<link rel="stylesheet" href="theme.css?v=20261218b">
 
 <style>
 /* ──────────────────────────────────────────────────────────────────────────
@@ -493,8 +494,8 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
   <div class="hwrap gut">
     <div class="hrow">
       <div class="brand">
-        <div class="seal">词</div>
-        <div class="t"><b>คลังคำจีน HSK</b><span>11,470 คำ จากชุดข้อมูลเปิด</span></div>
+        <div class="seal">爱</div>
+        <div class="t"><b>I &lt;3 HSK</b><span>11,470 คำ จากชุดข้อมูลเปิด</span></div>
       </div>
       <div class="modes" role="tablist" id="modes">
         <div class="mode-pill" id="mpill"></div>
@@ -502,6 +503,7 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
         <button class="mode" role="tab" aria-selected="false" data-m="list">คลังคำ</button>
         <button class="mode" role="tab" aria-selected="false" data-m="cloud">ฟองคำ</button>
         <button class="mode" role="tab" aria-selected="false" data-m="comp">ราก</button>
+        <button class="mode" role="tab" aria-selected="false" data-m="write">คัดจีน</button>
         <button class="mode" role="tab" aria-selected="false" data-m="src">ที่มา</button>
       </div>
     </div>
@@ -1021,7 +1023,7 @@ function setMode(m){
   const tab = (m === 'study') ? 'path' : m;
   document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.m===tab)));
   movePill();
-  const wide = (m === 'study' || m === 'src' || m === 'path');
+  const wide = (m === 'study' || m === 'src' || m === 'path' || m === 'write');
   document.getElementById('filters').hidden = wide;
   document.getElementById('rail').hidden = wide;
   document.getElementById('shell').style.gridTemplateColumns = wide ? 'minmax(0,1fr)' : '';
@@ -1050,6 +1052,7 @@ function render(){
   else if(S.mode === 'cloud') renderCloud(main);
   else if(S.mode === 'comp')  renderComp(main);
   else if(S.mode === 'study') renderStudy(main);
+  else if(S.mode === 'write') renderWrite(main);
   else                        renderSrc(main);
   if(S.mode === 'list' || S.mode === 'cloud' || S.mode === 'comp') renderRail();
   settleStagger();
@@ -2732,6 +2735,64 @@ async function importBackupFile(file){
   askPersist();
   toast('นำเข้าแล้ว: เพิ่ม ' + nl + ' บท · ' + nw + ' คำ');
   if(S.mode === 'path') render();
+}
+
+/* ── ชีทคัดจีน ────────────────────────────────────────────────
+   แต่ละตัวอักษรมี 5 แถว เส้นไกด์หายไปทีละเส้น:
+   米 ครบ → หายทแยงหนึ่งเส้น → เหลือ 田 → หายเส้นนอน → เหลือแต่กรอบ */
+const WS_LINES = {
+  d1:'M0 0L100 100', d2:'M100 0L0 100', h:'M0 50H100', v:'M50 0V100'
+};
+const WS_ROWS = [['d1','d2','h','v'], ['d2','h','v'], ['h','v'], ['v'], []];
+let wsText = '我爱学习';
+
+function wsCell(lines, ch, cls){
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+    lines.map(k=>'<path class="g" d="' + WS_LINES[k] + '"/>').join('') +
+    '<rect class="f" x="1" y="1" width="98" height="98"/>' +
+    (ch ? '<text class="' + cls + '" x="50" y="78">' + esc(ch) + '</text>' : '') + '</svg>';
+}
+function wsBlock(ch){
+  const i = byWord.get(ch);
+  let info = '';
+  if(i != null){
+    const w = WORDS[i], m = meaningOf(w);
+    info = '<span>' + esc(w[W_PY] || '') + '</span><span>' + esc(m.th || m.en[0] || '') + '</span>';
+  }
+  const rows = WS_ROWS.map((lines, r)=>{
+    let cells = '';
+    for(let c = 0; c < 8; c++){
+      const model = c === 0, trace = r === 0 && c > 0 && c < 4;
+      cells += wsCell(lines, model || trace ? ch : '', trace ? 't' : '');
+    }
+    return '<div class="ws-row">' + cells + '</div>';
+  }).join('');
+  return '<section class="ws-block"><div class="ws-head"><b>' + esc(ch) + '</b>' + info + '</div>' + rows + '</section>';
+}
+function wsDraw(){
+  const chars = Array.from(new Set(wsText.match(/\p{Script=Han}/gu) || [])).slice(0, 20);
+  document.getElementById('ws-out').innerHTML = chars.length
+    ? chars.map(wsBlock).join('')
+    : '<p class="muted">พิมพ์ตัวอักษรจีนในช่องด้านบน แล้วชีทจะขึ้นตรงนี้</p>';
+}
+function renderWrite(main){
+  main.innerHTML = '<div class="card pad ws-sheet">' +
+    '<div class="ws-noprint"><h3>ชีทคัดอักษรจีน</h3>' +
+    '<p class="muted">พิมพ์คำที่อยากคัด (ครั้งละไม่เกิน 20 ตัวอักษร) แถวแรกมีตัวจางให้เขียนทับ เส้นไกด์จะหายไปแถวละเส้น</p>' +
+    '<div class="ws-tools"><input type="text" id="ws-in" aria-label="คำที่จะคัด" value="' + esc(wsText) + '">' +
+    '<button class="btn" id="ws-deck" type="button">ใช้คำจากกองท่องจำ</button>' +
+    '<button class="btn" id="ws-print" type="button">พิมพ์ / บันทึก PDF</button></div></div>' +
+    '<div id="ws-out"></div></div>';
+  const inp = document.getElementById('ws-in');
+  inp.oninput = ()=>{ wsText = inp.value; wsDraw(); };
+  document.getElementById('ws-print').onclick = ()=>window.print();
+  document.getElementById('ws-deck').onclick = ()=>{
+    const words = Object.keys(srs.data).sort((a,b)=>(srs.data[a].due || 0) - (srs.data[b].due || 0));
+    if(!words.length){ toast('ยังไม่มีคำในกองท่องจำ'); return; }
+    wsText = inp.value = words.slice(0, 10).join(' ');
+    wsDraw();
+  };
+  wsDraw();
 }
 
 /* ── ปุ่มลัด ──────────────────────────────────────────────────────────── */
