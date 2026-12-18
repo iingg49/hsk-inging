@@ -374,7 +374,7 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
 <!-- เลขรุ่นต่อท้ายชื่อไฟล์: ต้องเปลี่ยนทุกครั้งที่ theme.css หรือ graph.js เปลี่ยน
      กับดักเดียวกับ DATA_V คือถ้าลืม คนที่เปิดแอปค้างไว้จะได้ HTML ใหม่กับ CSS เก่า
      หน้าใหม่จะไม่มีสไตล์เลย และไม่มี error ให้เห็นว่าเกิดอะไรขึ้น -->
-<link rel="stylesheet" href="theme.css?v=20261218g">
+<link rel="stylesheet" href="theme.css?v=20261218i">
 
 <style>
 /* ──────────────────────────────────────────────────────────────────────────
@@ -484,8 +484,6 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
     <div class="filters" id="filters"></div>
   </div>
 </header>
-
-<div class="gut"><div class="hero" role="img" aria-label="วิวผู่ตง เซี่ยงไฮ้"><span>ไปเที่ยว 上海 กันนะ</span></div></div>
 
 <div class="shell gut" id="shell">
   <div id="main">
@@ -1844,14 +1842,14 @@ function renderPath(main){
   }
 
   main.innerHTML = '<div class="card pad swap">' + homeBanner() +
-    '<div class="lvhead"><h4>เส้นทางการเรียน</h4>' +
+    '<div class="lvhero"><div class="lvtext"><div class="lvhead"><h4>เส้นทางการเรียน</h4>' +
       '<span class="pc">จบแล้ว ' + doneAll.toLocaleString() + ' จาก ' + totalAll.toLocaleString() + ' บท</span></div>' +
     '<p class="muted">เรียงจากคำที่ใช้บ่อยที่สุดในภาษาจริงไปหาคำที่ใช้น้อยลง บทละ ' + LESSON_SIZE +
-      ' คำ แตะบทไหนก็เริ่มได้ ไม่ต้องรอปลดล็อก</p>' +
+      ' คำ แตะบทไหนก็เริ่มได้ ไม่ต้องรอปลดล็อก</p></div>' +
+    '<div class="lvtabs" role="group" aria-label="เลือกระดับ">' + tabs + '</div></div>' +
     (due ? '<div class="duebar"><span class="dt"><b>มี ' + due.toLocaleString() + ' คำถึงกำหนดทบทวน</b>' +
       'ทบทวนก่อนเรียนบทใหม่ ระยะเวลาที่ทิ้งห่างคือตัวที่ทำให้จำได้นาน</span>' +
       '<button class="btn primary" id="pdue">ทบทวนเลย</button></div>' : '') +
-    '<div class="lvtabs" role="group" aria-label="เลือกระดับ">' + tabs + '</div>' +
     '<div class="bar"><span>ระดับ ' + lvLabel(lv) + ' · จบแล้ว <b>' + doneLv + '</b> จาก <b>' +
       ls.length + '</b> บท</span><span class="num">' + pctLv + '%</span></div>' +
     '<div class="pbar"><i style="width:' + pctLv + '%"></i></div>' +

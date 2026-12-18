@@ -1234,12 +1234,13 @@ header{
 :root[data-theme="dark"] .btn:not(.primary){background:#ffffff1a;border-color:#ffffff33;box-shadow:inset 0 1px 0 #ffffff26}
 @media (max-width:620px){:root[data-theme="dark"] .modes{background:#10261ee0;border-color:#ffffff26}}
 
-/* ภาพเป้าหมายบนสุดของหน้าเส้นทาง */
-.hero{display:none;position:relative;max-width:1284px;margin:20px auto 0;aspect-ratio:2/1;max-height:380px;width:100%;
-  border-radius:var(--r-card);border:2px solid #ffffffe6;background:url("bg-day.jpg?v=1") center 60%/cover;box-shadow:0 12px 36px #00000026}
-.hero span{position:absolute;left:14px;bottom:12px;padding:6px 16px;border-radius:999px;font-weight:700;color:#7d0f14;
-  background:#ffffffb8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-body:has(.mode[data-m="path"][aria-selected="true"]):not(.lesson) .hero{display:block}
-body:has(.mode[data-m="path"][aria-selected="true"]):not(.lesson) .shell{padding-top:18px}
-:root[data-theme="dark"] .hero{background-image:url("bg-night.jpg?v=1");border-color:#ffffff33}
-@media print{.hero{display:none!important}}
+/* หัวข้อเส้นทางการเรียนวางบนวิวผู่ตง: กลางวันในโหมดสว่าง กลางคืนในโหมดมืด */
+.lvhero{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:390px;
+  margin:-26px -26px 18px;padding:22px 26px 10px;border-radius:calc(var(--r-card) - 1px) calc(var(--r-card) - 1px) 22px 22px;
+  background:linear-gradient(#ffffffc4,#ffffff66 24%,#ffffff00 44%),url("bg-day.jpg?v=1") 30% bottom/cover no-repeat}
+.lvhero .lvtext{display:flex;flex-direction:column;gap:6px}
+.lvhero p,.lvhero .lvhead .pc{color:var(--ink);font-weight:600}
+.lvhero .lvtabs{min-width:0}
+:root[data-theme="dark"] .lvhero{background-image:linear-gradient(#000000a6,#00000059 24%,#00000000 44%),url("bg-night.jpg?v=1")}
+@media (max-width:620px){.lvhero{margin:-18px -18px 16px;padding:16px 18px 8px;min-height:400px}}
+.lvhero:not(:first-child){margin-top:14px}
