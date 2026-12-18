@@ -1244,3 +1244,13 @@ header{
 :root[data-theme="dark"] .lvhero{background-image:linear-gradient(#000000a6,#00000059 24%,#00000000 44%),url("bg-night.jpg?v=1")}
 @media (max-width:620px){.lvhero{margin:-18px -18px 16px;padding:16px 18px 8px;min-height:400px}}
 .lvhero:not(:first-child){margin-top:14px}
+/* ลำดับขนาดตัวอักษรบนหัวข้อ และภาพเตี้ยลง */
+.lvhero{min-height:270px}
+.lvhero .lvhead{flex-direction:column;align-items:flex-start;gap:2px}
+.lvhero .lvhead h4{font-size:34px;line-height:1.25}
+.lvhero .lvhead .pc{font-size:20px}
+.lvhero p{font-size:14px}
+@media (max-width:620px){.lvhero{min-height:290px}.lvhero .lvhead h4{font-size:30px}.lvhero .lvhead .pc{font-size:18px}.lvhero p{font-size:13.5px}}
+/* ฉากจางหลังตัวหนังสือ ให้อ่านออกเมื่อซ้อนบนตึก */
+.lvhero{background-image:linear-gradient(#ffffffeb,#ffffffd1 40%,#ffffff00 68%),url("bg-day.jpg?v=1")}
+:root[data-theme="dark"] .lvhero{background-image:linear-gradient(#000000d1,#000000a6 40%,#00000000 68%),url("bg-night.jpg?v=1")}
