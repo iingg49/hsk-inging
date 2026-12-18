@@ -2675,8 +2675,63 @@ function renderSrc(main){
     'ส่วนเสียงอ่านใช้เสียงสังเคราะห์ของเครื่องคุณเอง ถ้าเครื่องไม่มีเสียงภาษาจีนติดตั้งไว้ ปุ่มฟังเสียงจะเงียบ</p>' +
     '<p class="muted">ข้อมูลที่นำมาใช้ยังอยู่ภายใต้สัญญาอนุญาตเดิมของแต่ละแหล่ง — ส่วนที่สืบทอดจาก CC-CEDICT ' +
     'เป็นแบบแบ่งปันแบบเดียวกัน (share-alike) ถ้าเอาไปใช้ต่อควรให้เครดิตตามตารางข้างบน</p>' +
+    '<h4>สำรองและย้ายความคืบหน้า</h4>' +
+    '<p>ความคืบหน้าเก็บอยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ถ้าจะย้ายไปไอแพดหรือเครื่องอื่น หรือกันข้อมูลหาย ' +
+    'ให้กด “บันทึกไฟล์สำรอง” แล้วเอาไฟล์ไปเปิดในอีกเครื่องด้วยปุ่ม “นำเข้าไฟล์สำรอง” ' +
+    '(ข้อมูลที่นำเข้าจะรวมกับของเดิม ไม่ลบของที่มีอยู่)</p>' +
+    '<p><button class="btn" id="bk-save" type="button">บันทึกไฟล์สำรอง</button> ' +
+    '<button class="btn" id="bk-load" type="button">นำเข้าไฟล์สำรอง</button>' +
+    '<input type="file" id="bk-file" accept=".json,application/json" hidden></p>' +
+
     '</div></div>';
   main.querySelectorAll('.sbox .v').forEach(el=>countUp(el, +el.dataset.to));
+  const bs = document.getElementById('bk-save'), bl = document.getElementById('bk-load'), bf = document.getElementById('bk-file');
+  if(bs) bs.onclick = exportBackupFile;
+  if(bl && bf){
+    bl.onclick = ()=>bf.click();
+    bf.onchange = ()=>{ const f = bf.files && bf.files[0]; bf.value = ''; if(f) importBackupFile(f); };
+  }
+}
+
+/* ── ไฟล์สำรองความคืบหน้า ───────────────────────────────────────────
+   บันทึกเป็น .json ธรรมดา เปิดอ่านได้ ย้ายผ่าน AirDrop / ไดรฟ์ / LINE Keep ได้
+   นำเข้าแบบรวม: บทที่เรียนจบ = รวมทั้งสองฝั่ง · คำท่องจำ = ยึดฝั่งที่ทบทวนมากกว่า */
+function exportBackupFile(){
+  const data = {app:'hsk-inging', version:1, saved:new Date().toISOString(), path:lpath.data, deck:srs.data};
+  const blob = new Blob([JSON.stringify(data)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'hsk-backup-' + new Date().toISOString().slice(0,10) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  toast('บันทึกไฟล์สำรองแล้ว');
+}
+async function importBackupFile(file){
+  let d;
+  try{
+    if(file.size > 20e6) throw 0;
+    d = JSON.parse(await file.text());
+    if(!d || d.app !== 'hsk-inging' || d.version !== 1) throw 0;
+    if(typeof d.path !== 'object' || !d.path || typeof d.deck !== 'object' || !d.deck) throw 0;
+  }catch(e){ toast('ไฟล์นี้ไม่ใช่ไฟล์สำรองของแอปนี้'); return; }
+  let nl = 0, nw = 0;
+  const doneIn = (d.path.done && typeof d.path.done === 'object') ? d.path.done : {};
+  const done = (lpath.data.done = lpath.data.done || {});
+  Object.keys(doneIn).forEach(k=>{
+    if(!done[k]){ done[k] = +doneIn[k] || Date.now(); nl++; }
+  });
+  Object.keys(d.path).forEach(k=>{ if(k !== 'done' && !(k in lpath.data)) lpath.data[k] = d.path[k]; });
+  lpath.save();
+  Object.keys(d.deck).forEach(w=>{
+    const c = d.deck[w], cur = srs.data[w];
+    if(!c || typeof c.reps !== 'number') return;
+    if(cur && cur.reps >= c.reps) return;
+    srs.data[w] = c; nw++;
+  });
+  srs.save();
+  askPersist();
+  toast('นำเข้าแล้ว: เพิ่ม ' + nl + ' บท · ' + nw + ' คำ');
+  if(S.mode === 'path') render();
 }
 
 /* ── ปุ่มลัด ──────────────────────────────────────────────────────────── */
