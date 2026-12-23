@@ -374,7 +374,7 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
 <!-- เลขรุ่นต่อท้ายชื่อไฟล์: ต้องเปลี่ยนทุกครั้งที่ theme.css หรือ graph.js เปลี่ยน
      กับดักเดียวกับ DATA_V คือถ้าลืม คนที่เปิดแอปค้างไว้จะได้ HTML ใหม่กับ CSS เก่า
      หน้าใหม่จะไม่มีสไตล์เลย และไม่มี error ให้เห็นว่าเกิดอะไรขึ้น -->
-<link rel="stylesheet" href="theme.css?v=20261223a">
+<link rel="stylesheet" href="theme.css?v=20261223b">
 
 <style>
 /* ──────────────────────────────────────────────────────────────────────────
@@ -613,6 +613,7 @@ function sylOf(idx, n){
 function sentPinyin(sen){
   if(!MAXW){ byWord.forEach((v, k)=>{ const n = [...k].length; if(n > MAXW) MAXW = n; }); }
   const ch = [...String(sen == null ? '' : sen)];
+  let gid = 0;   /* g = กลุ่มของคำเดียวกัน ใช้ให้แตะทั้งคำได้ */
   const out = [];
   for(let i = 0; i < ch.length; ){
     if(!CJK_RE.test(ch[i])){ out.push({c: ch[i], py: ''}); i++; continue; }
@@ -624,11 +625,12 @@ function sentPinyin(sen){
       if(sy){ hit = {n, sy}; break; }
     }
     if(hit){
-      for(let k = 0; k < hit.n; k++) out.push({c: ch[i + k], py: hit.sy[k]});
+      const g = ++gid;
+      for(let k = 0; k < hit.n; k++) out.push({c: ch[i + k], py: hit.sy[k], g});
       i += hit.n;
       continue;
     }
-    out.push({c: ch[i], py: loneReading(ch[i])});
+    out.push({c: ch[i], py: loneReading(ch[i]), g: ++gid});
     i++;
   }
   return out;
@@ -671,15 +673,93 @@ function sentRuby(sen, mark, blank){
       if(ok) for(let k = 0; k < m.length; k++) hit.add(i + k);
     }
   }
-  return parts.map((p, i)=>{
+  const htm = parts.map((p, i)=>{
     const on = hit.has(i);
     if(on && blank) return '<span class="blank2">＿</span>';
     const cls = on ? ' class="hit"' : '';
     if(!p.py) return '<span' + cls + '>' + esc(p.c) + '</span>';
     return '<ruby' + cls + '>' + esc(p.c) +
       '<rt class="tone' + toneOf(p.py) + '">' + esc(p.py) + '</rt></ruby>';
-  }).join('');
+  });
+  if(blank) return htm.join('');   /* ข้อเติมคำ ห้ามแตะดูความหมาย ไม่งั้นเฉลยตัวเอง */
+  let out = '', k = 0;
+  while(k < parts.length){
+    const g = parts[k].g;
+    if(g == null){ out += htm[k]; k++; continue; }
+    let e = k;
+    while(e + 1 < parts.length && parts[e + 1].g === g) e++;
+    out += '<span class="tw" role="button" tabindex="0" data-tw="' +
+      esc(parts.slice(k, e + 1).map(p=>p.c).join('')) + '">' + htm.slice(k, e + 1).join('') + '</span>';
+    k = e + 1;
+  }
+  return out;
 }
+
+/* แตะคำในประโยคเพื่อดูความหมายคร่าว ๆ และตัวอย่างการใช้ */
+function twExamples(word){
+  const ids = examplesOf(word).slice(0, 60);
+  ids.sort((a, b)=>SENTS.s[a][0].length - SENTS.s[b][0].length);
+  return ids.slice(0, 2);
+}
+function twHTML(str){
+  let h = '<button class="twx" id="twx" type="button" aria-label="ปิด">×</button>';
+  const idx = byWord.get(str);
+  if(idx != null){
+    const w = WORDS[idx], mn = meaningOf(w);
+    const pos = (w[W_POS] || []).map(p=>POS_TH[p] || p).join(' · ');
+    const cl = Array.isArray(w[W_CL]) ? w[W_CL].join(' ') : '';
+    h += '<div class="twh"><span class="twzh">' + esc(str) + '</span><span class="twpy">' + pyHTML(w[W_PY], true) +
+      '</span>' + sayBtn(str) + '</div>' +
+      '<div class="twmn">' + esc(mn.th || mn.en.slice(0, 3).join('; ') || 'ไม่มีคำแปล') + '</div>' +
+      (mn.th && mn.en.length ? '<div class="twen">' + esc(mn.en.slice(0, 3).join('; ')) + '</div>' : '') +
+      '<div class="twchips">' + (pos ? '<span class="chipt">' + esc(pos) + '</span>' : '') +
+        (w[W_N] ? '<span class="chipt">HSK ' + esc(w[W_N]) + '</span>' : '') +
+        (cl ? '<span class="chipt">ลักษณนาม ' + esc(cl) + '</span>' : '') + '</div>';
+    const ex = twExamples(str);
+    if(ex.length) h += '<div class="twsub">ตัวอย่างการใช้</div>' + ex.map(id=>
+      '<div class="twex"><span class="rb">' + sentRuby(SENTS.s[id][0], str) + '</span>' +
+      sayBtn(SENTS.s[id][0], 'ฟังเสียงทั้งประโยค') + exMeaning(id) + '</div>').join('');
+    else h += '<p class="twnone">ยังไม่มีประโยคตัวอย่างของคำนี้ในคลัง</p>';
+    h += '<div class="twfoot"><button class="btn sm" id="twadd" type="button"' + (srs.data[str] ? ' disabled' : '') + '>' +
+      (srs.data[str] ? 'อยู่ในกองท่องจำแล้ว' : '+ เพิ่มเข้ากองท่องจำ') + '</button></div>';
+  }else{
+    const c = CHARS[str] || {};
+    const py = loneReading(str);
+    h += '<div class="twh"><span class="twzh">' + esc(str) + '</span><span class="twpy">' +
+      (py ? '<span class="tone' + toneOf(py) + '">' + esc(py) + '</span>' : '') + '</span>' + sayBtn(str) + '</div>' +
+      '<div class="twmn">' + esc(c.def ? c.def.slice(0, 90) : 'ไม่มีข้อมูลตัวอักษรนี้') + '</div>';
+  }
+  return h;
+}
+function twOpen(str){
+  let pop = document.getElementById('twpop');
+  if(!pop){
+    pop = document.createElement('div');
+    pop.id = 'twpop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'ความหมายของคำ');
+    document.body.appendChild(pop);
+  }
+  pop.innerHTML = twHTML(str);
+  pop.hidden = false;
+  pop.scrollTop = 0;
+  document.getElementById('twx').onclick = ()=>{ pop.hidden = true; };
+  const add = document.getElementById('twadd');
+  if(add) add.onclick = ()=>{
+    srs.add(str); add.disabled = true; add.textContent = 'อยู่ในกองท่องจำแล้ว';
+    toast('เพิ่ม ' + str + ' เข้ากองท่องจำแล้ว');
+  };
+}
+addEventListener('click', e=>{
+  const t = e.target && e.target.closest && e.target.closest('.tw');
+  if(t){ e.preventDefault(); e.stopPropagation(); twOpen(t.dataset.tw); return; }
+  const pop = document.getElementById('twpop');
+  if(pop && !pop.hidden && !e.target.closest('#twpop')) pop.hidden = true;
+}, true);
+addEventListener('keydown', e=>{
+  const pop = document.getElementById('twpop');
+  if(e.key === 'Escape' && pop && !pop.hidden){ pop.hidden = true; return; }
+  const t = e.target && e.target.classList && e.target.classList.contains('tw') ? e.target : null;
+  if(t && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); twOpen(t.dataset.tw); }
+});
 
 /* ปุ่มฟังเสียงแบบใช้ซ้ำได้ ผูกตัวรับคลิกไว้ที่เอกสารครั้งเดียว
    จับใน capture phase เพื่อให้ทำงานก่อนตัวรับของบัตรคำ ไม่งั้นกดฟังเสียงแล้วบัตรจะพลิกไปด้วย */
@@ -2201,6 +2281,7 @@ function renderIntro(main, i){
       (ex != null ? '<div class="qex rb">' + sentRuby(SENTS.s[ex][0], w[W_S]) +
         sayBtn(SENTS.s[ex][0], 'ฟังเสียงทั้งประโยค') + exMeaning(ex) + '</div>' : '') +
     '</div></div>' +
+    (ex != null ? '<div class="twhint">แตะคำในประโยคเพื่อดูความหมายและวิธีใช้</div>' : '') +
     '<div class="qfoot"><button class="btn primary big" id="qnext">ถัดไป</button>' +
       '<button class="btn sm" id="qsay">ฟังเสียงคำ</button></div></div>';
   document.getElementById('qnext').onclick = nextStep;
