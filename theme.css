@@ -1271,3 +1271,11 @@ header{background:linear-gradient(160deg,#7d0a22,#650619 55%,#47030f);box-shadow
 :root:not([data-theme="dark"]) .lvhero .lvhead .pc{color:#a07c35}
 :root:not([data-theme="dark"]) .lvhero p{color:#6b5a5e;font-weight:500;max-width:46em}
 @media (max-width:620px){:root:not([data-theme="dark"]) .lvhero{min-height:300px}}
+
+/* ── on-screen writing (finger / Apple Pencil) ── */
+.ws-row svg[data-draw]{position:relative}
+.ws-row path.ink{fill:none;stroke:#1b3a8c;stroke-width:34;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.ws-inking .ws-row svg[data-draw]{touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media screen and (max-width:700px){
+  .ws-inking .ws-row.ws-prac{grid-template-columns:repeat(4,1fr)}
+}

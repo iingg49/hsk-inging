@@ -374,7 +374,7 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
 <!-- เลขรุ่นต่อท้ายชื่อไฟล์: ต้องเปลี่ยนทุกครั้งที่ theme.css หรือ graph.js เปลี่ยน
      กับดักเดียวกับ DATA_V คือถ้าลืม คนที่เปิดแอปค้างไว้จะได้ HTML ใหม่กับ CSS เก่า
      หน้าใหม่จะไม่มีสไตล์เลย และไม่มี error ให้เห็นว่าเกิดอะไรขึ้น -->
-<link rel="stylesheet" href="theme.css?v=20261218o">
+<link rel="stylesheet" href="theme.css?v=20261223a">
 
 <style>
 /* ──────────────────────────────────────────────────────────────────────────
@@ -2727,6 +2727,8 @@ const WS_URL = 'https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/';
 const WS_COLS = 8;
 const wsCache = new Map();
 let wsText = '我 爱 学习', wsGen = 0, wsTimer = 0;
+let wsInkOn = false, wsPen = false;
+const wsInkStack = [];
 
 function wsData(ch){
   if(!wsCache.has(ch)){
@@ -2736,8 +2738,8 @@ function wsData(ch){
   }
   return wsCache.get(ch);
 }
-function wsCell(inner){
-  return '<svg viewBox="0 0 1024 1024" aria-hidden="true">' +
+function wsCell(inner, draw){
+  return '<svg viewBox="0 0 1024 1024" aria-hidden="true"' + (draw ? ' data-draw="1"' : '') + '>' +
     '<path class="g" d="M0 0L1024 1024M1024 0L0 1024M0 512H1024M512 0V1024"/>' +
     '<rect class="f" x="6" y="6" width="1012" height="1012"/>' + (inner || '') + '</svg>';
 }
@@ -2759,10 +2761,10 @@ function wsGuide(median, no){
     '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="78" fill="#13805c" stroke="#fff" stroke-width="12"/>' +
     '<text x="' + s[0] + '" y="' + (s[1] + 36) + '" style="font:700 104px sans-serif;fill:#fff;text-anchor:middle">' + no + '</text></g>';
 }
-function wsRows(cells){
+function wsRows(cells, cls){
   let out = '';
   for(let i = 0; i < cells.length; i += WS_COLS)
-    out += '<div class="ws-row">' + cells.slice(i, i + WS_COLS).join('') + '</div>';
+    out += '<div class="ws-row' + (cls ? ' ' + cls : '') + '">' +cells.slice(i, i + WS_COLS).join('') + '</div>';
   return out;
 }
 function wsInfo(word){
@@ -2780,22 +2782,23 @@ function wsBlock(ch, data){
     const paths = data.strokes, n = paths.length;
     const order = paths.map((d,k)=>wsCell(
       wsGlyph(paths.slice(0, k + 1), i=>i === k ? '#c4161c' : '#222') + wsGuide(data.medians[k], k + 1)));
-    const cells = [wsCell(wsGlyph(paths, ()=>'#111'))];
-    for(let left = n; left > 0; left--) cells.push(wsCell(wsGlyph(paths.slice(0, left), ()=>'#c4c4c4')));
+    const cells = [wsCell(wsGlyph(paths, ()=>'#111'), 1)];
+    for(let left = n; left > 0; left--) cells.push(wsCell(wsGlyph(paths.slice(0, left), ()=>'#c4c4c4'), 1));
     const total = Math.ceil((cells.length + 1) / WS_COLS) * WS_COLS + WS_COLS;
-    while(cells.length < total) cells.push(wsCell());
+    while(cells.length < total) cells.push(wsCell('', 1));
     body = '<div class="ws-sub">ลำดับขีด (' + n + ' ขีด) · จุดเขียว = เริ่ม · หัวลูกศร = จบ</div>' + wsRows(order) +
-      '<div class="ws-sub">ฝึกคัด · ตัวจางหายไปทีละขีด แล้วเขียนขีดที่หายเอง</div>' + wsRows(cells);
+      '<div class="ws-sub">ฝึกคัด · ตัวจางหายไปทีละขีด แล้วเขียนขีดที่หายเอง</div>' + wsRows(cells, 'ws-prac');
   }else{
     const t = fill=>'<text x="512" y="800" style="fill:' + fill + '">' + esc(ch) + '</text>';
-    const cells = [wsCell(t('#111')), wsCell(t('#c4c4c4')), wsCell(t('#c4c4c4'))];
-    while(cells.length < WS_COLS * 3) cells.push(wsCell());
-    body = '<div class="ws-sub">โหลดลำดับขีดของตัวนี้ไม่ได้ (อาจออฟไลน์อยู่ หรือไม่มีข้อมูล)</div>' + wsRows(cells);
+    const cells = [wsCell(t('#111'), 1), wsCell(t('#c4c4c4'), 1), wsCell(t('#c4c4c4'), 1)];
+    while(cells.length < WS_COLS * 3) cells.push(wsCell('', 1));
+    body = '<div class="ws-sub">โหลดลำดับขีดของตัวนี้ไม่ได้ (อาจออฟไลน์อยู่ หรือไม่มีข้อมูล)</div>' + wsRows(cells, 'ws-prac');
   }
   return '<section class="ws-block"><div class="ws-head"><b>' + esc(ch) + '</b>' + wsInfo(ch) + wsSay(ch) + '</div>' + body + '</section>';
 }
 async function wsDraw(){
   const gen = ++wsGen;
+  wsInkStack.length = 0;
   const out = document.getElementById('ws-out');
   let room = 20;
   const words = (wsText.match(/\p{Script=Han}+/gu) || []).map(w=>{
@@ -2814,13 +2817,82 @@ async function wsDraw(){
     return head + x.chars.filter(c=>!done.has(c) && done.add(c)).map(c=>wsBlock(c, data.get(c))).join('');
   }).join('');
 }
+/* เขียนบนจอ: นิ้ว / Apple Pencil / เมาส์ ลงในช่องฝึกคัด (ลายเส้นไม่ถูกบันทึก หายเมื่อเปลี่ยนคำหรือรีเฟรช) */
+function wsInkInit(out){
+  const NS = 'http://www.w3.org/2000/svg';
+  const btn = document.getElementById('ws-ink'), hint = document.getElementById('ws-hint');
+  let cur = null;
+  const sync = ()=>{
+    out.classList.toggle('ws-inking', wsInkOn);
+    btn.textContent = wsInkOn ? '✍️ เขียนบนจอ: เปิด' : '✍️ เขียนบนจอ: ปิด';
+    btn.setAttribute('aria-pressed', wsInkOn ? 'true' : 'false');
+    btn.classList.toggle('primary', wsInkOn);
+    hint.textContent = wsInkOn
+      ? 'เขียนลงในช่องใต้หัวข้อ "ฝึกคัด" ได้เลย (ตอนนี้ปัดหน้าจอบนช่องเหล่านั้นจะไม่เลื่อน ให้เลื่อนตรงที่ว่างข้างๆ หรือปิดโหมดนี้)'
+      : 'กด "เขียนบนจอ" เพื่อใช้ปากกา Apple Pencil หรือนิ้วเขียนในช่องฝึกคัด';
+  };
+  const pt = (svg, e)=>{
+    const m = svg.getScreenCTM(); if(!m) return null;
+    const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+    const q = p.matrixTransform(m.inverse());
+    return Math.round(q.x) + ' ' + Math.round(q.y);
+  };
+  btn.onclick = ()=>{ wsInkOn = !wsInkOn; sync(); };
+  document.getElementById('ws-undo').onclick = ()=>{
+    while(wsInkStack.length){ const p = wsInkStack.pop(); if(p.isConnected){ p.remove(); return; } }
+    toast('ไม่มีขีดให้ย้อน');
+  };
+  document.getElementById('ws-clr').onclick = ()=>{
+    out.querySelectorAll('path.ink').forEach(p=>p.remove());
+    wsInkStack.length = 0;
+  };
+  out.addEventListener('pointerdown', e=>{
+    if(!wsInkOn || cur) return;
+    const svg = e.target.closest && e.target.closest('svg[data-draw]');
+    if(!svg) return;
+    if(e.pointerType === 'pen') wsPen = true;
+    if(e.pointerType === 'touch' && wsPen) return;   /* มี Pencil แล้ว ไม่รับฝ่ามือ/นิ้ว */
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    const p = pt(svg, e); if(!p) return;
+    e.preventDefault();
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('class', 'ink');
+    const d = 'M' + p + 'l0 0';
+    path.setAttribute('d', d);
+    svg.appendChild(path);
+    try{ svg.setPointerCapture(e.pointerId); }catch(_){}
+    cur = {path, id: e.pointerId, d, svg};
+  });
+  out.addEventListener('pointermove', e=>{
+    if(!cur || e.pointerId !== cur.id) return;
+    e.preventDefault();
+    const list = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
+    (list.length ? list : [e]).forEach(ev=>{
+      const p = pt(cur.svg, ev);
+      if(p) cur.d += 'L' + p;
+    });
+    cur.path.setAttribute('d', cur.d);
+  });
+  const end = e=>{
+    if(!cur || e.pointerId !== cur.id) return;
+    wsInkStack.push(cur.path);
+    cur = null;
+  };
+  out.addEventListener('pointerup', end);
+  out.addEventListener('pointercancel', end);
+  sync();
+}
 function renderWrite(main){
   main.innerHTML = '<div class="card pad ws-sheet">' +
     '<div class="ws-noprint"><h3>ชีทคัดอักษรจีน</h3>' +
     '<p class="muted">พิมพ์คำที่อยากคัด เว้นวรรคระหว่างคำ (ครั้งละไม่เกิน 20 ตัวอักษร)</p>' +
     '<div class="ws-tools"><input type="text" id="ws-in" aria-label="คำที่จะคัด" value="' + esc(wsText) + '">' +
     '<button class="btn" id="ws-deck" type="button">ใช้คำจากกองท่องจำ</button>' +
-    '<button class="btn" id="ws-print" type="button">พิมพ์ / บันทึก PDF</button></div></div>' +
+    '<button class="btn" id="ws-print" type="button">พิมพ์ / บันทึก PDF</button></div>' +
+    '<div class="ws-tools"><button class="btn" id="ws-ink" type="button" aria-pressed="false"></button>' +
+    '<button class="btn" id="ws-undo" type="button">↩ ย้อนขีด</button>' +
+    '<button class="btn" id="ws-clr" type="button">ล้างที่เขียน</button></div>' +
+    '<p class="muted" id="ws-hint"></p></div>' +
     '<div id="ws-out"></div></div>';
   const inp = document.getElementById('ws-in');
   inp.oninput = ()=>{ wsText = inp.value; clearTimeout(wsTimer); wsTimer = setTimeout(wsDraw, 350); };
@@ -2829,6 +2901,7 @@ function renderWrite(main){
     if(b) speak(b.dataset.say);
   };
   document.getElementById('ws-print').onclick = ()=>window.print();
+  wsInkInit(document.getElementById('ws-out'));
   document.getElementById('ws-deck').onclick = ()=>{
     const words = Object.keys(srs.data).sort((a,b)=>(srs.data[a].due || 0) - (srs.data[b].due || 0));
     if(!words.length){ toast('ยังไม่มีคำในกองท่องจำ'); return; }
