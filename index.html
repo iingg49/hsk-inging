@@ -374,7 +374,7 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
 <!-- เลขรุ่นต่อท้ายชื่อไฟล์: ต้องเปลี่ยนทุกครั้งที่ theme.css หรือ graph.js เปลี่ยน
      กับดักเดียวกับ DATA_V คือถ้าลืม คนที่เปิดแอปค้างไว้จะได้ HTML ใหม่กับ CSS เก่า
      หน้าใหม่จะไม่มีสไตล์เลย และไม่มี error ให้เห็นว่าเกิดอะไรขึ้น -->
-<link rel="stylesheet" href="theme.css?v=20261224i">
+<link rel="stylesheet" href="theme.css?v=20261225a">
 
 <style>
 /* ──────────────────────────────────────────────────────────────────────────
@@ -475,6 +475,7 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
         <div class="mode-pill" id="mpill"></div>
         <button class="mode" role="tab" aria-selected="true"  data-m="path">เส้นทาง</button>
         <button class="mode" role="tab" aria-selected="false" data-m="mem">ความคืบหน้า</button>
+        <button class="mode" role="tab" aria-selected="false" data-m="game">เกม</button>
         <button class="mode" role="tab" aria-selected="false" data-m="list">พจนานุกรม</button>
         <button class="mode" role="tab" aria-selected="false" data-m="write">คัดจีน</button>
         <button class="mode" role="tab" aria-selected="false" data-m="src">ที่มา</button>
@@ -1076,6 +1077,7 @@ function setMode(m){
   /* ออกจากหน้าท่องจำไปโหมดอื่น = เลิกคาบเรียนที่ค้างอยู่ ไม่งั้นกลับเข้ามาอีกทีจะเจอคิวเก่า
      ที่ไม่ตรงกับบทที่เส้นทางชี้อยู่ ความคืบหน้าที่ให้คะแนนไปแล้วไม่หาย เพราะเก็บใน srs */
   if(m !== 'study'){ S.lesson = null; S.steps = null; S.quiz = null; S.qAt = -1; S.pick = null; }
+  if(m === 'game' && S.mode !== 'game') G.view = 'hub';   /* เข้าแท็บเกมทีไรเริ่มที่หน้าเลือกเกมเสมอ */
   S.mode = m;
   document.documentElement.dataset.mode = m;
   /* หน้าท่องจำไม่มีแท็บของตัวเอง เพราะเข้าจากบทเรียนในเส้นทาง จึงให้แท็บเส้นทางค้างสว่างไว้
@@ -1088,7 +1090,7 @@ function setMode(m){
   seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.v === m)));
   document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.m===tab)));
   movePill();
-  const wide = (m === 'study' || m === 'src' || m === 'path' || m === 'write' || m === 'mem');
+  const wide = (m === 'study' || m === 'src' || m === 'path' || m === 'write' || m === 'mem' || m === 'game');
   document.getElementById('filters').hidden = wide;
   document.getElementById('rail').hidden = wide;
   document.getElementById('shell').style.gridTemplateColumns = wide ? 'minmax(0,1fr)' : '';
@@ -1119,6 +1121,7 @@ function render(){
   else if(S.mode === 'study') renderStudy(main);
   else if(S.mode === 'write') renderWrite(main);
   else if(S.mode === 'mem')   renderMem(main);
+  else if(S.mode === 'game')  renderGame(main);
   else                        renderSrc(main);
   if(S.mode === 'list' || S.mode === 'cloud' || S.mode === 'comp') renderRail();
   settleStagger();
@@ -2163,7 +2166,7 @@ function uniqueOpts(t, cand, textOf, n){
 }
 /* สร้างโจทย์หนึ่งข้อ คืน null ถ้าข้อมูลไม่พอจะสร้างข้อที่ยุติธรรม
    ผู้เรียกต้องรองรับ null เสมอ ดีกว่าออกข้อที่กำกวม */
-function makeQuiz(t){
+function makeQuiz(t, only){
   const w = WORDS[t];
   const hasTh = !!TH[w[W_S]];
   const kinds = [];
@@ -2171,12 +2174,17 @@ function makeQuiz(t){
   if(hasTh) kinds.push('th2zh');
   const cs = clozeSentence(w[W_S]);
   if(cs >= 0) kinds.push('cloze');
+  if(only){
+    /* ขอเฉพาะชนิดเดียว (ใช้ในเกม) คืน null ถ้าคำนี้ออกข้อชนิดนั้นไม่ได้ ไม่ถอยไปชนิดอื่น */
+    if(!kinds.includes(only)) return null;
+    kinds.length = 0; kinds.push(only);
+  }
   if(!kinds.length) return null;
 
   shuffle(kinds);
   /* คำไวยากรณ์วัดด้วยความหมายเดี่ยวไม่ได้ผล เพราะคำแปลไทยของ 虽然 但是 可是 不过
      อ่านแล้วใกล้กันหมดจนตัวลวงเกือบถูกพอกับคำตอบ ต้องวัดในประโยคที่มีบริบท */
-  if((w[W_POS]||[]).length && FUNC_POS.has(w[W_POS][0]) && cs >= 0){
+  if(!only && (w[W_POS]||[]).length && FUNC_POS.has(w[W_POS][0]) && cs >= 0){
     kinds.splice(kinds.indexOf('cloze'), 1);
     kinds.unshift('cloze');
   }
@@ -2975,6 +2983,326 @@ function renderMem(main){
   if(go) go.onclick = ()=>setMode('study');
 }
 
+/* ── เกมและแฟลชการ์ด ────────────────────────────────────────────────────────
+   เล่นเพื่อทบทวนสนุก ๆ เท่านั้น ไม่เรียก srs.grade เลย
+   เพราะการตอบถูกแต่ละครั้งคูณระยะนัดทบทวนราว 2.5 เท่า ถ้าเล่นซ้ำหลายรอบ
+   สถานะ "แม่นแล้ว" จะพองเกินจริงและคำจะถูกเลื่อนไปหลายเดือน
+   ถ้าอยากให้คำที่พลาดไปอยู่กลุ่มอ่อน มีปุ่มย้ายให้เองในหน้าสรุปผล */
+const G = {src: null, view: 'hub', type: 'quiz', kind: null, items: [], at: 0, pick: null,
+           right: 0, wrong: 0, missed: [], flipped: false};
+const FLASH_KINDS = [
+  ['zh2th', 'อักษรจีน → ความหมาย', 'เห็นอักษร นึกความหมาย'],
+  ['th2zh', 'ความหมาย → อักษรจีน', 'เห็นความหมาย นึกอักษร'],
+  ['zh2py', 'อักษรจีน → พินอิน', 'เห็นอักษร นึกเสียงอ่าน'],
+  ['py2zh', 'พินอิน → อักษรจีน', 'เห็นพินอิน นึกอักษร'],
+  ['au2zh', 'เสียง → อักษรจีน', 'ฟังเสียง นึกอักษร'],
+  ['au2th', 'เสียง → ความหมาย', 'ฟังเสียง นึกความหมาย']
+];
+const QUIZ_KINDS = [
+  ['cloze', 'เติมคำในประโยค', 'เลือกคำที่เหมาะกับช่องว่างในประโยค'],
+  ['zh2th', 'อักษรจีน → ความหมาย', 'เห็นอักษรจีน เลือกความหมายไทย'],
+  ['th2zh', 'ความหมาย → อักษรจีน', 'เห็นความหมายไทย เลือกอักษรจีน'],
+  ['zh2py', 'อักษรจีน → พินอิน', 'เห็นอักษรจีน เลือกพินอินที่ถูก'],
+  ['py2zh', 'พินอิน → อักษรจีน', 'เห็นพินอิน เลือกอักษรจีน'],
+  ['au2zh', 'ฟังเสียง → อักษรจีน', 'ฟังเสียง เลือกอักษรจีน'],
+  ['au2th', 'ฟังเสียง → ความหมาย', 'ฟังเสียง เลือกความหมายไทย'],
+  ['anto', 'คำตรงข้าม', 'เลือกคำที่มีความหมายตรงข้าม']
+];
+
+/* คู่คำตรงข้ามที่ตรวจด้วยมือเอง ใช้เฉพาะคู่ที่ชัดเจน ไม่เดาจากข้อมูลหมวดความหมาย
+   (ในข้อมูลไม่มีคำเหมือน/คำตรงข้ามให้ ส่วนคำเหมือนกำกวมเกินกว่าจะออกข้อสอบที่ยุติธรรม)
+   คู่ไหนที่คำใดคำหนึ่งไม่อยู่ในคลัง จะถูกข้ามเอง */
+const ANTO_PAIRS = ('大|小 多|少 高|低 高|矮 长|短 好|坏 快|慢 新|旧 早|晚 男|女 左|右 上|下 前|后 来|去 开|关 进|出 买|卖 ' +
+  '热|冷 黑|白 真|假 对|错 贵|便宜 远|近 胖|瘦 轻|重 忙|闲 难|容易 干净|脏 喜欢|讨厌 高兴|难过 安静|吵 同意|反对 ' +
+  '成功|失败 开始|结束 借|还 内|外 东|西 南|北 里|外 夏天|冬天 强|弱 饱|饿 笑|哭 睡|醒 站|坐 爱|恨 生|死 软|硬 ' +
+  '深|浅 厚|薄 宽|窄 粗|细 早上|晚上 白天|晚上 上面|下面 前面|后面 左边|右边 里面|外面 出口|入口 简单|复杂 ' +
+  '正确|错误 过去|未来 出生|死亡').split(' ').map(p=>p.split('|'));
+let ANTO = null, ANTO_ALL = null;
+function antoMap(){
+  if(ANTO) return ANTO;
+  ANTO = new Map(); ANTO_ALL = new Set();
+  ANTO_PAIRS.forEach(([a, b])=>{
+    const ia = byWord.get(a), ib = byWord.get(b);
+    if(ia == null || ib == null || !glossOf(WORDS[ia]) || !glossOf(WORDS[ib])) return;
+    if(!ANTO.has(ia)) ANTO.set(ia, new Set());
+    if(!ANTO.has(ib)) ANTO.set(ib, new Set());
+    ANTO.get(ia).add(ib); ANTO.get(ib).add(ia);
+    ANTO_ALL.add(ia); ANTO_ALL.add(ib);
+  });
+  return ANTO;
+}
+
+function pyNorm(py){ return String(py || '').toLowerCase().replace(/\s+/g, ''); }
+
+/* โจทย์หนึ่งข้อของเกม คืน null ถ้าสร้างข้อที่ยุติธรรมไม่ได้
+   กับดักที่ป้องกันไว้: โจทย์ห้ามมีพินอินเมื่อถามพินอิน · ตัวเลือกห้ามมีพินอินเมื่อให้เลือกอักษรจาก
+   พินอิน/เสียง · ตัวลวงห้ามออกเสียงเหมือนคำตอบ (是/事 จะถูกทั้งคู่) · ตัวลวงยาวเท่าคำตอบ
+   ไม่งั้นจำนวนพยางค์เป็นคำใบ้ */
+function makeGameQuiz(t, kind){
+  if(kind === 'zh2th' || kind === 'th2zh' || kind === 'cloze') return makeQuiz(t, kind);
+  const w = WORDS[t], py = pyNorm(w[W_PY]);
+  const notSame = i=>pyNorm(WORDS[i][W_PY]) !== py;
+  const zhOpt = i=>({i, ok: i === t, html: '<span class="ozh">' + esc(WORDS[i][W_S]) + '</span>'});
+
+  if(kind === 'anto'){
+    const set = antoMap().get(t);
+    if(!set) return null;
+    const ans = [...set][Math.floor(Math.random() * set.size)];
+    const cand = pickDistractors(t, 16, {avoid: ANTO_ALL, sameLen: false}).filter(i=>!set.has(i) && i !== ans);
+    const d = uniqueOpts(ans, cand, i=>WORDS[i][W_S], QUIZ_N - 1);
+    if(d.length < QUIZ_N - 1) return null;
+    return {kind, w: t, ans, ask: 'คำไหนมีความหมายตรงข้ามกับคำนี้',
+      stem: '<div class="qzh">' + esc(w[W_S]) + '</div><div class="qpy">' + pyHTML(w[W_PY], true) + '</div>' +
+            '<div class="qth" style="margin-top:6px">' + esc(shortGloss(w)) + '</div>',
+      opts: shuffle([ans].concat(d)).map(i=>({i, ok: i === ans,
+        html: '<span class="ozh">' + esc(WORDS[i][W_S]) + '</span><span class="opy">' + esc(WORDS[i][W_PY]) + '</span>'})) };
+  }
+  if(!py) return null;
+
+  if(kind === 'zh2py'){
+    const cand = pickDistractors(t, 24, {shareOk: true, sameLen: true}).filter(notSame);
+    const d = uniqueOpts(t, cand, i=>pyNorm(WORDS[i][W_PY]), QUIZ_N - 1);
+    if(d.length < QUIZ_N - 1) return null;
+    return {kind, w: t, ans: t, ask: 'คำนี้อ่านว่าอย่างไร',
+      stem: '<div class="qzh">' + esc(w[W_S]) + '</div>',     /* ไม่ใส่พินอินในโจทย์ ไม่งั้นเฉลยตัวเอง */
+      opts: shuffle([t].concat(d)).map(i=>({i, ok: i === t,
+        html: '<span class="opyb">' + pyHTML(WORDS[i][W_PY], true) + '</span>'})) };
+  }
+  if(kind === 'py2zh' || kind === 'au2zh'){
+    const cand = pickDistractors(t, 24, {shareOk: true, sameLen: true}).filter(notSame);
+    const d = uniqueOpts(t, cand, i=>WORDS[i][W_S], QUIZ_N - 1);
+    if(d.length < QUIZ_N - 1) return null;
+    const isPy = kind === 'py2zh';
+    return {kind, w: t, ans: t,
+      ask: isPy ? 'พินอินนี้ตรงกับอักษรจีนคำไหน' : 'ฟังเสียงแล้วเลือกอักษรจีนที่ได้ยิน',
+      stem: isPy ? '<div class="gpyb">' + pyHTML(w[W_PY], true) + '</div>'
+                 : '<button type="button" class="gplay" data-say="' + esc(w[W_S]) + '">🔊 ฟังเสียง</button>',
+      opts: shuffle([t].concat(d)).map(zhOpt) };       /* ตัวเลือกไม่ใส่พินอิน */
+  }
+  if(kind === 'au2th'){
+    if(!TH[w[W_S]]) return null;
+    const cand = pickDistractors(t, 24, {needTh: true}).filter(notSame);
+    const d = uniqueOpts(t, cand, i=>shortGloss(WORDS[i]), QUIZ_N - 1);
+    if(d.length < QUIZ_N - 1) return null;
+    return {kind, w: t, ans: t, ask: 'ฟังเสียงแล้วเลือกความหมายที่ถูก',
+      stem: '<button type="button" class="gplay" data-say="' + esc(w[W_S]) + '">🔊 ฟังเสียง</button>',
+      opts: shuffle([t].concat(d)).map(i=>({i, ok: i === t, html: esc(shortGloss(WORDS[i]))})) };
+  }
+  return null;
+}
+
+function gHasVoice(){
+  if(!window.speechSynthesis) return 'none';
+  const v = speechSynthesis.getVoices();
+  if(!v.length) return 'unknown';      /* รายการเสียงยังโหลดไม่เสร็จ (iOS) ให้ลองเล่นได้ */
+  return v.some(x=>/zh[-_]?CN|Chinese/i.test(x.lang + ' ' + x.name)) ? 'ok' : 'none';
+}
+function gSrcWords(src){
+  if(src === 'learned' || src === 'weak'){
+    const out = [];
+    Object.keys(srs.data).forEach(w=>{
+      const i = byWord.get(w);
+      if(i == null) return;
+      const st = memState(srs.data[w]);
+      if(src === 'weak' ? st === 'weak' : st !== 'fresh') out.push(i);
+    });
+    return out;
+  }
+  const lv = +String(src).slice(3);
+  return (LVIDX && LVIDX[lv]) ? LVIDX[lv].slice() : [];
+}
+function gOk(t, kind, card){
+  const w = WORDS[t];
+  if(kind === 'cloze'){ const cs = clozeSentence(w[W_S]); return cs >= 0 && !!(SENTS.s[cs] || [])[1]; }
+  if(kind === 'anto') return antoMap().has(t);
+  if(kind === 'zh2th' || kind === 'th2zh' || kind === 'au2th') return !!glossOf(w) && (card || !!TH[w[W_S]]);
+  return !!pyNorm(w[W_PY]);
+}
+function gCount(pool, kind, card, need){
+  let n = 0;
+  for(const t of pool){ if(gOk(t, kind, card) && ++n >= need) break; }
+  return n;
+}
+
+function gStart(type, kind){
+  const pool = gSrcWords(G.src).filter(t=>gOk(t, kind, type === 'card'));
+  shuffle(pool);
+  let items = [];
+  if(type === 'card') items = pool.slice(0, 15).map(t=>({w: t}));
+  else for(const t of pool){ if(items.length >= 10) break; const q = makeGameQuiz(t, kind); if(q) items.push(q); }
+  if(items.length < 4){ toast('คำในกลุ่มนี้ไม่พอสำหรับโหมดนี้ ลองเลือกกลุ่มคำอื่น'); return; }
+  Object.assign(G, {view: type === 'card' ? 'card' : 'quiz', type, kind, items, at: 0, pick: null,
+                    right: 0, wrong: 0, missed: [], flipped: false});
+  scrollTo({top: 0, behavior: 'auto'});
+  renderGame(document.getElementById('main'));
+}
+function gAutoPlay(){
+  const it = G.items[G.at];
+  if(it && /^au/.test(G.kind) && !(G.view === 'quiz' && G.pick != null)) speak(WORDS[it.w][W_S]);
+}
+function gHead(){
+  const total = G.items.length, pct = Math.round(G.at * 100 / total);
+  return '<div class="qhead"><button class="qx" id="gquit" type="button" aria-label="ออก" title="ออก">' +
+    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.1 3.04 8 6.94l3.9-3.9 1.06 1.06L9.06 8l3.9 3.9-1.06 1.06L8 9.06l-3.9 3.9L3.04 11.9 6.94 8 3.04 4.1Z"/></svg></button>' +
+    '<div class="qbar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div>' +
+    '<span class="qn num">' + Math.min(G.at + 1, total) + '/' + total + '</span></div>';
+}
+
+function renderGame(main){
+  if(!G.src) G.src = gSrcWords('learned').length >= 8 ? 'learned' : 'lv:1';
+  if(G.view === 'card') return gRenderCard(main);
+  if(G.view === 'quiz') return gRenderQuiz(main);
+  if(G.view === 'done') return gRenderDone(main);
+  gRenderHub(main);
+}
+
+function gRenderHub(main){
+  const voice = gHasVoice();
+  const lvOpts = Object.keys(LVIDX || {}).map(Number).sort((a, b)=>a - b).map(lv=>['lv:' + lv, 'HSK ' + lvLabel(lv), LVIDX[lv].length]);
+  const srcOpts = [['learned', 'คำที่เรียนแล้ว', gSrcWords('learned').length],
+                   ['weak', 'คำที่อ่อน', gSrcWords('weak').length]].concat(lvOpts);
+  const pool = gSrcWords(G.src);
+  const tile = (type, k)=>{
+    const card = type === 'card', kind = k[0];
+    let off = '';
+    if(/^au/.test(kind) && voice === 'none') off = 'เครื่องนี้ไม่มีเสียงภาษาจีน';
+    else if(gCount(pool, kind, card, 4) < 4) off = 'คำในกลุ่มนี้ไม่พอ ลองเลือกกลุ่มอื่น';
+    return '<button type="button" class="gtile" data-g="' + type + ':' + kind + '"' + (off ? ' disabled' : '') + '>' +
+      '<b>' + esc(k[1]) + '</b><small>' + esc(off || k[2]) + '</small></button>';
+  };
+  main.innerHTML = '<div class="card pad"><h3>เกมทบทวน</h3>' +
+    '<p class="muted">เล่นสนุก ๆ เพื่อทบทวน ผลการเล่นไม่เปลี่ยนสถานะ "แม่นแล้ว / คำที่อ่อน" ในหน้าความคืบหน้า</p>' +
+    '<label class="gsrc">เล่นกับคำจาก <select id="g-src">' +
+      srcOpts.map(o=>'<option value="' + o[0] + '"' + (o[0] === G.src ? ' selected' : '') + '>' + esc(o[1]) + ' (' + o[2].toLocaleString() + ' คำ)</option>').join('') +
+    '</select></label>' +
+    (G.src === 'learned' && pool.length < 8 ? '<p class="muted">ยังเรียนไม่ถึง 8 คำ ลองเลือก HSK 1 หรือเริ่มเรียนบทแรกในแท็บ "เส้นทาง"</p>' : '') +
+    (voice === 'none' ? '<p class="muted">เครื่องนี้ไม่พบเสียงภาษาจีน โหมดฟังเสียงจึงปิดอยู่</p>' : '') +
+    '<h4 class="mh">แฟลชการ์ด <small>รอบละ 15 ใบ แตะเพื่อเปิดคำตอบ</small></h4>' +
+    '<div class="gtiles">' + FLASH_KINDS.map(k=>tile('card', k)).join('') + '</div>' +
+    '<h4 class="mh">แบบทดสอบ <small>รอบละ 10 ข้อ</small></h4>' +
+    '<div class="gtiles">' + QUIZ_KINDS.map(k=>tile('quiz', k)).join('') + '</div></div>';
+  document.getElementById('g-src').onchange = e=>{ G.src = e.target.value; renderGame(main); };
+  main.querySelectorAll('[data-g]').forEach(b=>b.onclick = ()=>{
+    const [type, kind] = b.dataset.g.split(':');
+    gStart(type, kind);
+  });
+}
+
+function gQuit(){ G.view = 'hub'; if(window.speechSynthesis) speechSynthesis.cancel(); renderGame(document.getElementById('main')); }
+
+function gRenderCard(main){
+  if(G.at >= G.items.length){ G.view = 'done'; return renderGame(main); }
+  const w = WORDS[G.items[G.at].w], kind = G.kind;
+  let front;
+  if(kind === 'zh2th' || kind === 'zh2py') front = '<div class="gzh">' + esc(w[W_S]) + '</div>';
+  else if(kind === 'th2zh') front = '<div class="qth">' + esc(glossOf(w)) + '</div>';
+  else if(kind === 'py2zh') front = '<div class="gpyb">' + pyHTML(w[W_PY], true) + '</div>';
+  else front = '<button type="button" class="gplay" data-say="' + esc(w[W_S]) + '">🔊 ฟังเสียง</button>';
+  const ex = examplesOf(w[W_S])[0];
+  const back = '<div class="gzh">' + esc(w[W_S]) + '</div>' +
+    '<div class="qpy">' + pyHTML(w[W_PY], true) + '</div>' +
+    '<div class="qth" style="margin-top:6px">' + esc(glossOf(w)) + '</div>' +
+    '<div style="margin-top:8px">' + sayBtn(w[W_S]) + '</div>' +
+    (ex != null ? '<div class="qex rb" style="margin-top:8px">' + sentRuby(SENTS.s[ex][0], w[W_S]) + exMeaning(ex) + '</div>' : '');
+  main.innerHTML = '<div class="card pad swap">' + gHead() +
+    '<div class="qbody"><div class="gcard' + (G.flipped ? ' back' : '') + '" id="gcard">' + (G.flipped ? back : front) +
+    (G.flipped ? '' : '<span class="muted ghint">แตะการ์ดเพื่อเปิดคำตอบ</span>') + '</div></div>' +
+    '<div class="qfoot">' + (G.flipped
+      ? '<button class="btn gno" id="g-no" type="button">ยังจำไม่ได้</button><button class="btn primary gyes" id="g-yes" type="button">จำได้</button>'
+      : '<button class="btn primary big" id="g-flip" type="button">เปิดคำตอบ</button>') + '</div></div>';
+  const flip = ()=>{ G.flipped = true; gRenderCard(main); };
+  const gc = document.getElementById('gcard');
+  if(!G.flipped) gc.onclick = e=>{ if(!e.target.closest('[data-say]')) flip(); };
+  const fb = document.getElementById('g-flip'); if(fb) fb.onclick = flip;
+  const mark = ok=>()=>{
+    if(ok) G.right++; else{ G.wrong++; G.missed.push(G.items[G.at].w); }
+    G.at++; G.flipped = false; scrollTo({top: 0, behavior: 'auto'});
+    gRenderCard(main);
+  };
+  const yes = document.getElementById('g-yes'), no = document.getElementById('g-no');
+  if(yes) yes.onclick = mark(true);
+  if(no) no.onclick = mark(false);
+  document.getElementById('gquit').onclick = gQuit;
+  if(!G.flipped) setTimeout(gAutoPlay, 150);
+}
+
+function gAnswer(k){
+  if(G.pick != null) return;
+  G.pick = k;
+  const q = G.items[G.at];
+  if(q.opts[k].ok) G.right++; else{ G.wrong++; G.missed.push(q.w); }
+  gRenderQuiz(document.getElementById('main'));
+}
+function gNext(){
+  G.at++; G.pick = null;
+  scrollTo({top: 0, behavior: 'auto'});
+  gRenderQuiz(document.getElementById('main'));
+}
+function gRenderQuiz(main){
+  if(G.at >= G.items.length){ G.view = 'done'; return renderGame(main); }
+  const q = G.items[G.at], answered = G.pick != null, right = answered && q.opts[G.pick].ok;
+  const aw = WORDS[q.ans != null ? q.ans : q.w];
+  const opts = q.opts.map((o, k)=>{
+    let cls = 'qopt';
+    if(answered) cls += o.ok ? ' right' : (k === G.pick ? ' wrong' : ' dim');
+    return '<button class="' + cls + '" data-k="' + k + '"' + (answered ? ' disabled' : '') + '>' +
+      '<span class="qkey num">' + (k + 1) + '</span><span class="qtxt">' + o.html + '</span></button>';
+  }).join('');
+  let fb = '';
+  if(answered){
+    const ex = examplesOf(aw[W_S])[0];
+    fb = '<div class="qfb ' + (right ? 'ok' : 'no') + '">' +
+      '<div class="qfbh">' + (right ? 'ถูกต้อง' : 'ยังไม่ใช่ · คำตอบคือ') + '</div>' +
+      '<div class="qfbw"><b class="cn">' + esc(aw[W_S]) + '</b><span class="qpy">' + pyHTML(aw[W_PY], true) + '</span></div>' +
+      '<div class="qfbm">' + esc(glossOf(aw)) + '</div>' +
+      (!right && ex != null ? '<div class="qex rb">' + sentRuby(SENTS.s[ex][0], aw[W_S]) +
+        sayBtn(SENTS.s[ex][0], 'ฟังเสียงทั้งประโยค') + exMeaning(ex) + '</div>' : '') + '</div>';
+  }
+  main.innerHTML = '<div class="card pad swap">' + gHead() +
+    '<div class="qbody"><div class="qask">' + esc(q.ask) + '</div><div class="qstem">' + q.stem + '</div>' +
+    '<div class="qopts">' + opts + '</div>' + fb + '</div>' +
+    '<div class="qfoot">' + (answered
+      ? '<button class="btn primary big" id="g-next" type="button">' + (G.at + 1 >= G.items.length ? 'ดูผล' : 'ถัดไป') + '</button>' +
+        '<button class="btn sm" id="g-say" type="button">ฟังเสียง</button>'
+      : '<span class="muted qhint">เลือกคำตอบ หรือกดเลข <span class="kbd">1</span>–<span class="kbd">4</span></span>') + '</div></div>';
+  main.querySelectorAll('.qopt').forEach(b=>b.onclick = ()=>gAnswer(+b.dataset.k));
+  const nx = document.getElementById('g-next'); if(nx) nx.onclick = gNext;
+  const sy = document.getElementById('g-say'); if(sy) sy.onclick = ()=>speak(aw[W_S]);
+  document.getElementById('gquit').onclick = gQuit;
+  if(!answered) setTimeout(gAutoPlay, 150);
+}
+
+function gRenderDone(main){
+  const total = G.items.length, pct = total ? Math.round(G.right * 100 / total) : 0;
+  const missed = [...new Set(G.missed)];
+  const inDeck = missed.filter(i=>srs.get(WORDS[i][W_S]));
+  const msg = pct === 100 ? 'เยี่ยมมาก ถูกหมดเลย' : pct >= 70 ? 'ทำได้ดีมาก' : pct >= 40 ? 'ไม่เลว ลองอีกรอบจะดีขึ้น' : 'ไม่เป็นไร ฝึกอีกหน่อยจะจำได้';
+  main.innerHTML = '<div class="card pad"><div class="study">' +
+    '<div class="loadch">' + (pct >= 70 ? '赞' : '加') + '</div><h4>' + msg + '</h4>' +
+    '<div class="st"><span><b class="num">' + G.right + '</b>' + (G.type === 'card' ? 'จำได้' : 'ถูก') + '</span>' +
+    '<span><b class="num">' + G.wrong + '</b>' + (G.type === 'card' ? 'ยังจำไม่ได้' : 'ผิด') + '</span>' +
+    '<span><b class="num">' + pct + '%</b>คะแนน</span></div>' +
+    (missed.length ? '<h4 class="mh" style="margin-top:14px">คำที่ควรทบทวน <small>แตะเพื่อดูความหมาย</small></h4><div class="gmissed">' +
+      missed.map(i=>'<button type="button" class="cch" data-w="' + esc(WORDS[i][W_S]) + '"><span class="zh">' + esc(WORDS[i][W_S]) +
+        '</span><span class="g">' + esc(shortGloss(WORDS[i]).slice(0, 14)) + '</span></button>').join('') + '</div>' : '') +
+    '<div class="row" style="justify-content:center;margin-top:14px">' +
+      '<button class="btn primary" id="g-again" type="button">เล่นอีกรอบ</button>' +
+      (missed.length && G.type === 'card' ? '<button class="btn" id="g-miss" type="button">ฝึกเฉพาะคำที่ยังไม่ได้</button>' : '') +
+      (inDeck.length ? '<button class="btn" id="g-weak" type="button">ย้ายคำที่พลาด ' + inDeck.length + ' คำไปกลุ่มอ่อน</button>' : '') +
+      '<button class="btn" id="g-hub" type="button">กลับหน้าเกม</button></div></div></div>';
+  document.getElementById('g-again').onclick = ()=>gStart(G.type, G.kind);
+  document.getElementById('g-hub').onclick = ()=>{ G.view = 'hub'; renderGame(main); };
+  const wk = document.getElementById('g-weak');
+  if(wk) wk.onclick = ()=>{ inDeck.forEach(i=>memSet(WORDS[i][W_S], 'weak')); toast('ย้าย ' + inDeck.length + ' คำไปกลุ่มอ่อนแล้ว'); wk.disabled = true; };
+  const ms = document.getElementById('g-miss');
+  if(ms) ms.onclick = ()=>{
+    const items = missed.map(i=>({w: i}));
+    Object.assign(G, {view: 'card', items, at: 0, right: 0, wrong: 0, missed: [], flipped: false});
+    renderGame(main);
+  };
+  main.querySelectorAll('[data-w]').forEach(b=>b.onclick = ()=>twOpen(b.dataset.w));
+}
+
 /* ── ชีทคัดจีน ────────────────────────────────────────────────
    ลำดับขีดมาจาก hanzi-writer-data (Make Me a Hanzi · Arphic Public License)
    แต่ละตัวอักษร: 1) ลำดับขีด จุดเขียว = เริ่ม หัวลูกศร = จบ
@@ -3188,6 +3516,21 @@ addEventListener('keydown', e=>{
   if(typing || e.metaKey || e.ctrlKey || e.altKey) return;
   if(e.key === 'Escape' && S.mode === 'cloud' && window.WordGraph){ WordGraph.back(); return; }
 
+  if(S.mode === 'game'){
+    if(e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if(G.view === 'quiz'){
+      if(e.key === ' ' || e.key === 'Enter'){ const nx = document.getElementById('g-next'); if(nx){ e.preventDefault(); nx.click(); } return; }
+      if(G.pick == null && ['1','2','3','4'].includes(e.key)){
+        const b = document.querySelector('.qopt[data-k="' + (+e.key - 1) + '"]');
+        if(b){ e.preventDefault(); b.click(); }
+      }
+    }else if(G.view === 'card'){
+      if(e.key === ' ' || e.key === 'Enter'){ const b = document.getElementById(G.flipped ? 'g-yes' : 'g-flip'); if(b){ e.preventDefault(); b.click(); } }
+      else if(G.flipped && e.key === '1'){ const b = document.getElementById('g-no'); if(b) b.click(); }
+    }
+    if(e.key === 'Escape' && G.view !== 'hub') gQuit();
+    return;
+  }
   if(S.mode === 'study'){
     if(e.key === 'Escape'){ setMode('path'); return; }
     /* คาบเรียน: 1-4 เลือกคำตอบ · เว้นวรรคหรือ Enter ไปขั้นถัดไป

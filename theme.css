@@ -1387,3 +1387,28 @@ header{background:linear-gradient(160deg,#7d0a22,#650619 55%,#47030f);box-shadow
   cursor:pointer;color:#6b5a3c;background:none}
 .dictseg button[aria-selected="true"]{color:#fff;background:#7d0a22}
 .mode[data-m="mem"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='12' width='5' height='9' rx='1.6'/%3E%3Crect x='9.5' y='3' width='5' height='18' rx='1.6'/%3E%3Crect x='16' y='8' width='5' height='13' rx='1.6'/%3E%3C/svg%3E")}
+
+/* ── games & flashcards ── */
+.mode[data-m="game"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M7 6h10a5 5 0 0 1 4.9 6l-.9 4.6A3.4 3.4 0 0 1 14.3 17.6L13.6 16H10.4l-.7 1.6A3.4 3.4 0 0 1 3 16.6l-.9-4.6A5 5 0 0 1 7 6Zm.2 3.2v1.6H5.6v1.6h1.6V14h1.6v-1.6h1.6v-1.6H8.8V9.2Zm8.8.6a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm2 2.4a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z'/%3E%3C/svg%3E")}
+.gsrc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;font-weight:600}
+.gsrc select{padding:9px 12px;font:inherit;color:var(--ink);background:var(--surface-2);border:2px solid var(--line-2);border-radius:var(--r-ctl);max-width:100%}
+.gtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.gtile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:13px 14px;border-radius:16px;
+  cursor:pointer;font:inherit;color:#1b1b1b;background:#fffdf9;border:1.5px solid #e7d9bd;border-left:6px solid #7d0a22}
+.gtile b{font-size:15px;color:#7d0a22}
+.gtile small{font-size:12px;color:#666;line-height:1.35}
+.gtile:hover:not(:disabled){border-color:#7d0a22}
+.gtile:disabled{opacity:.5;cursor:default;border-left-color:#bbb}
+.gcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:260px;padding:24px 18px;
+  border-radius:22px;text-align:center;cursor:pointer;color:#1b1b1b;background:#fffdf9;border:2px solid #d9a93f;
+  box-shadow:0 10px 28px #3b0a0e26}
+.gcard.back{cursor:default;background:#fff7e3}
+.gzh{font-family:var(--cn);font-size:72px;line-height:1.15;color:#7d0a22}
+.gpyb{font-size:44px;font-weight:700;line-height:1.3}
+.opyb{font-size:20px;font-weight:700}
+.ghint{margin-top:14px;font-size:12.5px}
+.gplay{padding:16px 26px;border-radius:999px;border:2px solid #7d0a22;font:inherit;font-size:20px;font-weight:700;
+  color:#7d0a22;background:#fff;cursor:pointer}
+.gplay:active{background:#f7d67c}
+.gno{color:#a3121a;border-color:#c4161c}
+.gmissed{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
