@@ -374,7 +374,7 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
 <!-- เลขรุ่นต่อท้ายชื่อไฟล์: ต้องเปลี่ยนทุกครั้งที่ theme.css หรือ graph.js เปลี่ยน
      กับดักเดียวกับ DATA_V คือถ้าลืม คนที่เปิดแอปค้างไว้จะได้ HTML ใหม่กับ CSS เก่า
      หน้าใหม่จะไม่มีสไตล์เลย และไม่มี error ให้เห็นว่าเกิดอะไรขึ้น -->
-<link rel="stylesheet" href="theme.css?v=20261224e">
+<link rel="stylesheet" href="theme.css?v=20261224f">
 
 <style>
 /* ──────────────────────────────────────────────────────────────────────────
@@ -2811,7 +2811,7 @@ const MEM_GROUPS = [
   ['strong', 'จำได้แล้ว', '#13805c'],
   ['fresh', 'ยังไม่ได้ทบทวน', '#6b7280']
 ];
-let memF = null, memL = null;
+let memF = null, memL = null;   /* memF: กลุ่มที่เปิดดู (learned | strong | weak | null = ปิด) */
 function memState(c){
   const iv = c.iv || 0, ease = c.ease || 2.5;
   if(!c.reps) return 'fresh';
@@ -2869,18 +2869,21 @@ function renderMem(main){
   const sum = {learned: 0, strong: 0, weak: 0};
   items.forEach(x=>{ if(x.s !== 'fresh') sum.learned++; if(x.s === 'strong') sum.strong++; if(x.s === 'weak') sum.weak++; });
   const view = memL == null ? items : items.filter(x=>x.lv === memL);
-  const cnt = {};
-  MEM_GROUPS.forEach(g=>{ cnt[g[0]] = 0; });
-  view.forEach(x=>{ cnt[x.s]++; });
-  if(memF == null) memF = cnt.weak ? 'weak' : 'all';
   const order = MEM_GROUPS.map(g=>g[0]);
-  view.sort((a, b)=>{
+  const pick = {learned: x=>x.s !== 'fresh', strong: x=>x.s === 'strong', weak: x=>x.s === 'weak'};
+  const GT = {learned: ['เรียนแล้ว', '#7d0a22'], strong: ['แม่นแล้ว', '#13805c'], weak: ['คำที่อ่อน', '#c4161c']};
+  if(memF && !pick[memF]) memF = null;
+  const shown = memF ? view.filter(pick[memF]).sort((a, b)=>{
     if(a.s !== b.s) return order.indexOf(a.s) - order.indexOf(b.s);
     if(a.s === 'weak') return (a.c.ease || 2.5) - (b.c.ease || 2.5);
     if(a.s === 'strong') return (b.c.iv || 0) - (a.c.iv || 0);
     return (a.c.due || 0) - (b.c.due || 0);
-  });
-  const shown = memF === 'all' ? view : view.filter(x=>x.s === memF);
+  }) : [];
+  const EMPTY = {
+    learned: 'ยังไม่มีคำที่เรียนแล้ว เริ่มจากบทที่ 1 ในแท็บ "เส้นทาง"',
+    strong: 'ยังไม่มีคำที่แม่นแล้ว ทบทวนสม่ำเสมอ คำจะค่อย ๆ ย้ายมาอยู่ที่นี่',
+    weak: 'ยังไม่มีคำที่อ่อน เยี่ยมมาก'
+  };
   const pctOf = (n, t)=>t ? Math.min(100, n * 100 / t) : 0;
   const lvHTML = lvs.map(s=>'<button type="button" class="lvc' + (memL === s.lv ? ' on' : '') + '" data-l="' + s.lv +
     '" aria-pressed="' + (memL === s.lv) + '" style="--lc:' + (LVC[s.lv] || 'var(--l7)') + '">' +
@@ -2896,39 +2899,45 @@ function renderMem(main){
   const color = Object.fromEntries(MEM_GROUPS.map(g=>[g[0], g[2]]));
   const label = Object.fromEntries(MEM_GROUPS.map(g=>[g[0], g[1]]));
   const dueN = srs.due().length;
-  const tab = (k, name, n, col)=>'<button type="button" class="mt' + (memF === k ? ' on' : '') + '" data-f="' + k +
-    '" style="--mc:' + col + '"><b class="num">' + n + '</b><span>' + name + '</span></button>';
+  const box = (k, n)=>'<button type="button" class="sbox' + (memF === k ? ' on' : '') + '" data-f="' + k +
+    '" aria-pressed="' + (memF === k) + '" style="--mc:' + GT[k][1] + '"><b class="num">' + n + '</b><span>' + GT[k][0] + '</span></button>';
+  const cards = shown.map(x=>{
+    const w = WORDS[x.i], mn = meaningOf(w);
+    const act = '<div class="mcact">' +
+      '<button type="button" class="mcb ok" data-set="strong" data-w2="' + esc(x.w) + '"' + (x.s === 'strong' ? ' disabled' : '') + '>✓ จำได้แล้ว</button>' +
+      '<button type="button" class="mcb no" data-set="weak" data-w2="' + esc(x.w) + '"' + (x.s === 'weak' ? ' disabled' : '') + '>↺ ยังจำไม่ค่อยได้</button></div>';
+    return '<div class="mc" style="--mc:' + color[x.s] + '"><button type="button" class="mcbody" data-w="' + esc(x.w) + '">' +
+      '<span class="mczh">' + esc(x.w) + '</span>' +
+      '<span class="mcpy">' + pyHTML(w[W_PY], true) + '</span>' +
+      '<span class="mcmn">' + esc(mn.th || (w[W_M] || []).slice(0, 2).join('; ')) + '</span>' +
+      '<span class="mcst">' + esc(label[x.s]) + '</span>' +
+      '<span class="mcmeta">ทบทวน ' + (x.c.reps || 0) + ' ครั้ง · ' + esc(memWhen(x.c)) + '</span></button>' + act + '</div>';
+  }).join('');
+  const listHTML = !memF
+    ? '<p class="muted mhint">แตะ "เรียนแล้ว" "แม่นแล้ว" หรือ "คำที่อ่อน" ด้านบนเพื่อดูคำในกลุ่มนั้น</p>'
+    : '<div class="mlist"><h4 class="mh">' + esc(GT[memF][0]) + ' · ' + shown.length + ' คำ' +
+        (memL == null ? '' : ' <small>เฉพาะ HSK ' + esc(lvLabel(memL)) + ' · <button type="button" class="mlink" id="mm-all">ดูทุกระดับ</button></small>') +
+      '</h4>' + (shown.length ? '<div class="mgrid">' + cards + '</div>' : '<p class="muted">' + EMPTY[memF] + '</p>') +
+      (memF === 'learned' ? '<p class="muted mnote">จำได้แล้ว = ระบบนัดทบทวนครั้งถัดไปห่าง 7 วันขึ้นไป · ' +
+        'จำยังไม่ค่อยได้ = เพิ่งกด "ลืม" หรือกด "ยาก" บ่อย · กำลังจำ = ตอบได้แล้วแต่ยังต้องทบทวนอีก · ' +
+        'กดปุ่มใต้การ์ดเพื่อย้ายคำเอง (จำได้แล้ว = นัดทบทวนอีก 21 วัน)</p>' : '') + '</div>';
   main.innerHTML = '<div class="card pad"><h3>ความคืบหน้าของฉัน</h3>' +
-    '<p class="muted">คำที่อยู่ในกองท่องจำ ' + items.length + ' คำ แตะการ์ดเพื่อดูความหมายและตัวอย่างการใช้</p>' +
-    '<div class="msum"><div><b class="num">' + sum.learned + '</b><span>เรียนแล้ว</span></div>' +
-      '<div class="g"><b class="num">' + sum.strong + '</b><span>แม่นแล้ว</span></div>' +
-      '<div class="r"><b class="num">' + sum.weak + '</b><span>คำที่อ่อน</span></div></div>' +
-    '<h4 class="mh">ตามระดับ HSK <small>' + (memL == null ? 'แตะระดับเพื่อดูเฉพาะระดับนั้น' : 'กำลังดู HSK ' + esc(lvLabel(memL)) + ' · แตะอีกครั้งเพื่อดูทั้งหมด') + '</small></h4>' +
-    '<div class="lvlist">' + lvHTML + '</div>' +
-    '<h4 class="mh">รายคำ' + (memL == null ? '' : ' · HSK ' + esc(lvLabel(memL))) + '</h4>' +
-    '<div class="mtabs">' + tab('all', 'ทั้งหมด', view.length, '#7d0a22') +
-      MEM_GROUPS.map(g=>tab(g[0], g[1], cnt[g[0]], g[2])).join('') + '</div>' +
+    '<p class="muted">คำที่อยู่ในกองท่องจำ ' + items.length + ' คำ</p>' +
+    '<div class="msum">' + box('learned', sum.learned) + box('strong', sum.strong) + box('weak', sum.weak) + '</div>' +
     (dueN ? '<div class="mgo"><button class="btn primary" id="mm-study" type="button">ไปทบทวน · ถึงกำหนด ' + dueN + ' คำ</button></div>' : '') +
-    '<div class="mgrid">' + (shown.length ? shown.map(x=>{
-      const w = WORDS[x.i], mn = meaningOf(w);
-      const act = '<div class="mcact">' +
-        '<button type="button" class="mcb ok" data-set="strong" data-w2="' + esc(x.w) + '"' + (x.s === 'strong' ? ' disabled' : '') + '>✓ จำได้แล้ว</button>' +
-        '<button type="button" class="mcb no" data-set="weak" data-w2="' + esc(x.w) + '"' + (x.s === 'weak' ? ' disabled' : '') + '>↺ ยังจำไม่ค่อยได้</button></div>';
-      return '<div class="mc" style="--mc:' + color[x.s] + '"><button type="button" class="mcbody" data-w="' + esc(x.w) + '">' +
-        '<span class="mczh">' + esc(x.w) + '</span>' +
-        '<span class="mcpy">' + pyHTML(w[W_PY], true) + '</span>' +
-        '<span class="mcmn">' + esc(mn.th || (w[W_M] || []).slice(0, 2).join('; ')) + '</span>' +
-        '<span class="mcst">' + esc(label[x.s]) + '</span>' +
-        '<span class="mcmeta">ทบทวน ' + (x.c.reps || 0) + ' ครั้ง · ' + esc(memWhen(x.c)) + '</span></button>' + act + '</div>';
-    }).join('') : '<p class="muted">ไม่มีคำในกลุ่มนี้</p>') + '</div>' +
-    '<p class="muted mnote">จำได้แล้ว = ระบบนัดทบทวนครั้งถัดไปห่าง 7 วันขึ้นไป · ' +
-      'จำยังไม่ค่อยได้ = เพิ่งกด "ลืม" หรือกด "ยาก" บ่อย · กำลังจำ = ตอบได้แล้วแต่ยังต้องทบทวนอีก · กดปุ่มใต้การ์ดเพื่อย้ายคำเอง (จำได้แล้ว = นัดทบทวนอีก 21 วัน)</p></div>';
+    listHTML +
+    '<h4 class="mh">ตามระดับ HSK <small>แตะระดับเพื่อดูเฉพาะคำของระดับนั้น</small></h4>' +
+    '<div class="lvlist">' + lvHTML + '</div></div>';
   main.querySelectorAll('[data-l]').forEach(b=>b.onclick = ()=>{
     const lv = +b.dataset.l;
     memL = memL === lv ? null : lv;
+    if(memL != null && !memF) memF = 'learned';
     renderMem(main);
+    scrollTo({top: 0, behavior: 'auto'});
   });
-  main.querySelectorAll('[data-f]').forEach(b=>b.onclick = ()=>{ memF = b.dataset.f; renderMem(main); });
+  main.querySelectorAll('[data-f]').forEach(b=>b.onclick = ()=>{ memF = memF === b.dataset.f ? null : b.dataset.f; renderMem(main); });
+  const allLv = document.getElementById('mm-all');
+  if(allLv) allLv.onclick = ()=>{ memL = null; renderMem(main); };
   main.querySelectorAll('[data-w]').forEach(b=>b.onclick = ()=>twOpen(b.dataset.w));
   main.querySelectorAll('[data-set]').forEach(b=>b.onclick = ()=>{
     memSet(b.dataset.w2, b.dataset.set);

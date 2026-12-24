@@ -1365,3 +1365,14 @@ header{background:linear-gradient(160deg,#7d0a22,#650619 55%,#47030f);box-shadow
 .lvnums .g b{color:#13805c}.lvnums .r b{color:#c4161c}
 @media(max-width:430px){.modes .mode{font-size:10.5px;letter-spacing:-.2px;padding-left:2px;padding-right:2px}}
 .lvbadge{color:color-mix(in srgb,var(--lc) 62%,#3b0a0e)}
+
+/* progress page v2: summary boxes are buttons that open a word list */
+.msum>button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:16px;
+  cursor:pointer;font:inherit;background:#fffdf9;border:1.5px solid #e7d9bd;color:#1b1b1b}
+.msum>button b{font-size:28px;line-height:1.1;color:var(--mc)}
+.msum>button span{font-size:13px;font-weight:600}
+.msum>button.on{background:var(--mc);border-color:var(--mc);color:#fff}
+.msum>button.on b{color:#fff}
+.mhint{margin:2px 0 0;text-align:center;font-size:12.5px}
+.mlist{margin-top:6px}
+.mlink{padding:0;border:0;background:none;font:inherit;color:#7d0a22;text-decoration:underline;cursor:pointer}
