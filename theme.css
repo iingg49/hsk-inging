@@ -1305,3 +1305,24 @@ header{background:linear-gradient(160deg,#7d0a22,#650619 55%,#47030f);box-shadow
 #twpop .twnone{margin:12px 0 0;font-size:13px;color:#666}
 #twpop .twfoot{margin-top:6px}
 @media(max-width:760px){#twpop{bottom:calc(8px + env(safe-area-inset-bottom,0px))}}
+
+/* ── memory page ── */
+.mtabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.mt{display:flex;align-items:baseline;gap:6px;padding:8px 14px;border-radius:999px;cursor:pointer;
+  font:inherit;color:var(--ink);background:var(--surface-2);border:2px solid var(--line-2)}
+.mt b{font-size:18px;color:var(--mc)}
+.mt span{font-size:13px;font-weight:600}
+.mt.on{background:var(--mc);border-color:var(--mc);color:#fff}
+.mt.on b{color:#fff}
+.mgo{margin:4px 0 12px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.mc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;
+  border-radius:14px;cursor:pointer;font:inherit;color:#1b1b1b;background:#fffdf9;
+  border:1.5px solid #e7d9bd;border-left:6px solid var(--mc)}
+.mc:hover{border-color:var(--mc)}
+.mczh{font-family:var(--cn);font-size:30px;line-height:1.2;color:#7d0a22}
+.mcpy{font-size:14px;font-weight:600}
+.mcmn{font-size:14px;line-height:1.35}
+.mcst{margin-top:4px;font-size:12px;font-weight:700;color:var(--mc)}
+.mcmeta{font-size:11.5px;color:#666}
+.mnote{margin-top:14px;font-size:12.5px}

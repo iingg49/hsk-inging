@@ -374,7 +374,7 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
 <!-- เลขรุ่นต่อท้ายชื่อไฟล์: ต้องเปลี่ยนทุกครั้งที่ theme.css หรือ graph.js เปลี่ยน
      กับดักเดียวกับ DATA_V คือถ้าลืม คนที่เปิดแอปค้างไว้จะได้ HTML ใหม่กับ CSS เก่า
      หน้าใหม่จะไม่มีสไตล์เลย และไม่มี error ให้เห็นว่าเกิดอะไรขึ้น -->
-<link rel="stylesheet" href="theme.css?v=20261223b">
+<link rel="stylesheet" href="theme.css?v=20261224a">
 
 <style>
 /* ──────────────────────────────────────────────────────────────────────────
@@ -474,6 +474,7 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
       <div class="modes" role="tablist" id="modes">
         <div class="mode-pill" id="mpill"></div>
         <button class="mode" role="tab" aria-selected="true"  data-m="path">เส้นทาง</button>
+        <button class="mode" role="tab" aria-selected="false" data-m="mem">ความจำ</button>
         <button class="mode" role="tab" aria-selected="false" data-m="list">คลังคำ</button>
         <button class="mode" role="tab" aria-selected="false" data-m="cloud">ฟองคำ</button>
         <button class="mode" role="tab" aria-selected="false" data-m="comp">ราก</button>
@@ -1077,7 +1078,7 @@ function setMode(m){
   const tab = (m === 'study') ? 'path' : m;
   document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.m===tab)));
   movePill();
-  const wide = (m === 'study' || m === 'src' || m === 'path' || m === 'write');
+  const wide = (m === 'study' || m === 'src' || m === 'path' || m === 'write' || m === 'mem');
   document.getElementById('filters').hidden = wide;
   document.getElementById('rail').hidden = wide;
   document.getElementById('shell').style.gridTemplateColumns = wide ? 'minmax(0,1fr)' : '';
@@ -1107,6 +1108,7 @@ function render(){
   else if(S.mode === 'comp')  renderComp(main);
   else if(S.mode === 'study') renderStudy(main);
   else if(S.mode === 'write') renderWrite(main);
+  else if(S.mode === 'mem')   renderMem(main);
   else                        renderSrc(main);
   if(S.mode === 'list' || S.mode === 'cloud' || S.mode === 'comp') renderRail();
   settleStagger();
@@ -2798,6 +2800,81 @@ async function importBackupFile(file){
   askPersist();
   toast('นำเข้าแล้ว: เพิ่ม ' + nl + ' บท · ' + nw + ' คำ');
   if(S.mode === 'path') render();
+}
+
+/* ── ความจำ: คำไหนจำได้แล้ว คำไหนเรียนแล้วแต่ยังจำไม่ค่อยได้ ────────────────
+   ใช้ข้อมูลจากกองท่องจำ (srs) ที่มีอยู่แล้ว ไม่ต้องเก็บอะไรเพิ่ม
+   iv = ระยะห่างวันที่ระบบนัดทบทวนครั้งถัดไป · ease = ความง่าย (ลดเมื่อกดลืม/ยาก) */
+const MEM_GROUPS = [
+  ['weak', 'จำยังไม่ค่อยได้', '#c4161c'],
+  ['learning', 'กำลังจำ', '#b8862b'],
+  ['strong', 'จำได้แล้ว', '#13805c'],
+  ['fresh', 'ยังไม่ได้ทบทวน', '#6b7280']
+];
+let memF = null;
+function memState(c){
+  const iv = c.iv || 0, ease = c.ease || 2.5;
+  if(!c.reps) return 'fresh';
+  if(iv === 0) return 'weak';
+  if(iv >= 14) return 'strong';
+  if(ease < 2.2) return 'weak';
+  return iv >= 7 ? 'strong' : 'learning';
+}
+function memWhen(c){
+  if(!c.reps) return 'ยังไม่เคยทบทวน';
+  const d = (c.due || 0) - Date.now();
+  if(d <= 0) return 'ถึงเวลาทบทวนแล้ว';
+  const days = Math.ceil(d / 86400000);
+  return days <= 1 ? 'ทบทวนอีกครั้งพรุ่งนี้' : 'ทบทวนอีก ' + days + ' วัน';
+}
+function renderMem(main){
+  const items = Object.keys(srs.data).map(w=>({w, c: srs.data[w], i: byWord.get(w)})).filter(x=>x.i != null);
+  if(!items.length){
+    main.innerHTML = '<div class="card pad"><h3>ความจำของฉัน</h3>' +
+      '<p class="muted">ยังไม่มีคำในกองท่องจำ เริ่มเรียนบทที่ 1 ในแท็บ "เส้นทาง" แล้วคำจะมาอยู่ที่นี่ ' +
+      'พร้อมบอกว่าคำไหนจำได้แล้ว คำไหนยังจำไม่ค่อยได้</p>' +
+      '<button class="btn primary" id="mm-go" type="button">ไปเส้นทางการเรียน</button></div>';
+    document.getElementById('mm-go').onclick = ()=>setMode('path');
+    return;
+  }
+  items.forEach(x=>{ x.s = memState(x.c); });
+  const cnt = {};
+  MEM_GROUPS.forEach(g=>{ cnt[g[0]] = 0; });
+  items.forEach(x=>{ cnt[x.s]++; });
+  if(memF == null) memF = cnt.weak ? 'weak' : 'all';
+  const order = MEM_GROUPS.map(g=>g[0]);
+  items.sort((a, b)=>{
+    if(a.s !== b.s) return order.indexOf(a.s) - order.indexOf(b.s);
+    if(a.s === 'weak') return (a.c.ease || 2.5) - (b.c.ease || 2.5);
+    if(a.s === 'strong') return (b.c.iv || 0) - (a.c.iv || 0);
+    return (a.c.due || 0) - (b.c.due || 0);
+  });
+  const shown = memF === 'all' ? items : items.filter(x=>x.s === memF);
+  const color = Object.fromEntries(MEM_GROUPS.map(g=>[g[0], g[2]]));
+  const label = Object.fromEntries(MEM_GROUPS.map(g=>[g[0], g[1]]));
+  const dueN = srs.due().length;
+  const tab = (k, name, n, col)=>'<button type="button" class="mt' + (memF === k ? ' on' : '') + '" data-f="' + k +
+    '" style="--mc:' + col + '"><b class="num">' + n + '</b><span>' + name + '</span></button>';
+  main.innerHTML = '<div class="card pad"><h3>ความจำของฉัน</h3>' +
+    '<p class="muted">คำที่อยู่ในกองท่องจำ ' + items.length + ' คำ แตะการ์ดเพื่อดูความหมายและตัวอย่างการใช้</p>' +
+    '<div class="mtabs">' + tab('all', 'ทั้งหมด', items.length, '#7d0a22') +
+      MEM_GROUPS.map(g=>tab(g[0], g[1], cnt[g[0]], g[2])).join('') + '</div>' +
+    (dueN ? '<div class="mgo"><button class="btn primary" id="mm-study" type="button">ไปทบทวน · ถึงกำหนด ' + dueN + ' คำ</button></div>' : '') +
+    '<div class="mgrid">' + (shown.length ? shown.map(x=>{
+      const w = WORDS[x.i], mn = meaningOf(w);
+      return '<button type="button" class="mc" data-w="' + esc(x.w) + '" style="--mc:' + color[x.s] + '">' +
+        '<span class="mczh">' + esc(x.w) + '</span>' +
+        '<span class="mcpy">' + pyHTML(w[W_PY], true) + '</span>' +
+        '<span class="mcmn">' + esc(mn.th || (w[W_M] || []).slice(0, 2).join('; ')) + '</span>' +
+        '<span class="mcst">' + esc(label[x.s]) + '</span>' +
+        '<span class="mcmeta">ทบทวน ' + (x.c.reps || 0) + ' ครั้ง · ' + esc(memWhen(x.c)) + '</span></button>';
+    }).join('') : '<p class="muted">ไม่มีคำในกลุ่มนี้</p>') + '</div>' +
+    '<p class="muted mnote">จำได้แล้ว = ระบบนัดทบทวนครั้งถัดไปห่าง 7 วันขึ้นไป · ' +
+      'จำยังไม่ค่อยได้ = เพิ่งกด "ลืม" หรือกด "ยาก" บ่อย · กำลังจำ = ตอบได้แล้วแต่ยังต้องทบทวนอีก</p></div>';
+  main.querySelectorAll('[data-f]').forEach(b=>b.onclick = ()=>{ memF = b.dataset.f; renderMem(main); });
+  main.querySelectorAll('[data-w]').forEach(b=>b.onclick = ()=>twOpen(b.dataset.w));
+  const go = document.getElementById('mm-study');
+  if(go) go.onclick = ()=>setMode('study');
 }
 
 /* ── ชีทคัดจีน ────────────────────────────────────────────────
