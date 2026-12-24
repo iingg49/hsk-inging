@@ -374,7 +374,7 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
 <!-- เลขรุ่นต่อท้ายชื่อไฟล์: ต้องเปลี่ยนทุกครั้งที่ theme.css หรือ graph.js เปลี่ยน
      กับดักเดียวกับ DATA_V คือถ้าลืม คนที่เปิดแอปค้างไว้จะได้ HTML ใหม่กับ CSS เก่า
      หน้าใหม่จะไม่มีสไตล์เลย และไม่มี error ให้เห็นว่าเกิดอะไรขึ้น -->
-<link rel="stylesheet" href="theme.css?v=20261224f">
+<link rel="stylesheet" href="theme.css?v=20261224g">
 
 <style>
 /* ──────────────────────────────────────────────────────────────────────────
@@ -2811,7 +2811,7 @@ const MEM_GROUPS = [
   ['strong', 'จำได้แล้ว', '#13805c'],
   ['fresh', 'ยังไม่ได้ทบทวน', '#6b7280']
 ];
-let memF = null, memL = null;   /* memF: กลุ่มที่เปิดดู (learned | strong | weak | null = ปิด) */
+let memF = null, memL = null, memLimit = 60;   /* memF: กลุ่มที่เปิดดู (learned | strong | weak | null = ปิด) */
 function memState(c){
   const iv = c.iv || 0, ease = c.ease || 2.5;
   if(!c.reps) return 'fresh';
@@ -2901,7 +2901,7 @@ function renderMem(main){
   const dueN = srs.due().length;
   const box = (k, n)=>'<button type="button" class="sbox' + (memF === k ? ' on' : '') + '" data-f="' + k +
     '" aria-pressed="' + (memF === k) + '" style="--mc:' + GT[k][1] + '"><b class="num">' + n + '</b><span>' + GT[k][0] + '</span></button>';
-  const cards = shown.map(x=>{
+  const cards = shown.slice(0, memLimit).map(x=>{
     const w = WORDS[x.i], mn = meaningOf(w);
     const act = '<div class="mcact">' +
       '<button type="button" class="mcb ok" data-set="strong" data-w2="' + esc(x.w) + '"' + (x.s === 'strong' ? ' disabled' : '') + '>✓ จำได้แล้ว</button>' +
@@ -2913,31 +2913,48 @@ function renderMem(main){
       '<span class="mcst">' + esc(label[x.s]) + '</span>' +
       '<span class="mcmeta">ทบทวน ' + (x.c.reps || 0) + ' ครั้ง · ' + esc(memWhen(x.c)) + '</span></button>' + act + '</div>';
   }).join('');
-  const listHTML = !memF
-    ? '<p class="muted mhint">แตะ "เรียนแล้ว" "แม่นแล้ว" หรือ "คำที่อ่อน" ด้านบนเพื่อดูคำในกลุ่มนั้น</p>'
-    : '<div class="mlist"><h4 class="mh">' + esc(GT[memF][0]) + ' · ' + shown.length + ' คำ' +
-        (memL == null ? '' : ' <small>เฉพาะ HSK ' + esc(lvLabel(memL)) + ' · <button type="button" class="mlink" id="mm-all">ดูทุกระดับ</button></small>') +
-      '</h4>' + (shown.length ? '<div class="mgrid">' + cards + '</div>' : '<p class="muted">' + EMPTY[memF] + '</p>') +
+  const chips = '<button type="button" class="mt' + (memL == null ? ' on' : '') + '" data-l2="" style="--mc:#7d0a22"><span>ทุกระดับ</span></button>' +
+    lvs.map(s=>'<button type="button" class="mt' + (memL === s.lv ? ' on' : '') + '" data-l2="' + s.lv +
+      '" style="--mc:#7d0a22"><span>HSK ' + esc(lvLabel(s.lv)) + '</span></button>').join('');
+  if(memF){
+    /* หน้าย่อย: รายคำของกลุ่มที่เลือก แยกจากหน้าสรุป ไม่ต้องเลื่อนผ่านรายคำก่อนถึงการ์ดระดับ */
+    main.innerHTML = '<div class="card pad"><div class="msub"><button class="btn sm" id="mm-back" type="button">← กลับ</button>' +
+      '<h3>' + esc(GT[memF][0]) + ' · ' + shown.length.toLocaleString() + ' คำ</h3></div>' +
+      '<div class="mtabs">' + chips + '</div>' +
+      (shown.length ? '<div class="mgrid">' + cards + '</div>' : '<p class="muted">' + EMPTY[memF] + '</p>') +
+      (shown.length > memLimit ? '<div class="mgo" style="text-align:center"><button class="btn" id="mm-more" type="button">แสดงเพิ่ม (' +
+        (shown.length - memLimit).toLocaleString() + ' คำที่เหลือ)</button></div>' : '') +
       (memF === 'learned' ? '<p class="muted mnote">จำได้แล้ว = ระบบนัดทบทวนครั้งถัดไปห่าง 7 วันขึ้นไป · ' +
         'จำยังไม่ค่อยได้ = เพิ่งกด "ลืม" หรือกด "ยาก" บ่อย · กำลังจำ = ตอบได้แล้วแต่ยังต้องทบทวนอีก · ' +
         'กดปุ่มใต้การ์ดเพื่อย้ายคำเอง (จำได้แล้ว = นัดทบทวนอีก 21 วัน)</p>' : '') + '</div>';
-  main.innerHTML = '<div class="card pad"><h3>ความคืบหน้าของฉัน</h3>' +
-    '<p class="muted">คำที่อยู่ในกองท่องจำ ' + items.length + ' คำ</p>' +
-    '<div class="msum">' + box('learned', sum.learned) + box('strong', sum.strong) + box('weak', sum.weak) + '</div>' +
-    (dueN ? '<div class="mgo"><button class="btn primary" id="mm-study" type="button">ไปทบทวน · ถึงกำหนด ' + dueN + ' คำ</button></div>' : '') +
-    listHTML +
-    '<h4 class="mh">ตามระดับ HSK <small>แตะระดับเพื่อดูเฉพาะคำของระดับนั้น</small></h4>' +
-    '<div class="lvlist">' + lvHTML + '</div></div>';
+  }else{
+    main.innerHTML = '<div class="card pad"><h3>ความคืบหน้าของฉัน</h3>' +
+      '<p class="muted">คำที่อยู่ในกองท่องจำ ' + items.length + ' คำ · แตะกล่องเพื่อดูรายคำ</p>' +
+      '<div class="msum">' + box('learned', sum.learned) + box('strong', sum.strong) + box('weak', sum.weak) + '</div>' +
+      (dueN ? '<div class="mgo"><button class="btn primary" id="mm-study" type="button">ไปทบทวน · ถึงกำหนด ' + dueN + ' คำ</button></div>' : '') +
+      '<h4 class="mh">ตามระดับ HSK <small>แตะระดับเพื่อดูคำที่เรียนแล้วของระดับนั้น</small></h4>' +
+      '<div class="lvlist">' + lvHTML + '</div></div>';
+  }
   main.querySelectorAll('[data-l]').forEach(b=>b.onclick = ()=>{
     const lv = +b.dataset.l;
-    memL = memL === lv ? null : lv;
-    if(memL != null && !memF) memF = 'learned';
+    memL = lv; memF = 'learned'; memLimit = 60;
     renderMem(main);
     scrollTo({top: 0, behavior: 'auto'});
   });
-  main.querySelectorAll('[data-f]').forEach(b=>b.onclick = ()=>{ memF = memF === b.dataset.f ? null : b.dataset.f; renderMem(main); });
-  const allLv = document.getElementById('mm-all');
-  if(allLv) allLv.onclick = ()=>{ memL = null; renderMem(main); };
+  main.querySelectorAll('[data-f]').forEach(b=>b.onclick = ()=>{
+    memF = b.dataset.f; memL = null; memLimit = 60;
+    renderMem(main);
+    scrollTo({top: 0, behavior: 'auto'});
+  });
+  main.querySelectorAll('[data-l2]').forEach(b=>b.onclick = ()=>{
+    memL = b.dataset.l2 === '' ? null : +b.dataset.l2; memLimit = 60;
+    renderMem(main);
+  });
+  const back = document.getElementById('mm-back');
+  if(back) back.onclick = ()=>{ memF = null; memL = null; memLimit = 60; renderMem(main); scrollTo({top: 0, behavior: 'auto'}); };
+  const more = document.getElementById('mm-more');
+  if(more) more.onclick = ()=>{ memLimit += 60; renderMem(main); };
+  
   main.querySelectorAll('[data-w]').forEach(b=>b.onclick = ()=>twOpen(b.dataset.w));
   main.querySelectorAll('[data-set]').forEach(b=>b.onclick = ()=>{
     memSet(b.dataset.w2, b.dataset.set);
