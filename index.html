@@ -374,7 +374,7 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
 <!-- เลขรุ่นต่อท้ายชื่อไฟล์: ต้องเปลี่ยนทุกครั้งที่ theme.css หรือ graph.js เปลี่ยน
      กับดักเดียวกับ DATA_V คือถ้าลืม คนที่เปิดแอปค้างไว้จะได้ HTML ใหม่กับ CSS เก่า
      หน้าใหม่จะไม่มีสไตล์เลย และไม่มี error ให้เห็นว่าเกิดอะไรขึ้น -->
-<link rel="stylesheet" href="theme.css?v=20261224g">
+<link rel="stylesheet" href="theme.css?v=20261224i">
 
 <style>
 /* ──────────────────────────────────────────────────────────────────────────
@@ -475,9 +475,7 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
         <div class="mode-pill" id="mpill"></div>
         <button class="mode" role="tab" aria-selected="true"  data-m="path">เส้นทาง</button>
         <button class="mode" role="tab" aria-selected="false" data-m="mem">ความคืบหน้า</button>
-        <button class="mode" role="tab" aria-selected="false" data-m="list">คลังคำ</button>
-        <button class="mode" role="tab" aria-selected="false" data-m="cloud">ฟองคำ</button>
-        <button class="mode" role="tab" aria-selected="false" data-m="comp">ราก</button>
+        <button class="mode" role="tab" aria-selected="false" data-m="list">พจนานุกรม</button>
         <button class="mode" role="tab" aria-selected="false" data-m="write">คัดจีน</button>
         <button class="mode" role="tab" aria-selected="false" data-m="src">ที่มา</button>
       </div>
@@ -485,6 +483,12 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
     <div class="filters" id="filters"></div>
   </div>
 </header>
+
+<div class="dictseg gut" id="dictseg" role="tablist" aria-label="มุมมองพจนานุกรม" hidden>
+  <button type="button" role="tab" data-v="list">รายการ</button>
+  <button type="button" role="tab" data-v="cloud">ฟองคำ</button>
+  <button type="button" role="tab" data-v="comp">ราก</button>
+</div>
 
 <div class="shell gut" id="shell">
   <div id="main">
@@ -1073,9 +1077,15 @@ function setMode(m){
      ที่ไม่ตรงกับบทที่เส้นทางชี้อยู่ ความคืบหน้าที่ให้คะแนนไปแล้วไม่หาย เพราะเก็บใน srs */
   if(m !== 'study'){ S.lesson = null; S.steps = null; S.quiz = null; S.qAt = -1; S.pick = null; }
   S.mode = m;
+  document.documentElement.dataset.mode = m;
   /* หน้าท่องจำไม่มีแท็บของตัวเอง เพราะเข้าจากบทเรียนในเส้นทาง จึงให้แท็บเส้นทางค้างสว่างไว้
      ไม่งั้นจะไม่มีแท็บไหนถูกเลือกเลย แถบเลื่อนใต้แท็บจะค้างผิดที่ และ screen reader อ่านไม่ออกว่าอยู่ไหน */
-  const tab = (m === 'study') ? 'path' : m;
+  const tab = (m === 'study') ? 'path' : (m === 'cloud' || m === 'comp') ? 'list' : m;
+  /* พจนานุกรมมีสามมุมมอง (รายการ ฟองคำ ราก) สลับด้วยแถบเล็กใต้เมนู */
+  const seg = document.getElementById('dictseg');
+  const inDict = (m === 'list' || m === 'cloud' || m === 'comp');
+  seg.hidden = !inDict;
+  seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.v === m)));
   document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.m===tab)));
   movePill();
   const wide = (m === 'study' || m === 'src' || m === 'path' || m === 'write' || m === 'mem');
@@ -2496,7 +2506,7 @@ function renderStudy(main){
   if(!all.length){
     main.innerHTML = '<div class="card pad swap"><div class="study">' +
       '<div class="loadch">卡</div><h4>กองท่องจำยังว่าง</h4>' +
-      '<p class="muted" style="max-width:44ch;text-align:center">เลือกคำจากคลังคำแล้วกดปุ่มเครื่องหมายบวก ' +
+      '<p class="muted" style="max-width:44ch;text-align:center">เลือกคำจากพจนานุกรมแล้วกดปุ่มเครื่องหมายบวก ' +
       'หรือกดข้างล่างเพื่อหยิบคำที่ใช้บ่อยที่สุดตามตัวกรองที่ตั้งไว้ตอนนี้</p>' +
       '<div class="row" style="justify-content:center">' +
         '<button class="btn primary" id="s20">เติม 20 คำแรก</button>' +
@@ -3217,7 +3227,12 @@ addEventListener('keydown', e=>{
 });
 
 /* ── เริ่ม ────────────────────────────────────────────────────────────── */
-document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{
+  /* กดแท็บพจนานุกรมตอนอยู่ในมุมมองฟองคำหรือรากอยู่แล้ว ให้คงมุมมองเดิมไว้ ไม่เด้งกลับไปรายการ */
+  if(b.dataset.m === 'list' && (S.mode === 'cloud' || S.mode === 'comp')) return;
+  setMode(b.dataset.m);
+});
+document.querySelectorAll('#dictseg button').forEach(b=>b.onclick=()=>{ if(S.mode !== b.dataset.v) setMode(b.dataset.v); });
 let rz;
 addEventListener('resize', ()=>{
   movePill();

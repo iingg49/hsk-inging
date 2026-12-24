@@ -986,7 +986,7 @@ table.t td b{color:var(--accent-2)}
     }
     /* ค้างเฉพาะโหมดคลังคำ: ท่องจำ/ที่มาซ่อนตัวกรองไว้ ส่วนฟองคำ/ราก ช่องค้นหาไม่ได้กรองกราฟ
        (และแถบที่ค้างจะบังกราฟ 72px) จึงคงเป็นแผ่นที่เลื่อนหายตามปกติ */
-    header:not(:has(.mode[data-m="list"][aria-selected="true"])){position:relative;top:auto;z-index:auto}
+    :root:not([data-mode="list"]) header{position:relative;top:auto;z-index:auto}
     .filters .fld.grow{order:5}
     /* scrollIntoView (ปุ่ม J/K, เลือกคำ) ต้องไม่หยุดใต้แถบที่ค้าง */
     html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
@@ -999,7 +999,7 @@ table.t td b{color:var(--accent-2)}
    วางท้ายบล็อกจอแคบและบล็อก sticky เพื่อทับได้ (ที่ ≤620px กว้างก็เข้าเงื่อนไขนี้ได้ เช่น 568x320)
    หัวหน้าไม่ติดจอในแนวนอน: ค่า --hdr-away ของบล็อกด้านบนคิดไว้สำหรับหัวหน้าแนวตั้งสูง 324px เท่านั้น */
 @media (max-height:500px) and (orientation:landscape){
-  header,header:not(:has(.mode[data-m="list"][aria-selected="true"])){position:relative;top:auto;z-index:auto}
+  header,:root:not([data-mode="list"]) header{position:relative;top:auto;z-index:auto}
   .hwrap{padding-block:10px 14px;gap:10px}
   .hrow{flex-wrap:nowrap;gap:12px}
   .brand .t span{display:none}
@@ -1378,3 +1378,12 @@ header{background:linear-gradient(160deg,#7d0a22,#650619 55%,#47030f);box-shadow
 .mlink{padding:0;border:0;background:none;font:inherit;color:#7d0a22;text-decoration:underline;cursor:pointer}
 .msub{display:flex;align-items:center;gap:12px;margin-bottom:4px}
 .msub h3{margin:0}
+
+/* dictionary view switcher (list / bubbles / roots) */
+.dictseg[hidden]{display:none}
+.dictseg{display:flex;gap:4px;width:fit-content;max-width:100%;margin:12px auto 0;padding:4px;border-radius:999px;
+  background:#fffdf9cc;border:1.5px solid #e7d9bd}
+.dictseg button{padding:7px 18px;border:0;border-radius:999px;font:inherit;font-size:13.5px;font-weight:600;
+  cursor:pointer;color:#6b5a3c;background:none}
+.dictseg button[aria-selected="true"]{color:#fff;background:#7d0a22}
+.mode[data-m="mem"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='12' width='5' height='9' rx='1.6'/%3E%3Crect x='9.5' y='3' width='5' height='18' rx='1.6'/%3E%3Crect x='16' y='8' width='5' height='13' rx='1.6'/%3E%3C/svg%3E")}
