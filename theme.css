@@ -1326,3 +1326,14 @@ header{background:linear-gradient(160deg,#7d0a22,#650619 55%,#47030f);box-shadow
 .mcst{margin-top:4px;font-size:12px;font-weight:700;color:var(--mc)}
 .mcmeta{font-size:11.5px;color:#666}
 .mnote{margin-top:14px;font-size:12.5px}
+
+/* memory card: tap-to-open body + manual move buttons */
+.mc{gap:8px}
+.mcbody{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin:0;padding:0;
+  text-align:left;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mcact{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.mcb{flex:1 1 auto;padding:7px 10px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+  color:#1b1b1b;background:#fff;border:1.5px solid #d9c9a6}
+.mcb.ok{color:#0e6a4b;border-color:#13805c}
+.mcb.no{color:#a3121a;border-color:#c4161c}
+.mcb:disabled{opacity:.4;cursor:default}

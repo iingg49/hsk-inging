@@ -374,7 +374,7 @@ a{color:var(--accent);text-decoration-color:var(--accent-ring);text-underline-of
 <!-- เลขรุ่นต่อท้ายชื่อไฟล์: ต้องเปลี่ยนทุกครั้งที่ theme.css หรือ graph.js เปลี่ยน
      กับดักเดียวกับ DATA_V คือถ้าลืม คนที่เปิดแอปค้างไว้จะได้ HTML ใหม่กับ CSS เก่า
      หน้าใหม่จะไม่มีสไตล์เลย และไม่มี error ให้เห็นว่าเกิดอะไรขึ้น -->
-<link rel="stylesheet" href="theme.css?v=20261224a">
+<link rel="stylesheet" href="theme.css?v=20261224b">
 
 <style>
 /* ──────────────────────────────────────────────────────────────────────────
@@ -2827,6 +2827,23 @@ function memWhen(c){
   const days = Math.ceil(d / 86400000);
   return days <= 1 ? 'ทบทวนอีกครั้งพรุ่งนี้' : 'ทบทวนอีก ' + days + ' วัน';
 }
+/* ย้ายคำเองด้วยมือ โดยปรับค่าในกองท่องจำจริง ให้ตารางทบทวนสอดคล้องกัน
+   จำได้แล้ว = นัดทบทวนอีก 21 วัน · ยังจำไม่ค่อยได้ = ให้ทบทวนทันที */
+function memSet(w, kind){
+  const c = srs.data[w];
+  if(!c) return;
+  c.reps = Math.max(c.reps || 0, 1);
+  if(kind === 'strong'){
+    c.iv = Math.max(c.iv || 0, 21);
+    c.ease = Math.max(c.ease || 2.5, 2.5);
+    c.due = Date.now() + c.iv * 86400000;
+  }else{
+    c.iv = 0;
+    c.ease = Math.min(c.ease || 2.5, 2.0);
+    c.due = Date.now();
+  }
+  srs.save();
+}
 function renderMem(main){
   const items = Object.keys(srs.data).map(w=>({w, c: srs.data[w], i: byWord.get(w)})).filter(x=>x.i != null);
   if(!items.length){
@@ -2862,17 +2879,25 @@ function renderMem(main){
     (dueN ? '<div class="mgo"><button class="btn primary" id="mm-study" type="button">ไปทบทวน · ถึงกำหนด ' + dueN + ' คำ</button></div>' : '') +
     '<div class="mgrid">' + (shown.length ? shown.map(x=>{
       const w = WORDS[x.i], mn = meaningOf(w);
-      return '<button type="button" class="mc" data-w="' + esc(x.w) + '" style="--mc:' + color[x.s] + '">' +
+      const act = '<div class="mcact">' +
+        '<button type="button" class="mcb ok" data-set="strong" data-w2="' + esc(x.w) + '"' + (x.s === 'strong' ? ' disabled' : '') + '>✓ จำได้แล้ว</button>' +
+        '<button type="button" class="mcb no" data-set="weak" data-w2="' + esc(x.w) + '"' + (x.s === 'weak' ? ' disabled' : '') + '>↺ ยังจำไม่ค่อยได้</button></div>';
+      return '<div class="mc" style="--mc:' + color[x.s] + '"><button type="button" class="mcbody" data-w="' + esc(x.w) + '">' +
         '<span class="mczh">' + esc(x.w) + '</span>' +
         '<span class="mcpy">' + pyHTML(w[W_PY], true) + '</span>' +
         '<span class="mcmn">' + esc(mn.th || (w[W_M] || []).slice(0, 2).join('; ')) + '</span>' +
         '<span class="mcst">' + esc(label[x.s]) + '</span>' +
-        '<span class="mcmeta">ทบทวน ' + (x.c.reps || 0) + ' ครั้ง · ' + esc(memWhen(x.c)) + '</span></button>';
+        '<span class="mcmeta">ทบทวน ' + (x.c.reps || 0) + ' ครั้ง · ' + esc(memWhen(x.c)) + '</span></button>' + act + '</div>';
     }).join('') : '<p class="muted">ไม่มีคำในกลุ่มนี้</p>') + '</div>' +
     '<p class="muted mnote">จำได้แล้ว = ระบบนัดทบทวนครั้งถัดไปห่าง 7 วันขึ้นไป · ' +
-      'จำยังไม่ค่อยได้ = เพิ่งกด "ลืม" หรือกด "ยาก" บ่อย · กำลังจำ = ตอบได้แล้วแต่ยังต้องทบทวนอีก</p></div>';
+      'จำยังไม่ค่อยได้ = เพิ่งกด "ลืม" หรือกด "ยาก" บ่อย · กำลังจำ = ตอบได้แล้วแต่ยังต้องทบทวนอีก · กดปุ่มใต้การ์ดเพื่อย้ายคำเอง (จำได้แล้ว = นัดทบทวนอีก 21 วัน)</p></div>';
   main.querySelectorAll('[data-f]').forEach(b=>b.onclick = ()=>{ memF = b.dataset.f; renderMem(main); });
   main.querySelectorAll('[data-w]').forEach(b=>b.onclick = ()=>twOpen(b.dataset.w));
+  main.querySelectorAll('[data-set]').forEach(b=>b.onclick = ()=>{
+    memSet(b.dataset.w2, b.dataset.set);
+    toast('ย้าย ' + b.dataset.w2 + ' ไปกลุ่ม "' + (b.dataset.set === 'strong' ? 'จำได้แล้ว' : 'จำยังไม่ค่อยได้') + '" แล้ว');
+    renderMem(main);
+  });
   const go = document.getElementById('mm-study');
   if(go) go.onclick = ()=>setMode('study');
 }
