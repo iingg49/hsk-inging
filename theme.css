@@ -1337,3 +1337,31 @@ header{background:linear-gradient(160deg,#7d0a22,#650619 55%,#47030f);box-shadow
 .mcb.ok{color:#0e6a4b;border-color:#13805c}
 .mcb.no{color:#a3121a;border-color:#c4161c}
 .mcb:disabled{opacity:.4;cursor:default}
+
+/* progress page: summary + per-level cards */
+.mh{margin:20px 0 8px;font-size:17px;color:var(--ink)}
+.mh small{margin-left:8px;font-size:12px;font-weight:400;color:var(--ink-3)}
+.msum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.msum>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:16px;
+  background:#fffdf9;border:1.5px solid #e7d9bd;color:#1b1b1b}
+.msum b{font-size:28px;line-height:1.1;color:#7d0a22}
+.msum span{font-size:13px;font-weight:600}
+.msum .g b{color:#13805c}.msum .r b{color:#c4161c}
+.lvlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.lvc{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;text-align:left;padding:14px;
+  border-radius:18px;cursor:pointer;font:inherit;color:#1b1b1b;background:#fffdf9;border:1.5px solid #e7d9bd}
+.lvc.on{border-color:var(--lc);box-shadow:0 0 0 2px var(--lc)}
+.lvbadge{grid-row:1;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;
+  font-size:24px;font-weight:800;color:var(--lc);background:color-mix(in srgb,var(--lc) 16%,#fff)}
+.lvt{display:flex;flex-direction:column}
+.lvt b{font-size:17px}
+.lvt small{font-size:12.5px;color:#666}
+.lvbar{grid-column:1/-1;display:flex;height:9px;border-radius:99px;overflow:hidden;background:#ece5d6}
+.lvbar i{display:block;height:100%}
+.lvbar .s{background:#13805c}.lvbar .l{background:#d9a93f}.lvbar .w{background:#c4161c}
+.lvnums{grid-column:1/-1;display:flex;gap:18px;flex-wrap:wrap}
+.lvnums span{display:flex;flex-direction:column;font-size:11.5px;color:#666}
+.lvnums b{font-size:18px;color:#1b1b1b}
+.lvnums .g b{color:#13805c}.lvnums .r b{color:#c4161c}
+@media(max-width:430px){.modes .mode{font-size:10.5px;letter-spacing:-.2px;padding-left:2px;padding-right:2px}}
+.lvbadge{color:color-mix(in srgb,var(--lc) 62%,#3b0a0e)}
